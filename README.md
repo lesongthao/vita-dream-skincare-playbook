@@ -1,12 +1,19 @@
-# SOLA LAB · Autonomous Performance Creative OS (Vita Dream Day 1 · Option A)
+# SOLA LAB / Vita Dream ngày 1, phương án A
 
-Live Interactive Ad Lab: **https://lesongthao.github.io/vita-dream-skincare-playbook/**
+[Đường dẫn đã nộp](https://lesongthao.github.io/vita-dream-skincare-playbook/)
 
-Hệ thống Playbook + 18-Node Master Workflow DAG + 20 ấn phẩm đa phương thức sản xuất thật trên **Vita Dream** cho bài toán chống *Creative Fatigue* ngành Skincare D2C (`SOLA LAB — Invisible Air UV Gel SPF50+ PA++++`).
+Bài tập thương hiệu giả định với 20 tệp AI có sẵn. Mở [Playbook](assets/PLAYBOOK.md) để xem đầu vào, các bước dự kiến, danh mục và giới hạn số liệu.
 
-## Cấu trúc bàn giao
-- `assets/PLAYBOOK.md` — Tài liệu Playbook chuẩn `Inputs → Steps → Outputs`, bộ lọc 12 từ cấm Meta/TikTok Ads và quy chuẩn Safe-Zone 3 nền tảng.
-- `assets/sola-lab-master-dag.json` & `assets/workflow_master_dag.png` — Workflow DAG 18 nút / 27 luồng xuất trực tiếp từ Vita Dream.
-- `assets/` — 20 ấn phẩm thật: 2 Product Master Anchors (`1024×1024`), 12 Ảnh Performance Ads (`4 góc × 3 tỉ lệ 1:1, 4:5, 9:16`), 3 Video `9:16` 4s (`Veo 3.1 Lite`), 2 Voiceover tiếng Việt (`Eleven v4`), 1 Nhạc nền ambient (`Lyria 3 Clip`).
-- `scripts/audit_batch.py`, `data/creatives.json`, `data/qc_audit.json` — Kết quả kiểm định Python QC tự động và bảng đo Unit Economics thực tế (`13.516,5` credits, `19/20 PASS`, `28,49 MB`).
-- `index.html`, `styles.css`, `app.js`, `js/` — Trung tâm điều hành tương tác (Live Shopee/Meta/TikTok Ad Simulator, Safe-Zone 9:16 Overlay, Ad Policy Compliance Linter, Anchor Consistency Compare, Export Campaign CSV).
+[Sơ đồ ban đầu](assets/sola-lab-master-dag.json) có 18 bước, 27 đường nối và [ảnh toàn cảnh](assets/workflow_master_dag.png).
+
+[Bản nháp](assets/sola-lab-revised-draft.json) có 23 bước và 31 đường nối. Lịch sử được ghi nhận chưa có lượt chạy. Không có căn cứ gán 20 tệp cho một lượt chạy của hai sơ đồ.
+
+[Danh mục](data/creatives.json) gồm 14 ảnh, 3 video và 3 tệp MP3. Mô hình, độ trễ và credit là dữ liệu khai báo chưa đối soát.
+
+[Chỉ báo nội bộ](data/qc_audit.json) dùng ngưỡng tự đặt cho ảnh. Vùng chừa trong khung mô phỏng chỉ là ước lượng. Chưa xác nhận quyền thương mại, kiểm nghiệm công dụng hay phê duyệt quảng cáo.
+
+## Xem cục bộ
+
+Từ thư mục dự án, chạy `python -m http.server 8765 --bind 127.0.0.1` nếu chưa có máy chủ. Mở [trang xem thử](http://127.0.0.1:8765/). Nhấn Ctrl K để tìm tệp hoặc bước. Trong Thư viện, CSV xuất theo bộ lọc hiện tại.
+
+Bảng khai báo trong `scripts/creative_inputs.py` cung cấp nội dung và thông số cho 20 tệp. Lệnh `python -X utf8 -B scripts/audit_batch.py` dùng NumPy và Pillow để tính chỉ báo ảnh và tạo lại hai tệp JSON. Giao diện, CSV và hai kịch bản mẫu trong mục Rà câu chữ cùng đọc từ `data/creatives.json`. Thời lượng và độ phân giải video phải được đối chiếu lại trên trình duyệt nếu thay tệp.

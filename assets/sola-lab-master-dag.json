@@ -1,6 +1,4 @@
 {
-  "workflow_export_source": "https://dream.vita.day/brands/cf89355c-a837-4ec2-be19-15f1a87c0287/workflows/bfa42bcc-f393-4419-8234-21e37bdd42d3",
-  "id": "bfa42bcc-f393-4419-8234-21e37bdd42d3",
   "name": "SOLA LAB · Full-Funnel Performance Ad Factory",
   "revision": 102,
   "updatedAt": "2026-12-21T08:40:10.147Z",
@@ -8,33 +6,148 @@
   "edgeCount": 27,
   "draft": {
     "edges": [
-      {"id": "05649c2a-af66-4d02-8e7b-0b65b6d9b22c", "source": "ask-1", "target": "text-1"},
-      {"id": "97355866-0e05-423a-9867-5a835dbca5f0", "source": "text-1", "target": "text-2"},
-      {"id": "dc313956-5ce5-4bd9-9cc5-0ff6051d1460", "source": "text-2", "target": "if-1"},
-      {"id": "0ec32350-7bf8-4167-9834-3f72ac62e1ce", "port": "then", "source": "if-1", "target": "foreach-1"},
-      {"id": "a644b148-f398-491d-addc-f162b5469109", "port": "then", "source": "if-1", "target": "image-1"},
-      {"id": "09859658-2ac1-4b64-9939-c899dec712de", "port": "then", "source": "if-1", "target": "image-2"},
-      {"id": "8d31f79e-c604-4411-b380-cc5645014ea2", "port": "then", "source": "if-1", "target": "image-3"},
-      {"id": "edc40e18-af66-4066-85a6-d24d2c7dc86b", "port": "then", "source": "if-1", "target": "image-4"},
-      {"id": "d8ff767d-3ee2-4215-85b7-60d0d93a8835", "port": "then", "source": "if-1", "target": "foreach-2"},
-      {"id": "c886502f-1352-4147-bd9b-68000fed20e4", "source": "media-1", "target": "foreach-1"},
-      {"id": "eba800e1-ac43-42ef-995d-51bf97fe7cd9", "source": "media-1", "target": "image-1"},
-      {"id": "6a988e58-19a9-4c89-8ed4-adf29b1cf897", "source": "media-1", "target": "image-3"},
-      {"id": "b5e1ca99-ff40-4847-bfa6-2b00bce7f105", "source": "media-2", "target": "image-2"},
-      {"id": "00b7021c-fc36-43ca-b16b-7c751fb8e331", "source": "media-2", "target": "image-4"},
-      {"id": "b7140bdb-413a-4d64-a839-3d270dbacf40", "source": "image-1", "target": "video-1"},
-      {"id": "dd2a0e7f-9cc7-4f02-84fe-75d1569c9cb6", "source": "image-2", "target": "video-1"},
-      {"id": "d7187b21-3e8a-42d2-a275-b96ff1d0861c", "source": "image-3", "target": "video-2"},
-      {"id": "d60d9d51-b54a-4341-9c83-dc48d15e4b6b", "source": "image-4", "target": "video-2"},
-      {"id": "25597421-67e1-4584-bcdc-f24e5f1b6633", "source": "foreach-1", "target": "agent-1"},
-      {"id": "169b3179-cbbc-46dc-b60b-e7133d4e2011", "source": "foreach-2", "target": "agent-1"},
-      {"id": "2eeb09a8-9b0d-49a0-ab43-b65d4f4c1221", "source": "video-1", "target": "agent-1"},
-      {"id": "c7e64ce1-8a6a-46f1-a2e3-ed32871a5fcd", "source": "video-2", "target": "agent-1"},
-      {"id": "e51801e9-a2d7-4818-986f-577f31f7c354", "source": "speech-1", "target": "agent-1"},
-      {"id": "d987e9f2-fef3-4546-bb8e-4a80364374e3", "source": "music-1", "target": "agent-1"},
-      {"id": "2b4a7bb6-da16-4500-87d6-1fd69eebe6e2", "source": "agent-1", "target": "text-3"},
-      {"id": "328cd771-19af-46e0-9064-86b7a7cd911d", "source": "text-1", "target": "speech-1"},
-      {"id": "9f01a79e-4d75-4899-9235-39e5b5354601", "port": "then", "source": "if-1", "target": "music-1"}
+      {
+        "id": "edge-1",
+        "source": "ask-1",
+        "target": "text-1"
+      },
+      {
+        "id": "edge-2",
+        "source": "text-1",
+        "target": "text-2"
+      },
+      {
+        "id": "edge-3",
+        "source": "text-2",
+        "target": "if-1"
+      },
+      {
+        "id": "edge-4",
+        "port": "then",
+        "source": "if-1",
+        "target": "foreach-1"
+      },
+      {
+        "id": "edge-5",
+        "port": "then",
+        "source": "if-1",
+        "target": "image-1"
+      },
+      {
+        "id": "edge-6",
+        "port": "then",
+        "source": "if-1",
+        "target": "image-2"
+      },
+      {
+        "id": "edge-7",
+        "port": "then",
+        "source": "if-1",
+        "target": "image-3"
+      },
+      {
+        "id": "edge-8",
+        "port": "then",
+        "source": "if-1",
+        "target": "image-4"
+      },
+      {
+        "id": "edge-9",
+        "port": "then",
+        "source": "if-1",
+        "target": "foreach-2"
+      },
+      {
+        "id": "edge-10",
+        "source": "media-1",
+        "target": "foreach-1"
+      },
+      {
+        "id": "edge-11",
+        "source": "media-1",
+        "target": "image-1"
+      },
+      {
+        "id": "edge-12",
+        "source": "media-1",
+        "target": "image-3"
+      },
+      {
+        "id": "edge-13",
+        "source": "media-2",
+        "target": "image-2"
+      },
+      {
+        "id": "edge-14",
+        "source": "media-2",
+        "target": "image-4"
+      },
+      {
+        "id": "edge-15",
+        "source": "image-1",
+        "target": "video-1"
+      },
+      {
+        "id": "edge-16",
+        "source": "image-2",
+        "target": "video-1"
+      },
+      {
+        "id": "edge-17",
+        "source": "image-3",
+        "target": "video-2"
+      },
+      {
+        "id": "edge-18",
+        "source": "image-4",
+        "target": "video-2"
+      },
+      {
+        "id": "edge-19",
+        "source": "foreach-1",
+        "target": "agent-1"
+      },
+      {
+        "id": "edge-20",
+        "source": "foreach-2",
+        "target": "agent-1"
+      },
+      {
+        "id": "edge-21",
+        "source": "video-1",
+        "target": "agent-1"
+      },
+      {
+        "id": "edge-22",
+        "source": "video-2",
+        "target": "agent-1"
+      },
+      {
+        "id": "edge-23",
+        "source": "speech-1",
+        "target": "agent-1"
+      },
+      {
+        "id": "edge-24",
+        "source": "music-1",
+        "target": "agent-1"
+      },
+      {
+        "id": "edge-25",
+        "source": "agent-1",
+        "target": "text-3"
+      },
+      {
+        "id": "edge-26",
+        "source": "text-1",
+        "target": "speech-1"
+      },
+      {
+        "id": "edge-27",
+        "port": "then",
+        "source": "if-1",
+        "target": "music-1"
+      }
     ],
     "nodes": [
       {
@@ -50,7 +163,10 @@
             }
           ]
         },
-        "position": {"x": 423.54, "y": -727.88}
+        "position": {
+          "x": 423.54,
+          "y": -727.88
+        }
       },
       {
         "id": "text-1",
@@ -60,21 +176,34 @@
           "refs": [],
           "prompt": "@[SKU & Campaign Brief](step:ask-1)Generate a structured JSON strategy with 4 full-funnel performance ad angles for SOLA LAB Invisible Air UV Gel: 1) TOFU Pain 38C, 2) MOFU Texture Proof, 3) MOFU Office Routine, 4) BOFU Duo & Compare. Include hook, visual direction, copy, CTA, and aspect ratio specs (1:1, 4:5, 9:16)."
         },
-        "position": {"x": 1521.48, "y": -627.01}
+        "position": {
+          "x": 1521.48,
+          "y": -627.01
+        }
       },
       {
         "id": "media-1",
         "type": "media",
         "label": "Anchor 01 · Bottle Packshot",
-        "config": {"sources": []},
-        "position": {"x": 380.06, "y": -117.41}
+        "config": {
+          "sources": []
+        },
+        "position": {
+          "x": 380.06,
+          "y": -117.41
+        }
       },
       {
         "id": "media-2",
         "type": "media",
         "label": "Anchor 02 · Gel Texture Macro",
-        "config": {"sources": []},
-        "position": {"x": 517.09, "y": 440.03}
+        "config": {
+          "sources": []
+        },
+        "position": {
+          "x": 517.09,
+          "y": 440.03
+        }
       },
       {
         "id": "text-2",
@@ -84,21 +213,40 @@
           "refs": [],
           "prompt": "@[Full-Funnel 4-Angle Strategy JSON](step:text-1)Audit all 4 ad angles against Meta & TikTok Beauty/Cosmetic Ad Policies: strip banned medical/absolute claims (\"100% UV block\", \"treats acne\", \"dermatologist cure\"), replace with compliant cosmetic phrasing, and output status: PASS or FIX."
         },
-        "position": {"x": 1625.64, "y": -117.41}
+        "position": {
+          "x": 1625.64,
+          "y": -117.41
+        }
       },
       {
         "id": "if-1",
         "type": "if",
         "label": "Compliance Gate (Pass/Fix)",
-        "config": {"op": "equals", "ref": "@step:text-2", "value": "PASS"},
-        "position": {"x": 1624.64, "y": 392.25}
+        "config": {
+          "op": "equals",
+          "ref": "@step:text-2",
+          "value": "PASS"
+        },
+        "position": {
+          "x": 1624.64,
+          "y": 392.25
+        }
       },
       {
         "id": "foreach-1",
         "type": "foreach",
         "label": "Shopee 1:1 Batch Loop",
-        "config": {"over": ["1:1 Shopee Main Packshot", "1:1 Shopee Flash Sale Badge", "1:1 Shopee Free-Ship Promo"]},
-        "position": {"x": 2876.53, "y": -1211.04}
+        "config": {
+          "over": [
+            "1:1 Shopee Main Packshot",
+            "1:1 Shopee Flash Sale Badge",
+            "1:1 Shopee Free-Ship Promo"
+          ]
+        },
+        "position": {
+          "x": 2876.53,
+          "y": -1211.04
+        }
       },
       {
         "id": "image-1",
@@ -110,7 +258,10 @@
           "prompt": "Generate TOFU high-heat 38C urban commute pain-point key visual featuring @Anchor 01 · Bottle Packshot and @Anchor 02 · Gel Texture Macro, cooling weightless invisible finish, per @Compliance Gate (Pass/Fix) guidelines. @[Anchor 01 · Bottle Packshot](step:media-1)",
           "aspectRatio": "4:5"
         },
-        "position": {"x": 2945.35, "y": -674.84}
+        "position": {
+          "x": 2945.35,
+          "y": -674.84
+        }
       },
       {
         "id": "image-2",
@@ -122,7 +273,10 @@
           "prompt": "Generate MOFU extreme macro gel texture proof visual highlighting @Anchor 02 · Gel Texture Macro fast-absorbing watery droplets with @Anchor 01 · Bottle Packshot on frosted acrylic. @[Anchor 02 · Gel Texture Macro](step:media-2)",
           "aspectRatio": "1:1"
         },
-        "position": {"x": 2992.12, "y": -260.75}
+        "position": {
+          "x": 2992.12,
+          "y": -260.75
+        }
       },
       {
         "id": "image-3",
@@ -134,7 +288,10 @@
           "prompt": "Generate MOFU clean modern Vietnamese office morning skincare routine visual integrating @Anchor 01 · Bottle Packshot under makeup with zero white cast. @[Anchor 01 · Bottle Packshot](step:media-1)",
           "aspectRatio": "4:5"
         },
-        "position": {"x": 3038.90, "y": 158.66}
+        "position": {
+          "x": 3038.9,
+          "y": 158.66
+        }
       },
       {
         "id": "image-4",
@@ -146,14 +303,25 @@
           "prompt": "Generate BOFU conversion duo comparison layout contrasting sticky heavy sunscreen vs SOLA LAB @Anchor 01 · Bottle Packshot + @Anchor 02 · Gel Texture Macro with clean space for offer badge. @[Anchor 02 · Gel Texture Macro](step:media-2)",
           "aspectRatio": "9:16"
         },
-        "position": {"x": 3080.36, "y": 578.06}
+        "position": {
+          "x": 3080.36,
+          "y": 578.06
+        }
       },
       {
         "id": "foreach-2",
         "type": "foreach",
         "label": "Safe-Zone 9:16 Story Adapt Loop",
-        "config": {"over": ["9:16 TikTok Top/Bottom Safe-Zone", "9:16 IG Reels Safe-Zone"]},
-        "position": {"x": 3127.14, "y": 997.47}
+        "config": {
+          "over": [
+            "9:16 TikTok Top/Bottom Safe-Zone",
+            "9:16 IG Reels Safe-Zone"
+          ]
+        },
+        "position": {
+          "x": 3127.14,
+          "y": 997.47
+        }
       },
       {
         "id": "video-1",
@@ -166,7 +334,10 @@
           "aspectRatio": "16:9",
           "durationSeconds": 6
         },
-        "position": {"x": 4358.61, "y": -844.73}
+        "position": {
+          "x": 4358.61,
+          "y": -844.73
+        }
       },
       {
         "id": "video-2",
@@ -179,7 +350,10 @@
           "aspectRatio": "16:9",
           "durationSeconds": 6
         },
-        "position": {"x": 4394.76, "y": -292.60}
+        "position": {
+          "x": 4394.76,
+          "y": -292.6
+        }
       },
       {
         "id": "speech-1",
@@ -189,7 +363,10 @@
           "prompt": "Nắng 38 độ ngoài đường nhưng da vẫn thoáng nhẹ như không! SOLA LAB Invisible Air UV Gel SPF50+ PA++++ — thấm nhanh tức thì, không vệt trắng, chuẩn lớp lót cho ngày hè năng động. @[Full-Funnel 4-Angle Strategy JSON](step:text-1)",
           "instructions": "Ấm áp, tự nhiên kiểu UGC beauty creator kết hợp chuyên gia, nhịp gọn gàng năng động"
         },
-        "position": {"x": 4436.23, "y": 259.53}
+        "position": {
+          "x": 4436.23,
+          "y": 259.53
+        }
       },
       {
         "id": "music-1",
@@ -199,7 +376,10 @@
           "refs": [],
           "prompt": "Airy minimal luxury summer ambient instrumental, crisp water-droplet chimes, soft synth pad, 108 BPM, uplifting clean skincare commercial vibe, no vocals."
         },
-        "position": {"x": 4467.08, "y": 737.33}
+        "position": {
+          "x": 4467.08,
+          "y": 737.33
+        }
       },
       {
         "id": "agent-1",
@@ -208,7 +388,10 @@
         "config": {
           "prompt": "Audit all visual, motion, voiceover, and BGM outputs for Meta/TikTok/Shopee 9:16 & 4:5 safe-zones and package with standardized SOLA_LAB_{Funnel}_{Angle}_{Ratio}_v1 naming. @[Shopee 1:1 Batch Loop](step:foreach-1) @[Safe-Zone 9:16 Story Adapt Loop](step:foreach-2) @[Motion Hook 01 · Gel Macro 4s](step:video-1) @[Motion Hook 02 · Sunlight Orbit 4s](step:video-2) @[Voiceover VN · UGC & Expert](step:speech-1) @[BGM · Summer Airy Ambient](step:music-1)"
         },
-        "position": {"x": 5649.96, "y": -287.29}
+        "position": {
+          "x": 5649.96,
+          "y": -287.29
+        }
       },
       {
         "id": "text-3",
@@ -218,8 +401,12 @@
           "refs": [],
           "prompt": "Compile final Media Buying Campaign CSV from @QC Safe-Zone & Naming Packager with columns: campaign_name, adset_angle, placement_ratio (1:1|4:5|9:16), hook_text, primary_copy, cta, asset_filename, compliance_status. @[QC Safe-Zone & Naming Packager](step:agent-1)"
         },
-        "position": {"x": 5686.11, "y": 280.76}
+        "position": {
+          "x": 5686.11,
+          "y": 280.76
+        }
       }
     ]
-  }
+  },
+  "publication_note": "Bản tham khảo đã ẩn định danh và đường dẫn. Câu lệnh là yêu cầu thiết kế, không chứng minh kết quả chạy. Sơ đồ ban đầu."
 }

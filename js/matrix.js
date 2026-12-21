@@ -1,424 +1,423 @@
 /**
- * Dock 2: Ma trận 20 ấn phẩm Full-Funnel và Hộp thoại Kiểm định chi tiết (SoftUI Dialog)
- * kèm tính năng đối chiếu song song với Anchor 01 và mở trực tiếp trong Mô phỏng Ads.
+ * Mục 3: Bộ 20 sản phẩm truyền thông (2 ảnh tham chiếu + 12 ảnh quảng cáo + 3 video + 3 tệp âm thanh rời).
+ * Modal chi tiết cân đối không để trống lớn với ảnh 9:16, hỗ trợ phóng lớn 100%, bật thử vùng an toàn 9:16,
+ * mở tệp gốc, nhãn AI rõ nét không che sản phẩm, và đối chiếu đúng ngữ cảnh (ẩn so sánh chai trên ảnh mẫu gel).
  */
-import {
-  escapeHtml,
-  foldVietnamese,
-  icon,
-  formatCredits,
-  formatVnNumber,
-  qcBadgeHtml,
-  funnelBadgeHtml,
-  copyToClipboard,
-  pauseExternalMedia,
-} from "./utils.js";
+import { downloadTextFile, escapeHtml, foldVietnamese, formatCredits, icon, openAppDialog, pauseExternalMedia } from "./utils.js";
+import { CREATIVE_GROUPS, getCreativeInfo } from "./catalog.js";
 
-const FORMAT_OPTIONS = [
-  { id: "ALL_FMT", label: "Tất cả" },
-  { id: "1:1", label: "1:1" },
-  { id: "4:5", label: "4:5" },
-  { id: "9:16", label: "9:16" },
-  { id: "video", label: "Video 4s" },
-  { id: "audio", label: "Audio" },
+const FORMAT_FILTERS = [
+  { key: "all", label: "Mọi định dạng" },
+  { key: "1:1", label: "Ảnh 1:1" },
+  { key: "4:5", label: "Ảnh 4:5" },
+  { key: "9:16", label: "Ảnh 9:16" },
+  { key: "video", label: "Video 4 giây" },
+  { key: "audio", label: "Âm thanh rời" },
 ];
 
-const matrixState = {
-  format: "ALL_FMT",
-  search: "",
-};
+const state = { group: "all", format: "all", query: "" };
 
-function filterBySubmenu(items, subview) {
-  if (subview === "Digital Twin (2)") return items.filter((i) => i.funnel === "ANCHOR");
-  if (subview === "TOFU · Nỗi đau 38°C (5)") return items.filter((i) => i.funnel === "TOFU");
-  if (subview === "MOFU · Kết cấu & Văn phòng (9)") return items.filter((i) => i.funnel === "MOFU");
-  if (subview === "BOFU · Chốt đơn (3)") return items.filter((i) => i.funnel === "BOFU");
-  if (subview === "Âm thanh & BGM (3)") return items.filter((i) => i.modality === "audio" || i.modality === "music");
-  return items;
+function matchesFormat(item, format) {
+  if (format === "all") return true;
+  if (format === "video") return item.modality === "video";
+  if (format === "audio") return item.modality === "audio" || item.modality === "music";
+  return item.modality === "image" && item.ratio === format;
 }
 
-function matchesFormat(item, fmt) {
-  if (fmt === "ALL_FMT") return true;
-  if (fmt === "video") return item.modality === "video";
-  if (fmt === "audio") return item.modality === "audio" || item.modality === "music";
-  return item.modality === "image" && item.ratio === fmt;
+function describeFilteredGuide(filtered, totalCount) {
+  return `${filtered.length} trên ${totalCount} tệp. Ảnh, video và âm thanh đều do AI tạo cho thương hiệu giả định.`;
 }
 
-function buildAudioBarsHtml(seed) {
-  const heights = [36, 62, 48, 84, 54, 92, 66, 44, 78, 58, 88, 42, 70, 50, 82, 46];
-  return heights
-    .map((h, i) => `<span class="audio-bar" style="height:${((h + seed * 13 + i * 7) % 68) + 22}%"></span>`)
-    .join("");
+function adSetName(item) {
+  if (item.funnel === "ANCHOR") return "SOLA_Master_Digital_Twin";
+  if (["audio", "music"].includes(item.modality)) return `SOLA_Audio_${item.funnel}`;
+  return `SOLA_${item.funnel}_${item.angle_id}_${item.modality === "video" ? "Motion4s" : "Static"}`;
 }
 
-function renderCardMedia(item, index) {
-  if (item.modality === "image") {
-    return `
-      <div class="creative-media-wrap">
-        <button type="button" class="creative-media-btn" data-inspect-id="${escapeHtml(item.id)}" aria-label="Kiểm định ${escapeHtml(item.id)}">
-          <img src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(item.id)}" loading="lazy" decoding="async">
-        </button>
-        <div class="media-corner-row">
-          <span class="corner-tag">${escapeHtml(item.ratio)}</span>
-          ${qcBadgeHtml(item.qc?.qc_status, item.qc?.qc_score)}
-        </div>
-      </div>
-    `;
-  }
-  if (item.modality === "video") {
-    return `
-      <div class="creative-media-wrap">
-        <video src="./${escapeHtml(item.asset_path)}" preload="metadata" controls playsinline muted aria-label="Video ${escapeHtml(item.id)}"></video>
-        <div class="media-corner-row">
-          <span class="corner-tag">Video ${escapeHtml(item.duration_s || 4)}s</span>
-          ${qcBadgeHtml(item.qc?.qc_status, item.qc?.qc_score)}
-        </div>
-      </div>
-    `;
-  }
-  const typeLabel = item.modality === "music" ? "BGM 30s" : `Voice ${item.duration_s || 10}s`;
+function exportLibrary(items, metadataSource) {
+  const scope = `Minh họa AI cho thương hiệu giả định. Chưa có bằng chứng về công dụng. ${metadataSource} Điểm chỉ dùng để rà ảnh nội bộ.`;
+  const rows = items.map(item => [
+    "SOLA_LAB_Summer_UV_Gel_FullFunnel", adSetName(item), item.id, item.funnel, item.angle_label,
+    item.channel, item.ratio, item.modality, item.model, item.hook, item.primary_copy, item.cta,
+    item.qc.qc_score, item.qc.qc_status, item.total_credits, item.asset_path, scope, getCreativeInfo(item).auditNote,
+  ]);
+  rows.unshift(["campaign_name", "ad_set", "ad_name", "funnel", "angle", "placement", "ratio", "modality",
+    "model", "hook", "primary_copy", "cta", "qc_score", "qc_status", "credits_total", "asset_file", "scope", "note"]);
+  const quote = value => '"' + String(value ?? "").replaceAll('"', '""') + '"';
+  const csv = rows.map(row => row.map(quote).join(",")).join("\r\n");
+  downloadTextFile("SOLA_LAB_Media_Buying_Kit.csv", "\uFEFF" + csv, "text/csv;charset=utf-8");
+}
+
+function renderSafeZoneOverlayHtml() {
   return `
-    <div class="creative-media-wrap is-audio">
-      <div class="creative-top-row">
-        <span class="badge amber">${escapeHtml(typeLabel)}</span>
-        ${qcBadgeHtml(item.qc?.qc_status, item.qc?.qc_score)}
-      </div>
-      <div class="audio-bars" aria-hidden="true">${buildAudioBarsHtml(index + 1)}</div>
-      <audio src="./${escapeHtml(item.asset_path)}" preload="metadata" controls class="audio-card-player" aria-label="Nghe thử ${escapeHtml(item.id)}"></audio>
-    </div>
-  `;
+    <div class="safezone-layer" aria-hidden="true">
+      <div class="sz-band sz-top"><span>Vùng trên 20%</span></div>
+      <div class="sz-band sz-bottom"><span>Vùng dưới 25%</span></div>
+      <div class="sz-band sz-right"><span>18%</span></div>
+      <div class="sz-safe-frame"><span>Vùng ước lượng</span></div>
+    </div>`;
 }
 
-function renderCreativeCard(item, index) {
+function renderImageReview(item) {
+  if (item.modality !== "image") return "";
+  const { qc_score: score, qc_status: status, qc_flags: flags } = item.qc;
+  const review = status === "cần_xem";
+  const details = flags.map((flag) => `<p>${escapeHtml(flag)}.</p>`).join("");
   return `
-    <article class="glass-card creative-card">
-      ${renderCardMedia(item, index)}
-      <div class="creative-body">
-        <div class="creative-top-row">
-          <button type="button" class="creative-sku-btn" data-inspect-id="${escapeHtml(item.id)}">${escapeHtml(item.id)}</button>
-          ${funnelBadgeHtml(item.funnel)}
-        </div>
-        <div class="creative-sub">
-          <span>${escapeHtml(item.model)}</span>
-          <span>${escapeHtml(item.channel)}</span>
-        </div>
-        <p class="creative-hook">${escapeHtml(item.hook)}</p>
-        <div class="creative-foot">
-          <span class="num">${formatCredits(item.total_credits)} cr · ${escapeHtml(item.latency_s)}s</span>
-          <button type="button" class="btn btn-sm" data-inspect-id="${escapeHtml(item.id)}">
-            ${icon("eye")}Kiểm định
-          </button>
-        </div>
-      </div>
-    </article>
-  `;
+    <details class="image-review" ${review ? "open" : ""}>
+      <summary>${review ? "Cần xem lại ảnh" : "Chỉ báo ảnh nội bộ"} (${score}/100)</summary>
+      ${details}
+      <p>Ngưỡng rà lại là 85 điểm. Phép đo dựa trên tỉ lệ, độ sáng và màu sắc. Chưa kiểm tra tự động chữ bị che hay dáng chai.</p>
+    </details>`;
 }
 
-export function renderMatrixView(host, ctx, subview) {
-  const allItems = ctx.creatives.items || [];
-  const scopedItems = filterBySubmenu(allItems, subview);
-
-  matrixState.format = "ALL_FMT";
-  matrixState.search = "";
-
-  const formatTabsHtml = FORMAT_OPTIONS.map((opt) => {
-    const count = scopedItems.filter((it) => matchesFormat(it, opt.id)).length;
-    return `
-      <button type="button" class="view-tab" data-fmt="${opt.id}" aria-pressed="${matrixState.format === opt.id}">
-        ${escapeHtml(opt.label)}<span class="num">${count}</span>
-      </button>`;
-  }).join("");
-
-  // Gắn khung tiêu đề & thanh lọc một lần duy nhất để không phá vỡ bộ gõ tiếng Việt (IME)
-  host.innerHTML = `
-    <header class="page-head">
-      <div>
-        <h2>${escapeHtml(subview)}</h2>
-        <p id="matrix-count-summary"></p>
-      </div>
-      <div class="head-actions">
-        <button class="btn" type="button" data-matrix-sim>${icon("phone")}Mở Mô phỏng Ads</button>
-      </div>
-    </header>
-
-    <div class="toolbar">
-      <label class="field search-field">
-        ${icon("search")}
-        <input id="matrix-search" type="search" value="" placeholder="Lọc nhanh theo mã SKU, Hook, mô hình AI..." aria-label="Lọc nhanh danh sách ấn phẩm">
-      </label>
-      <button type="button" class="btn btn-sm" id="btn-matrix-reset" data-matrix-reset hidden>${icon("refresh")}Đặt lại bộ lọc</button>
-    </div>
-
-    <div class="view-tabs" id="matrix-format-tabs" role="group" aria-label="Lọc theo định dạng">${formatTabsHtml}</div>
-    <div id="matrix-grid-host"></div>
-  `;
-
-  const countEl = host.querySelector("#matrix-count-summary");
-  const searchInput = host.querySelector("#matrix-search");
-  const resetBtn = host.querySelector("#btn-matrix-reset");
-  const formatWrap = host.querySelector("#matrix-format-tabs");
-  const gridHost = host.querySelector("#matrix-grid-host");
-
-  const updateResults = () => {
-    const query = foldVietnamese(matrixState.search.trim());
-    const filtered = scopedItems.filter((item) => {
-      if (!matchesFormat(item, matrixState.format)) return false;
-      if (!query) return true;
-      return foldVietnamese(`${item.id} ${item.hook} ${item.model} ${item.channel} ${item.angle_label} ${item.ratio}`).includes(query);
-    });
-
-    if (countEl) {
-      countEl.innerHTML = `Đang hiển thị <strong class="num">${filtered.length}</strong> / <strong class="num">${scopedItems.length}</strong> ấn phẩm thật trong nhóm · Nhấn vào bất kỳ thẻ nào để kiểm định chi tiết.`;
-    }
-    if (resetBtn) {
-      resetBtn.hidden = !(matrixState.format !== "ALL_FMT" || matrixState.search);
-    }
-    formatWrap?.querySelectorAll("[data-fmt]").forEach((btn) => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.fmt === matrixState.format));
-    });
-
-    if (!gridHost) return;
-    gridHost.innerHTML = filtered.length
-      ? `<div class="matrix-grid">${filtered.map((item, idx) => renderCreativeCard(item, idx)).join("")}</div>`
-      : `<div class="glass-card empty-state">
-          ${icon("box")}
-          <h3>Không có ấn phẩm phù hợp</h3>
-          <p>Nhóm này không có tệp khớp với định dạng hoặc từ khóa đang lọc.</p>
-          <button type="button" class="btn btn-primary" data-matrix-reset>${icon("refresh")}Hiển thị toàn bộ nhóm</button>
-        </div>`;
-  };
-
-  const resetFilters = () => {
-    matrixState.format = "ALL_FMT";
-    matrixState.search = "";
-    if (searchInput) searchInput.value = "";
-    updateResults();
-  };
-
-  formatWrap?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-fmt]");
-    if (!btn) return;
-    matrixState.format = btn.dataset.fmt;
-    updateResults();
-  });
-
-  searchInput?.addEventListener("input", (e) => {
-    matrixState.search = e.target.value;
-    updateResults();
-  });
-
-  resetBtn?.addEventListener("click", resetFilters);
-
-  gridHost?.addEventListener("click", (e) => {
-    if (e.target.closest("[data-matrix-reset]")) {
-      resetFilters();
-      return;
-    }
-    const inspectBtn = e.target.closest("[data-inspect-id]");
-    if (inspectBtn) ctx.openInspector(inspectBtn.dataset.inspectId);
-  });
-
-  // Chỉ phát một video/audio tại cùng một thời điểm trong Ma trận
-  gridHost?.addEventListener(
-    "play",
-    (e) => {
-      if (e.target.matches("video, audio")) pauseExternalMedia(e.target.parentElement);
-    },
-    true
-  );
-
-  host.querySelector("[data-matrix-sim]")?.addEventListener("click", () => {
-    ctx.navigate("simulator", "TikTok / Reels (9:16 & Video 4s)");
-  });
-
-  updateResults();
-}
-
-function buildQcFacts(item) {
-  const qc = item.qc || {};
-  const rows = [];
-  if (item.modality === "image") {
-    rows.push(["Kích thước gốc", `${qc.width} × ${qc.height} px`]);
-    rows.push(["Dung lượng tệp", `${formatVnNumber(qc.file_size_kb, 1)} KB`]);
-    rows.push(["Độ thoáng vùng Hook", `${formatVnNumber(qc.headline_zone_calmness, 1)}%`]);
-    rows.push(["Độ sáng vùng trên", formatVnNumber(qc.headline_zone_luminance, 3)]);
-    rows.push(["Hài hòa màu thương hiệu", `${formatVnNumber(qc.brand_harmony_pct, 1)}%`]);
-    rows.push(["Safe-Zone mép phải", qc.safe_zone_right_clear ? "Đạt (Thoáng)" : "Cần lưu ý"]);
-  } else if (item.modality === "video") {
-    rows.push(["Độ phân giải", qc.resolution || item.resolution || "720×1280"]);
-    rows.push(["Thời lượng", `${formatVnNumber(qc.duration_s || item.duration_s, 1)} giây`]);
-    rows.push(["Dung lượng tệp", `${formatVnNumber(qc.file_size_kb, 1)} KB`]);
-    rows.push(["Đỉnh âm lượng", item.audio_peak_db !== undefined ? `${formatVnNumber(item.audio_peak_db, 1)} dB` : "Không rõ"]);
-  } else {
-    rows.push(["Định dạng", qc.resolution || "MP3 Audio"]);
-    rows.push(["Thời lượng", `${formatVnNumber(qc.duration_s || item.duration_s, 1)} giây`]);
-    rows.push(["Dung lượng tệp", `${formatVnNumber(qc.file_size_kb, 1)} KB`]);
-    rows.push(["Render / Overhead", `${formatCredits(item.render_credits)} / ${formatCredits(item.overhead_credits)} cr`]);
+function buildCompareExplain(anchorId) {
+  if (anchorId === "ANCHOR_02") {
+    return "Đối chiếu trực tiếp độ trong suốt và ánh khúc xạ của vệt gel với Ảnh mẫu kết cấu gel tham chiếu.";
   }
-  rows.push(["Tổng chi phí / Độ trễ", `${formatCredits(item.total_credits)} cr · ${item.latency_s}s`]);
-  rows.push(["Mô hình sinh tạo", item.model]);
-  return rows;
+  return "Đối chiếu trực tiếp dáng chai trụ trắng, nắp mờ, vòng cổ hổ phách và 3 dòng chữ nhãn với Ảnh mẫu chai tham chiếu.";
 }
 
 export function openItemInspector(itemId, ctx) {
   const items = ctx.creatives.items || [];
-  const item = items.find((i) => i.id === itemId);
-  const dialog = document.getElementById("app-dialog");
-  if (!item || !dialog) return;
+  const item = items.find((x) => x.id === itemId);
+  if (!item) return;
 
-  const anchor01 = items.find((i) => i.id === "ANCHOR_01");
-  const canCompare = Boolean(anchor01 && item.id !== "ANCHOR_01" && (item.modality === "image" || item.modality === "video"));
+  const info = getCreativeInfo(item);
+  const compareIds = info.compareTargets || [];
+  const canCompare = compareIds.length > 0;
+  const isVertical916 = item.ratio === "9:16" || item.modality === "video";
+  const isImage = item.modality === "image";
+
   let compareMode = false;
+  let activeAnchorId = compareIds[0] || "ANCHOR_01";
+  let zoom100 = false;
+  let showSafeZone = false;
 
-  const stopDialogMedia = () => {
-    dialog.querySelectorAll("video, audio").forEach((el) => {
-      if (!el.paused) el.pause();
-    });
-  };
+  const sizeLabel =
+    item.modality === "image"
+      ? `${item.qc?.width || 1024} x ${item.qc?.height || 1024} px (tỷ lệ ${item.ratio})`
+      : item.modality === "video"
+        ? `720 x 1280 px (${item.duration_s || 4} giây, tỷ lệ 9:16)`
+        : `MP3 / ${info.cornerTag}`;
 
-  const renderDialog = () => {
-    const flags = Array.isArray(item.qc?.qc_flags) ? item.qc.qc_flags : [];
-    let mediaMarkup = "";
-
-    if (item.modality === "image" || item.modality === "video") {
-      const targetMedia =
-        item.modality === "image"
-          ? `<img src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(item.id)}">`
-          : `<video src="./${escapeHtml(item.asset_path)}" controls playsinline loop autoplay muted></video>`;
-
-      if (compareMode && canCompare) {
-        mediaMarkup = `
-          <div class="compare-grid">
-            <div class="compare-pane">
-              <span class="compare-pane-label">Anchor 01 · Chai gốc chuẩn (QC 100)</span>
-              <img src="./${escapeHtml(anchor01.asset_path)}" alt="Anchor 01 chai gốc chuẩn">
-            </div>
-            <div class="compare-pane">
-              <span class="compare-pane-label">${escapeHtml(item.id)} (${escapeHtml(item.ratio)})</span>
-              ${targetMedia}
-            </div>
-          </div>
-          <p style="margin:0;font-size:12px;color:var(--muted);text-align:center">
-            Đối chiếu trực tiếp dáng chai trụ trắng sứ, nắp kính mờ, vòng cổ hổ phách và 3 dòng chữ nhãn SOLA LAB.
-          </p>
-        `;
-      } else {
-        mediaMarkup = targetMedia;
-      }
-    } else {
-      mediaMarkup = `
-        <div class="audio-bars" style="height:110px" aria-hidden="true">${buildAudioBarsHtml(5)}</div>
-        <audio src="./${escapeHtml(item.asset_path)}" controls style="width:100%"></audio>
-        <p style="margin:4px 0 0;font-size:13px;color:var(--muted)">${escapeHtml(item.primary_copy)}</p>
-      `;
+  const renderStageHtml = () => {
+    if (item.modality === "audio" || item.modality === "music") {
+      return `
+        <div class="inspector-audio-box">
+          <audio src="./${escapeHtml(item.asset_path)}" controls preload="metadata"></audio>
+        </div>`;
     }
 
-    const facts = buildQcFacts(item);
-    dialog.dataset.size = "wide";
-    dialog.innerHTML = `
-      <div class="dialog-frame">
-        <header class="dialog-head">
-          <span class="dialog-emblem" aria-hidden="true">${icon(item.modality === "video" ? "video" : item.modality === "image" ? "image" : "volume")}</span>
-          <div class="dialog-heading">
-            <h2 id="inspector-dialog-title" tabindex="-1">${escapeHtml(item.id)}</h2>
-            <p>${escapeHtml(item.angle_label)}</p>
-            <div class="dialog-badges">
-              ${funnelBadgeHtml(item.funnel)}
-              <span class="badge blue">${escapeHtml(item.ratio)}</span>
-              <span class="badge slate">${escapeHtml(item.model)}</span>
-              ${qcBadgeHtml(item.qc?.qc_status, item.qc?.qc_score)}
-            </div>
+    if (compareMode && canCompare) {
+      const refItem = items.find((x) => x.id === activeAnchorId) || items.find((x) => x.id === "ANCHOR_01");
+      const refInfo = getCreativeInfo(refItem);
+      const targetEl =
+        item.modality === "video"
+          ? `<video src="./${escapeHtml(item.asset_path)}" controls playsinline muted loop></video>`
+          : `<img src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(info.title)}">`;
+      const switcherHtml =
+        compareIds.length > 1
+          ? `<div class="compare-target-bar">
+              <span>Mẫu đối chiếu:</span>
+              ${compareIds
+                .map((cid) => {
+                  const label = cid === "ANCHOR_02" ? "Mẫu kết cấu gel" : "Mẫu chai gốc";
+                  return `<button type="button" class="filter-chip" aria-pressed="${cid === activeAnchorId}" data-cmp-ref="${cid}">${label}</button>`;
+                })
+                .join("")}
+            </div>`
+          : "";
+      return `
+        ${switcherHtml}
+        <div class="compare-grid">
+          <figure class="compare-pane">
+            <figcaption>${escapeHtml(refInfo.title)} (${escapeHtml(refItem.ratio)})</figcaption>
+            <div class="compare-frame"><img src="./${escapeHtml(refItem.asset_path)}" alt="${escapeHtml(refInfo.title)}"></div>
+          </figure>
+          <figure class="compare-pane">
+            <figcaption>${escapeHtml(info.title)} (${escapeHtml(item.ratio)})</figcaption>
+            <div class="compare-frame">${targetEl}</div>
+          </figure>
+        </div>
+        <p class="compare-note">${escapeHtml(buildCompareExplain(activeAnchorId))}</p>`;
+    }
+
+    const mediaCore =
+      item.modality === "video"
+        ? `<video src="./${escapeHtml(item.asset_path)}" controls playsinline preload="metadata"></video>`
+        : `<img src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(info.title)}">`;
+
+    return `
+      <div class="inspector-stage-toolbar">
+        <div class="stage-tool-btns">
+          ${isImage ? `<button type="button" class="btn btn-outline btn-xs" id="btn-stage-zoom">${icon(zoom100 ? "zoomOut" : "zoomIn")}<span>${zoom100 ? "Thu vừa khung" : "Phóng 100%"}</span></button>` : ""}
+          ${isVertical916 ? `<button type="button" class="btn btn-outline btn-xs" id="btn-stage-sz" aria-pressed="${showSafeZone}"><span>${showSafeZone ? "Ẩn vùng ước lượng" : "Vùng ước lượng"}</span></button>` : ""}
+        </div>
+      </div>
+      <div class="inspector-media-box${zoom100 ? " is-zoomed" : ""}${isVertical916 ? " is-vertical" : ""}">
+        <div class="media-ratio-stage" ${isImage && !zoom100 ? 'title="Nhấn vào ảnh để phóng chi tiết 100%"' : ""}>
+          ${mediaCore}
+          ${isVertical916 && showSafeZone && !zoom100 ? renderSafeZoneOverlayHtml() : ""}
+        </div>
+      </div>`;
+  };
+
+  const layoutKind = item.modality === "audio" || item.modality === "music" ? "audio" : isVertical916 ? "portrait" : "standard";
+
+  openAppDialog({
+    title: info.title,
+    subtitle: `${info.originBadge} (${info.cornerTag})`,
+    size: "wide",
+    bodyHtml: `
+      <div class="inspector-grid" data-layout="${layoutKind}" id="insp-grid">
+        <div class="inspector-media-col" id="insp-media-slot">${renderStageHtml()}</div>
+        <div class="inspector-info">
+          <div class="info-block">
+            <h4>${escapeHtml(info.copyHeading)}</h4>
+            <p class="hook-line">${escapeHtml(info.hook)}</p>
+            <p class="body-line">${escapeHtml(info.copy)}</p>
           </div>
-          <button type="button" class="icon-btn dialog-close" data-dialog-close aria-label="Đóng hộp thoại">
-            ${icon("close")}
-          </button>
-        </header>
+          ${
+            info.auditNote
+              ? `<div class="audit-note-box">
+                  <div class="audit-note-title">${icon("info")}<strong>Lưu ý</strong></div>
+                  <p>${escapeHtml(info.auditNote)}</p>
+                </div>`
+              : ""
+          }
+          ${renderImageReview(item)}
+          <dl class="spec-grid">
+            <div><dt>Phân loại tệp</dt><dd>${escapeHtml(info.roleLabel)}</dd></div>
+            <div><dt>Mô hình khai báo</dt><dd>${escapeHtml(item.model)}</dd></div>
+            <div><dt>Kích thước hoặc thời lượng</dt><dd class="tabular">${escapeHtml(sizeLabel)}</dd></div>
+            <div><dt>Credit chưa đối soát</dt><dd class="tabular">${formatCredits(item.total_credits)} credit</dd></div>
+          </dl>
+          <p class="metadata-source">${escapeHtml(ctx.creatives.summary.metadata_source)}</p>
+        </div>
+      </div>
+    `,
+    footHtml: `
+      <a class="btn btn-outline btn-sm" href="./${escapeHtml(item.asset_path)}" target="_blank" rel="noopener">${icon("external")}<span>Mở tệp gốc</span></a>
+      ${canCompare ? `<button type="button" class="btn btn-outline btn-sm" id="btn-insp-compare">${icon("compare")}<span>Đối chiếu</span></button>` : ""}
+      <button type="button" class="btn btn-primary btn-sm" id="btn-insp-preview">${icon("phone")}<span>Xem thử</span></button>
+    `,
+    onMount({ dialog, bodyEl, footEl }) {
+      const grid = bodyEl.querySelector("#insp-grid");
+      const slot = bodyEl.querySelector("#insp-media-slot");
+      const cmpBtn = footEl.querySelector("#btn-insp-compare");
 
-        <div class="dialog-body">
-          <div class="inspector-grid">
-            <div class="inspector-stage">${mediaMarkup}</div>
-            <div class="inspector-details">
-              <section class="detail-sheet">
-                <h4>Thông điệp và bản tin Media Buyer</h4>
-                <p style="margin:0 0 7px;font-size:13px"><strong>Hook:</strong> ${escapeHtml(item.hook)}</p>
-                <p style="margin:0 0 7px;font-size:12.5px;color:var(--muted)"><strong>Primary Copy:</strong> ${escapeHtml(item.primary_copy)}</p>
-                <p style="margin:0 0 7px;font-size:12.5px"><strong>CTA:</strong> <span class="badge amber">${escapeHtml(item.cta)}</span></p>
-                <p style="margin:0;font-size:12px;color:var(--muted)"><strong>Ghi chú kiểm duyệt:</strong> ${escapeHtml(item.note)}</p>
-              </section>
+      const bindStageEvents = () => {
+        slot.querySelector("#btn-stage-zoom")?.addEventListener("click", () => {
+          zoom100 = !zoom100;
+          if (zoom100) showSafeZone = false;
+          refreshStage();
+        });
+        slot.querySelector("#btn-stage-sz")?.addEventListener("click", () => {
+          showSafeZone = !showSafeZone;
+          if (showSafeZone) zoom100 = false;
+          refreshStage();
+        });
+        if (isImage && !compareMode) {
+          slot.querySelector(".media-ratio-stage img")?.addEventListener("click", () => {
+            zoom100 = !zoom100;
+            if (zoom100) showSafeZone = false;
+            refreshStage();
+          });
+        }
+        slot.querySelectorAll("[data-cmp-ref]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeAnchorId = btn.dataset.cmpRef;
+            refreshStage();
+          });
+        });
+      };
 
-              <section class="detail-sheet">
-                <h4>Chỉ số kiểm định thực đo (audit_batch.py)</h4>
-                <dl class="detail-facts-grid">
-                  ${facts
-                    .map(
-                      ([k, v]) => `
-                    <div class="detail-fact">
-                      <dt>${escapeHtml(k)}</dt>
-                      <dd class="num">${escapeHtml(v)}</dd>
-                    </div>`
-                    )
-                    .join("")}
-                </dl>
-                ${
-                  flags.length
-                    ? `<ul class="flag-list">${flags.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}</ul>`
-                    : `<p style="margin:9px 0 0;font-size:12px;color:var(--success-ink);font-weight:600">Không có cờ cảnh báo kỹ thuật từ audit_batch.py.</p>`
-                }
-              </section>
+      const refreshStage = () => {
+        pauseExternalMedia();
+        grid.dataset.layout = compareMode ? "compare" : layoutKind;
+        slot.innerHTML = renderStageHtml();
+        if (cmpBtn) {
+          cmpBtn.innerHTML = `${icon("compare")}<span>${compareMode ? "Xem đơn" : "Đối chiếu"}</span>`;
+        }
+        bindStageEvents();
+      };
 
-              <section class="detail-sheet">
-                <h4>Prompt gốc và truy vết Vita Dream</h4>
-                <pre class="prompt-pre">${escapeHtml(item.prompt)}</pre>
-                <div class="session-row">
-                  <span>Session: <code>${escapeHtml(item.session_id)}</code></span>
-                  <button type="button" class="btn btn-sm" id="btn-copy-session">${icon("copy")}Sao chép Session ID</button>
-                </div>
-              </section>
+      cmpBtn?.addEventListener("click", () => {
+        compareMode = !compareMode;
+        zoom100 = false;
+        refreshStage();
+      });
+      footEl.querySelector("#btn-insp-preview")?.addEventListener("click", () => {
+        dialog.close();
+        ctx.openInSimulator(item);
+      });
+      bindStageEvents();
+    },
+  });
+}
+
+function renderCard(item) {
+  const info = getCreativeInfo(item);
+  const canCompare = info.compareTargets.length > 0;
+  const actionLabel = item.qc.qc_status === "cần_xem" ? "Xem lý do cần rà ảnh" : canCompare ? "Xem và đối chiếu" : "Xem chi tiết";
+
+  if (item.modality === "audio" || item.modality === "music") {
+    return `
+      <article class="gallery-card audio-gallery-card">
+        <div class="gallery-meta">
+          <button type="button" class="gallery-title-btn" data-open-id="${escapeHtml(item.id)}">${escapeHtml(info.title)}</button>
+          <div class="media-line"><span>${escapeHtml(info.caption)}</span><span>${info.cornerTag}</span></div>
+        </div>
+        <audio src="./${escapeHtml(item.asset_path)}" controls preload="metadata"></audio>
+        <button type="button" class="inline-detail-btn" data-open-id="${escapeHtml(item.id)}">Chi tiết</button>
+      </article>`;
+  }
+
+  const mediaHtml =
+    item.modality === "video"
+      ? `<video src="./${escapeHtml(item.asset_path)}#t=0.1" controls muted loop playsinline preload="metadata"></video>`
+      : `<img src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(info.title)}" loading="lazy">`;
+
+  return `
+    <article class="gallery-card">
+      <div class="gallery-frame">
+        <div data-ratio="${escapeHtml(item.ratio)}" class="gallery-media${item.modality === "image" ? " is-clickable" : ""}" ${item.modality === "image" ? `data-open-id="${escapeHtml(item.id)}" role="button" tabindex="0" aria-label="Xem chi tiết ${escapeHtml(info.title)}"` : ""}>
+          ${mediaHtml}
+        </div>
+      </div>
+      <div class="gallery-meta">
+        <div class="media-line"><span>${escapeHtml(info.originBadge)}</span><span>${escapeHtml(info.cornerTag)}</span></div>
+        <button type="button" class="gallery-title-btn" data-open-id="${escapeHtml(item.id)}">${escapeHtml(info.title)}</button>
+        <p>${escapeHtml(info.caption)}</p>
+        <div class="gallery-foot tabular">
+          <button type="button" class="inline-detail-btn" data-open-id="${escapeHtml(item.id)}">${actionLabel}</button>
+        </div>
+      </div>
+    </article>`;
+}
+
+export function renderCreativesView(host, ctx) {
+  const allItems = ctx.creatives.items || [];
+
+  host.innerHTML = `
+    <section class="page-section">
+      <div class="container">
+        <div class="view-header">
+          <div>
+            <h1>Thư viện SOLA LAB</h1>
+            <p id="creatives-count"></p>
+          </div>
+          <div class="section-actions">
+          <a href="./data/qc_audit.json" download class="text-link-btn">Chỉ báo nội bộ (JSON)</a>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-csv">Tải CSV</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-go-preview">${icon("phone")}<span>Xem thử</span></button></div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="pill-tabs" id="group-filter-row" role="tablist" aria-label="Lọc theo nhóm">
+            ${CREATIVE_GROUPS.map(
+              (g) => `<button type="button" class="pill-tab" role="tab" aria-selected="${g.key === state.group}" data-group="${g.key}">${escapeHtml(g.label)}</button>`
+            ).join("")}
+          </div>
+
+          <div class="subfilter-row">
+            <div class="chip-group" id="format-filter-row" role="group" aria-label="Lọc theo định dạng">
+              ${FORMAT_FILTERS.map(
+                (f) => `<button type="button" class="filter-chip" aria-pressed="${f.key === state.format}" data-format="${f.key}">${escapeHtml(f.label)}</button>`
+              ).join("")}
             </div>
+            <label class="inline-search" for="creatives-search">
+              ${icon("search")}
+              <input id="creatives-search" type="search" value="${escapeHtml(state.query)}" aria-label="Tìm theo tên, tỉ lệ hoặc nội dung" placeholder="Tìm tên hoặc tỉ lệ…" autocomplete="off">
+            </label>
           </div>
         </div>
 
-        <footer class="dialog-footer">
-          <div class="dialog-actions">
-            ${
-              canCompare
-                ? `<button type="button" class="btn btn-push-left" id="btn-toggle-compare">${icon("compare")}${compareMode ? "Đóng đối chiếu" : "So sánh với Anchor 01"}</button>`
-                : ""
-            }
-            <button type="button" class="btn" data-dialog-close>Đóng</button>
-            <button type="button" class="btn btn-primary" id="btn-open-in-sim">
-              ${icon("phone")}Mở trong Mô phỏng Ads
-            </button>
-          </div>
-        </footer>
+        <div class="editorial-grid" id="creatives-grid"></div>
       </div>
-    `;
+    </section>
+  `;
 
-    dialog.querySelectorAll("[data-dialog-close]").forEach((b) => {
-      b.addEventListener("click", () => dialog.close());
+  const gridEl = host.querySelector("#creatives-grid");
+  const countEl = host.querySelector("#creatives-count");
+  const searchInput = host.querySelector("#creatives-search");
+
+  const syncButtons = () => {
+    host.querySelectorAll("[data-group]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.group === state.group)));
+    host.querySelectorAll("[data-format]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.format === state.format)));
+  };
+
+  const drawGrid = () => {
+    gridEl.querySelectorAll("video, audio").forEach((media) => media.pause());
+    const q = foldVietnamese(state.query.trim());
+    const filtered = allItems.filter((item) => {
+      const info = getCreativeInfo(item);
+      if (state.group !== "all" && info.group !== state.group) return false;
+      if (!matchesFormat(item, state.format)) return false;
+      if (q) {
+        const hay = foldVietnamese(`${info.title} ${info.roleLabel} ${info.groupLabel} ${info.caption} ${info.hook} ${info.copy} ${info.channel} ${item.id} ${item.file} ${item.model} ${item.ratio}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
     });
 
-    dialog.querySelector("#btn-toggle-compare")?.addEventListener("click", () => {
-      stopDialogMedia();
-      compareMode = !compareMode;
-      renderDialog();
-    });
+    const csv = host.querySelector("#btn-csv");
+    csv.disabled = !filtered.length;
+    csv.onclick = () => exportLibrary(filtered, ctx.creatives.summary.metadata_source);
+    countEl.textContent = describeFilteredGuide(filtered, allItems.length);
 
-    dialog.querySelector("#btn-copy-session")?.addEventListener("click", () => {
-      copyToClipboard(item.session_id, "Đã sao chép Vita Dream Session ID");
-    });
+    if (!filtered.length) {
+      gridEl.innerHTML = `
+        <div class="empty-box">
+          <p>Không có sản phẩm nào khớp với bộ lọc hiện tại.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-reset-filters">Hiển thị lại cả 20 sản phẩm</button>
+        </div>`;
+      gridEl.querySelector("#btn-reset-filters")?.addEventListener("click", () => {
+        state.group = "all";
+        state.format = "all";
+        state.query = "";
+        searchInput.value = "";
+        syncButtons();
+        drawGrid();
+      });
+      return;
+    }
 
-    dialog.querySelector("#btn-open-in-sim")?.addEventListener("click", () => {
-      stopDialogMedia();
-      dialog.close();
-      ctx.openInSimulator(item);
+    gridEl.innerHTML = filtered.map(renderCard).join("");
+    gridEl.querySelectorAll("video, audio").forEach((m) => {
+      m.addEventListener("play", () => pauseExternalMedia(m.closest(".gallery-card")));
     });
   };
 
-  pauseExternalMedia(dialog);
-  renderDialog();
-  if (!dialog.open) dialog.showModal();
-  dialog.querySelector("#inspector-dialog-title")?.focus({ preventScroll: true });
+  host.querySelector("#btn-go-preview")?.addEventListener("click", () => ctx.navigate("preview"));
+  host.querySelector("#group-filter-row")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-group]");
+    if (!btn) return;
+    state.group = btn.dataset.group;
+    syncButtons();
+    drawGrid();
+  });
+  host.querySelector("#format-filter-row")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-format]");
+    if (!btn) return;
+    state.format = btn.dataset.format;
+    syncButtons();
+    drawGrid();
+  });
+  searchInput?.addEventListener("input", () => {
+    state.query = searchInput.value;
+    drawGrid();
+  });
+  gridEl.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-open-id]");
+    if (trigger) ctx.openInspector(trigger.dataset.openId);
+  });
+  gridEl.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const trigger = e.target.closest("[data-open-id]");
+    if (trigger) { e.preventDefault(); ctx.openInspector(trigger.dataset.openId); }
+  });
 
-  dialog.onclose = () => stopDialogMedia();
+  drawGrid();
 }

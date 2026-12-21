@@ -1,506 +1,424 @@
 /**
- * Dock 3: Trình mô phỏng quảng cáo 3 nền tảng thật (TikTok/Reels 9:16 & Video 4s, Meta Feed 4:5, Shopee Mall 1:1)
- * với công tắc UI / Safe-Zone không tải lại video, nút Play/Mute đồng bộ và Bộ ghép âm thanh Voiceover / BGM.
+ * Mục 4: Khung mô phỏng bố cục hiển thị trên TikTok/Reels (9:16), Facebook (4:5) và Shopee (1:1).
+ * Cân bằng chiều cao hai cột (cột trái ghim dính + thanh thông số tệp gốc & lưu ý mô phỏng, cột phải gọn 4 cột mẫu),
+ * phân biệt rõ khung dựng giả lập với hiển thị thật, bỏ nhãn "Chính hãng" và số tương tác giả lập gây hiểu nhầm.
  */
-import {
-  escapeHtml,
-  icon,
-  formatCredits,
-  qcBadgeHtml,
-  copyToClipboard,
-  showToast,
-  pauseExternalMedia,
-} from "./utils.js";
+import { copyToClipboard, escapeHtml, icon, pauseExternalMedia, showToast } from "./utils.js";
+import { getCreativeInfo } from "./catalog.js";
+import { mountVideoThumbnails } from "./video-thumbnails.js";
 
-const PLATFORM_SUBVIEWS = {
-  tiktok: "TikTok / Reels (9:16 & Video 4s)",
-  meta: "Meta Feed (4:5)",
-  shopee: "Shopee Mall (1:1)",
-};
+const PLATFORMS = [
+  { id: "tiktok", label: "TikTok / Reels 9:16" },
+  { id: "meta", label: "Facebook 4:5" },
+  { id: "shopee", label: "Shopee 1:1" },
+];
 
-const simState = {
-  selectedIdByPlatform: {
-    shopee: "SL_TOFU_A1_1x1",
-    meta: "SL_TOFU_A1_4x5",
-    tiktok: "SL_VID_01_TEXTURE",
-  },
-  shopeeFlashFrame: true,
-  metaHeadlineOverlay: true,
-  tiktokUiOverlay: true,
-  tiktokSafeZone: true,
-  selectedAudioId: "SL_VO_01_UGC",
-  audioVolume: 0.85,
+const sim = {
+  platform: "tiktok",
+  selected: { tiktok: "SL_VID_01_TEXTURE", meta: "SL_TOFU_A1_4x5", shopee: "SL_TOFU_A1_1x1" },
+  showTikTokUi: true,
+  showSafeZone: false,
+  showMetaCopy: true,
+  showShopeeFrame: true,
+  audioId: "SL_VO_01_UGC",
+  volume: 0.9,
 };
 
 function getPools(items) {
   return {
-    shopee: items.filter((i) => i.modality === "image" && i.ratio === "1:1"),
-    meta: items.filter((i) => i.modality === "image" && i.ratio === "4:5"),
     tiktok: [
       ...items.filter((i) => i.modality === "video"),
       ...items.filter((i) => i.modality === "image" && i.ratio === "9:16"),
     ],
+    meta: items.filter((i) => i.modality === "image" && i.ratio === "4:5"),
+    shopee: items.filter((i) => i.modality === "image" && i.ratio === "1:1"),
+    audio: items.filter((i) => i.modality === "audio" || i.modality === "music"),
   };
 }
 
 export function selectSimulatorTargetForItem(item, items) {
   const pools = getPools(items);
   if (item.modality === "audio" || item.modality === "music") {
-    simState.selectedAudioId = item.id;
-    return PLATFORM_SUBVIEWS.tiktok;
+    sim.audioId = item.id;
+    sim.platform = "tiktok";
+    return "tiktok";
   }
   if (item.modality === "video" || item.ratio === "9:16") {
-    if (pools.tiktok.some((p) => p.id === item.id)) simState.selectedIdByPlatform.tiktok = item.id;
-    return PLATFORM_SUBVIEWS.tiktok;
+    sim.platform = "tiktok";
+    sim.selected.tiktok = item.id;
+    return "tiktok";
   }
   if (item.ratio === "4:5") {
-    if (pools.meta.some((p) => p.id === item.id)) simState.selectedIdByPlatform.meta = item.id;
-    return PLATFORM_SUBVIEWS.meta;
+    sim.platform = "meta";
+    sim.selected.meta = item.id;
+    return "meta";
   }
-  if (pools.shopee.some((p) => p.id === item.id)) simState.selectedIdByPlatform.shopee = item.id;
-  return PLATFORM_SUBVIEWS.shopee;
-}
-
-function renderShopeeStage(item) {
-  return `
-    <div class="shopee-card">
-      <div class="shopee-img-wrap">
-        <img src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(item.id)}">
-        <span class="shopee-mall-tag">Shopee Mall</span>
-        <span class="shopee-discount-tag">-15%</span>
-        <div class="shopee-flash-frame" id="sim-shopee-flash-layer" ${simState.shopeeFlashFrame ? "" : "hidden"}>
-          <div class="shopee-flash-ribbon">
-            <span>Flash Sale mùa hè</span>
-            <span>Freeship Xtra</span>
-          </div>
-        </div>
-      </div>
-      <div class="shopee-body">
-        <h4 class="shopee-title">[Chính Hãng] Gel Chống Nắng Trong Suốt SOLA LAB Invisible Air UV Gel SPF50+ PA++++ 50ml</h4>
-        <div class="shopee-badges">
-          <span class="shopee-chip-red">Giảm 25k</span>
-          <span class="shopee-chip-aqua">Freeship Xtra</span>
-          <span class="shopee-chip-aqua">Trả hàng 15 ngày</span>
-        </div>
-        <div class="shopee-price-row">
-          <div>
-            <span class="shopee-price num">389.000đ</span>
-            <span class="shopee-old-price num">460.000đ</span>
-          </div>
-          <span class="shopee-sold num">4,9/5 · Đã bán 2,4k</span>
-        </div>
-        <div class="shopee-hook-note">
-          <strong>Thông điệp thẻ:</strong> ${escapeHtml(item.hook)}
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderMetaStage(item) {
-  return `
-    <div class="meta-card">
-      <div class="meta-head">
-        <div class="meta-avatar">SL</div>
-        <div>
-          <div class="meta-page-name">SOLA LAB Vietnam</div>
-          <div class="meta-sponsored">Được tài trợ · Meta Feed 4:5</div>
-        </div>
-      </div>
-      <p class="meta-copy">${escapeHtml(item.primary_copy)}</p>
-      <div class="meta-media">
-        <img src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(item.id)}">
-        <div class="meta-headline-overlay" id="sim-meta-headline-layer" ${simState.metaHeadlineOverlay ? "" : "hidden"}>
-          ${escapeHtml(item.hook)}
-        </div>
-      </div>
-      <div class="meta-cta-bar">
-        <div>
-          <div class="meta-domain">solalab.vn</div>
-          <div class="meta-cta-hook">${escapeHtml(item.hook)}</div>
-        </div>
-        <span class="meta-cta-btn">${escapeHtml(item.cta)}</span>
-      </div>
-      <div class="meta-actions">
-        <span>Thích</span>
-        <span>Bình luận</span>
-        <span>Chia sẻ</span>
-      </div>
-    </div>
-  `;
-}
-
-function renderTikTokStage(item, selectedAudio) {
-  const isVideo = item.modality === "video";
-  const mediaHtml = isVideo
-    ? `<video id="sim-tiktok-video" class="phone-media" src="./${escapeHtml(item.asset_path)}" loop playsinline muted autoplay></video>`
-    : `<img class="phone-media" src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(item.id)}">`;
-  const audioTicker = selectedAudio
-    ? `Âm thanh ghép thử: ${selectedAudio.id} (${selectedAudio.model})`
-    : "Nhạc gốc · SOLA LAB Invisible Air UV Gel";
-
-  return `
-    <div class="phone-shell">
-      <div class="phone-screen">
-        ${mediaHtml}
-        <div class="tt-ui-layer" id="sim-tt-ui-layer" ${simState.tiktokUiOverlay ? "" : "hidden"}>
-          <div class="tt-top-bar">
-            <span class="tt-top-muted">Đang follow</span>
-            <span class="tt-top-active">Dành cho bạn</span>
-          </div>
-          <div class="tt-right-rail" aria-hidden="true">
-            <div class="tt-rail-item"><span class="tt-rail-circle">SL</span></div>
-            <div class="tt-rail-item">
-              <span class="tt-rail-circle">
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 16.5s-6-3.8-6-8.2A3.4 3.4 0 0 1 10 6a3.4 3.4 0 0 1 6 2.3c0 4.4-6 8.2-6 8.2Z"/></svg>
-              </span>
-              <span>18,4K</span>
-            </div>
-            <div class="tt-rail-item">
-              <span class="tt-rail-circle">
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4.5 14.5 3.5 17l3.2-.8A6.5 6.5 0 1 0 4.5 14.5Z"/></svg>
-              </span>
-              <span>412</span>
-            </div>
-            <div class="tt-rail-item">
-              <span class="tt-rail-circle">
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5.5 4h9v12.5L10 13.5l-4.5 3V4Z"/></svg>
-              </span>
-              <span>1,9K</span>
-            </div>
-            <div class="tt-rail-item">
-              <span class="tt-rail-circle">
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5l5 4.5-5 4.5v-3c-4 0-6.5 1.5-8 4 1-4.5 3.5-7 8-7V5Z"/></svg>
-              </span>
-              <span>620</span>
-            </div>
-          </div>
-          <div class="tt-bottom-info">
-            <div class="tt-shop-pill">${escapeHtml(item.cta)} · 389k</div>
-            <div class="tt-handle">@solalab.official · Tài trợ</div>
-            <div class="tt-caption">${escapeHtml(item.hook)}</div>
-            <div class="tt-audio-ticker" id="sim-tt-audio-ticker">${escapeHtml(audioTicker)}</div>
-          </div>
-        </div>
-        <div class="safezone-layer" id="sim-tt-safezone-layer" aria-label="Lưới vùng an toàn TikTok 9:16" ${simState.tiktokSafeZone ? "" : "hidden"}>
-          <div class="sz-band sz-top"><span class="sz-band-pill">Top 20%</span></div>
-          <div class="sz-band sz-right"><span class="sz-band-pill">18%</span></div>
-          <div class="sz-band sz-bottom"><span class="sz-band-pill">Bottom 25%</span></div>
-          <div class="sz-safe-frame"><span class="sz-safe-tag">Vùng an toàn</span></div>
-        </div>
-      </div>
-    </div>
-    ${
-      isVideo
-        ? `<div class="phone-playback-bar">
-            <button type="button" class="btn btn-sm" id="btn-sim-play-toggle">${icon("pause")}<span>Tạm dừng Video</span></button>
-            <button type="button" class="btn btn-sm" id="btn-sim-mute-toggle">${icon("volume")}<span>Bật âm thanh gốc</span></button>
-          </div>`
-        : ""
-    }
-  `;
-}
-
-function resolvePlatform(subview) {
-  if (subview === PLATFORM_SUBVIEWS.meta) return "meta";
-  if (subview === PLATFORM_SUBVIEWS.shopee) return "shopee";
+  if (pools.shopee.some((x) => x.id === item.id)) {
+    sim.platform = "shopee";
+    sim.selected.shopee = item.id;
+    return "shopee";
+  }
+  sim.platform = "tiktok";
   return "tiktok";
 }
 
-export function renderSimulatorView(host, ctx, subview) {
+function renderTikTokStage(item, audioItem) {
+  const info = getCreativeInfo(item);
+  const audioTitle = audioItem ? getCreativeInfo(audioItem).title : "Chưa chọn tệp âm thanh";
+  const mediaHtml =
+    item.modality === "video"
+      ? `<video id="sim-video" src="./${escapeHtml(item.asset_path)}" autoplay loop muted playsinline></video>`
+      : `<img src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(info.title)}">`;
+
+  return `
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        ${mediaHtml}
+        <div class="tt-ui-layer" id="tt-ui-layer" ${sim.showTikTokUi ? "" : "hidden"}>
+          <div class="tt-top-bar">Khung mô phỏng</div>
+          <div class="tt-right-rail" aria-hidden="true">
+            ${icon("heart")}${icon("message")}${icon("bookmark")}${icon("share")}
+          </div>
+          <div class="tt-bottom-info">
+            <strong>SOLA LAB</strong>
+            <p class="tt-caption">${escapeHtml(info.shortTitle)}</p>
+            <div class="tt-audio-ticker" id="tt-audio-ticker">${escapeHtml(audioTitle)}</div>
+          </div>
+        </div>
+
+        <div class="safezone-layer" id="tt-safezone-layer" ${sim.showSafeZone ? "" : "hidden"} aria-hidden="true">
+          <div class="sz-band sz-top"><span>Vùng trên 20%</span></div>
+          <div class="sz-band sz-bottom"><span>Vùng dưới 25%</span></div>
+          <div class="sz-band sz-right"><span>18%</span></div>
+          <div class="sz-safe-frame"><span>Vùng ước lượng</span></div>
+        </div>
+      </div>
+
+      ${
+        item.modality === "video"
+          ? `<div class="video-bar">
+              <button type="button" class="btn btn-outline btn-xs" id="btn-vid-play">${icon("pause")}<span>Tạm dừng</span></button>
+              <button type="button" class="btn btn-outline btn-xs" id="btn-vid-mute">${icon("volume")}<span>Bật âm gốc</span></button>
+            </div>`
+          : ""
+      }
+    </div>`;
+}
+
+function renderMetaStage(item) {
+  const info = getCreativeInfo(item);
+  return `
+    <div class="fb-card">
+      <div class="fb-head">
+        <span class="fb-avatar">SL</span>
+        <div>
+          <strong>SOLA LAB</strong>
+          <small>Bài đăng mô phỏng</small>
+        </div>
+      </div>
+      <div class="fb-copy" id="fb-copy-block" ${sim.showMetaCopy ? "" : "hidden"}>
+        <p>${escapeHtml(info.caption)}</p>
+      </div>
+      <div class="fb-media">
+        <img src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(info.title)}">
+      </div>
+      <div class="fb-foot">
+        <div>
+          <small>Tiêu đề mẫu</small>
+          <strong>${escapeHtml(info.shortTitle)}</strong>
+        </div>
+        <span class="btn btn-primary btn-xs">${escapeHtml(info.cta)}</span>
+      </div>
+    </div>`;
+}
+
+function renderShopeeStage(item) {
+  const info = getCreativeInfo(item);
+  return `
+    <div class="shopee-card">
+      <div class="shopee-media">
+        <img src="./${escapeHtml(item.asset_path)}" alt="${escapeHtml(info.title)}">
+        <div class="shopee-overlay" id="shopee-overlay" ${sim.showShopeeFrame ? "" : "hidden"}>
+          <span class="shopee-sim-tag">Nhãn góc trái</span>
+          <span class="shopee-promo-tag">Nhãn góc phải</span>
+        </div>
+      </div>
+      <div class="shopee-body">
+        <strong>SOLA LAB / Gel chống nắng giả định</strong>
+        <p>${escapeHtml(info.caption)}</p>
+        <div class="shopee-note">Nét đứt mô phỏng vị trí nhãn trên gian hàng.</div>
+      </div>
+    </div>`;
+}
+
+function renderStageFooterHtml(active, info) {
+  const resText =
+    active.modality === "video"
+      ? `720 × 1280 px (${active.duration_s || 4} giây)`
+      : `${active.qc?.width || 1024} × ${active.qc?.height || 1024} px`;
+  return `
+    <div class="stage-meta-bar">
+      <div class="stage-meta-copy">
+        <strong>${escapeHtml(info.title)}</strong>
+        <span>${escapeHtml(resText)}</span>
+      </div>
+      <div class="stage-meta-actions">
+        <button type="button" class="btn btn-outline btn-xs" id="btn-stage-inspect">${icon("expand")}<span>Xem chi tiết</span></button>
+        <a class="btn btn-outline btn-xs" href="./${escapeHtml(active.asset_path)}" target="_blank" rel="noopener">${icon("external")}<span>Mở tệp gốc</span></a>
+      </div>
+    </div>
+    <div class="sim-disclaimer">
+      Giao diện và nhãn góc minh họa những vị trí có thể che nội dung.
+    </div>`;
+}
+
+export function renderPreviewView(host, ctx) {
   const items = ctx.creatives.items || [];
   const pools = getPools(items);
-  const audioTracks = items.filter((i) => i.modality === "audio" || i.modality === "music");
-  const platform = resolvePlatform(subview);
-  const pool = pools[platform] || [];
+  const pool = pools[sim.platform] || pools.tiktok;
+  const active = pool.find((x) => x.id === sim.selected[sim.platform]) || pool[0];
+  if (active) sim.selected[sim.platform] = active.id;
+  const audioItem = pools.audio.find((a) => a.id === sim.audioId) || pools.audio[0];
+  const info = getCreativeInfo(active);
 
-  const getCurrentItem = () => {
-    const id = simState.selectedIdByPlatform[platform];
-    return pool.find((i) => i.id === id) || pool[0];
-  };
-
-  const renderOverlayPanel = (container, item) => {
-    if (platform === "shopee") {
-      container.innerHTML = `
-        <header class="panel-heading"><div><h3>Lớp kiểm tra Shopee Mall</h3><p>Xác minh khung khuyến mãi không che chữ nhãn SOLA LAB.</p></div></header>
-        <label class="toggle-row">
-          <span>Bật khung Flash Sale và Freeship Xtra</span>
-          <input class="switch" type="checkbox" role="switch" id="chk-shopee-flash" ${simState.shopeeFlashFrame ? "checked" : ""}>
-        </label>
-      `;
-      container.querySelector("#chk-shopee-flash")?.addEventListener("change", (e) => {
-        simState.shopeeFlashFrame = e.target.checked;
-        const layer = document.getElementById("sim-shopee-flash-layer");
-        if (layer) layer.hidden = !simState.shopeeFlashFrame;
-      });
-      return;
-    }
-
-    if (platform === "meta") {
-      container.innerHTML = `
-        <header class="panel-heading"><div><h3>Lớp kiểm tra Meta Feed</h3><p>Kiểm thử độ tương phản khi chèn dòng Hook tiếng Việt lên ảnh gốc.</p></div></header>
-        <label class="toggle-row">
-          <span>Hiển thị dòng Hook tiếng Việt trên ảnh gốc không chữ</span>
-          <input class="switch" type="checkbox" role="switch" id="chk-meta-headline" ${simState.metaHeadlineOverlay ? "checked" : ""}>
-        </label>
-      `;
-      container.querySelector("#chk-meta-headline")?.addEventListener("change", (e) => {
-        simState.metaHeadlineOverlay = e.target.checked;
-        const layer = document.getElementById("sim-meta-headline-layer");
-        if (layer) layer.hidden = !simState.metaHeadlineOverlay;
-      });
-      return;
-    }
-
-    const selectedAudio = audioTracks.find((a) => a.id === simState.selectedAudioId) || null;
-    const syncLabel = item.modality === "video" ? "Phát đồng bộ Video + Audio" : "Phát âm thanh cùng khung 9:16";
-    container.innerHTML = `
-      <header class="panel-heading"><div><h3>Safe-Zone 9:16 và Bộ ghép âm thanh</h3><p>Bật tắt trực tiếp không làm tải lại luồng phát video.</p></div></header>
-      <label class="toggle-row">
-        <span>Lớp giao diện TikTok thật (Like, Bình luận, Giỏ hàng)</span>
-        <input class="switch" type="checkbox" role="switch" id="chk-tt-ui" ${simState.tiktokUiOverlay ? "checked" : ""}>
-      </label>
-      <label class="toggle-row">
-        <span>Lưới Safe-Zone 9:16 (20% trên, 25% dưới, 18% phải)</span>
-        <input class="switch" type="checkbox" role="switch" id="chk-tt-sz" ${simState.tiktokSafeZone ? "checked" : ""}>
-      </label>
-      <div class="mixer-box">
-        <div class="select-field">
-          <label for="sel-tt-audio">Audio:</label>
-          <select id="sel-tt-audio" aria-label="Chọn bản Voiceover hoặc BGM">
-            <option value="">Tắt lớp âm thanh bổ sung</option>
-            ${audioTracks
-              .map(
-                (t) =>
-                  `<option value="${escapeHtml(t.id)}" ${t.id === simState.selectedAudioId ? "selected" : ""}>${escapeHtml(t.id)} (${escapeHtml(t.model)})</option>`
-              )
-              .join("")}
-          </select>
-        </div>
-        ${
-          selectedAudio
-            ? `
-          <audio id="sim-mixer-audio" class="mixer-audio-el" src="./${escapeHtml(selectedAudio.asset_path)}" controls preload="metadata"></audio>
-          <div class="mixer-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-sync-av">${icon("play")}${escapeHtml(syncLabel)}</button>
-            <label class="mixer-vol-label">
-              <span>Âm lượng</span>
-              <input type="range" id="rng-audio-vol" min="0" max="1" step="0.05" value="${simState.audioVolume}" style="width:94px">
-            </label>
+  host.innerHTML = `
+    <section class="page-section preview-page">
+      <div class="container">
+        <div class="view-header">
+          <div>
+            <h1>Xem thử bố cục</h1>
+            <p>Vùng chừa trên khung mô phỏng chỉ là ước lượng.</p>
           </div>
-          <p style="margin:0;font-size:12px;color:var(--muted);line-height:1.5"><strong>Kịch bản:</strong> ${escapeHtml(selectedAudio.primary_copy)}</p>
-        `
-            : `<p style="margin:0;font-size:12px;color:var(--muted)">Chọn bản Voiceover Eleven v4 hoặc nhạc nền Lyria 3 để nghe thử cùng khung dọc 9:16.</p>`
-        }
+          <div class="segmented-tabs" role="tablist" aria-label="Chọn khung tỷ lệ mô phỏng">
+            ${PLATFORMS.map(
+              (p) => `<button type="button" class="seg-tab" role="tab" aria-selected="${p.id === sim.platform}" data-platform="${p.id}">${escapeHtml(p.label)}</button>`
+            ).join("")}
+          </div>
+        </div>
+
+        <div class="preview-layout">
+          <div class="preview-stage-col">
+            <div class="preview-stage-card" id="preview-stage" tabindex="-1" aria-label="Khung xem thử">
+              <div class="stage-byline" aria-live="polite">
+                <strong>${escapeHtml(info.originBadge)}</strong>
+                <span>${escapeHtml(active.ratio)}</span>
+              </div>
+              ${
+                sim.platform === "tiktok"
+                  ? renderTikTokStage(active, audioItem)
+                  : sim.platform === "meta"
+                    ? renderMetaStage(active)
+                    : renderShopeeStage(active)
+              }
+            </div>
+            ${renderStageFooterHtml(active, info)}
+          </div>
+
+          <div class="preview-sidebar">
+            <div class="clean-card">
+              <div class="card-top-row">
+                <h3>Chọn ảnh hoặc video</h3>
+                <span class="subtle-badge">${pool.length} tệp</span>
+              </div>
+              <div class="thumb-grid" id="sim-thumbs">
+                ${pool
+                  .map((it) => {
+                    const t = getCreativeInfo(it);
+                    const thumbMedia =
+                      it.modality === "video"
+                        ? `<canvas data-video-frame="./${escapeHtml(it.asset_path)}" width="180" height="320"></canvas>`
+                        : `<img src="./${escapeHtml(it.asset_path)}" alt="${escapeHtml(t.title)}" loading="lazy">`;
+                    return `
+                      <button type="button" class="thumb-btn${it.id === active.id ? " is-active" : ""}" aria-pressed="${it.id === active.id}" data-pick-id="${escapeHtml(it.id)}">
+                        <span class="thumb-frame" aria-hidden="true">${thumbMedia}</span>
+                        <strong>${escapeHtml(t.shortTitle)}</strong>
+                      </button>`;
+                  })
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="clean-card" id="sim-options-card">
+              <h3>Hiển thị</h3>
+              ${
+                sim.platform === "tiktok"
+                  ? `
+                <label class="switch-row">
+                  <span>Mô phỏng giao diện ứng dụng</span>
+                  <input type="checkbox" class="ui-switch" id="sw-tt-ui" ${sim.showTikTokUi ? "checked" : ""}>
+                </label>
+                <label class="switch-row">
+                  <span>Vùng chừa ước lượng (trên 20%, dưới 25%, phải 18%)</span>
+                  <input type="checkbox" class="ui-switch" id="sw-tt-sz" ${sim.showSafeZone ? "checked" : ""}>
+                </label>
+                <div class="mixer-box">
+                  <label for="sel-audio" class="mixer-label">Nghe thử âm thanh rời</label>
+                  <select id="sel-audio" class="ui-select">
+                    ${pools.audio.map((a) => `<option value="${escapeHtml(a.id)}" ${a.id === sim.audioId ? "selected" : ""}>${escapeHtml(getCreativeInfo(a).title)}</option>`).join("")}
+                  </select>
+                  <audio id="sim-audio" src="./${escapeHtml(audioItem?.asset_path || "")}" controls preload="metadata"></audio>
+                  <p class="mixer-hint">${escapeHtml(audioItem ? getCreativeInfo(audioItem).auditNote : "")}</p>
+                  <div class="mixer-actions">
+                    <button type="button" class="btn btn-primary btn-xs" id="btn-sync-av">${icon("play")}<span>${active.modality === "video" ? "Phát cùng video và tắt âm gốc" : "Phát thử tệp âm thanh rời"}</span></button>
+                  </div>
+                </div>`
+                  : sim.platform === "meta"
+                    ? `
+                <label class="switch-row">
+                  <span>Hiện chú thích phía trên ảnh</span>
+                  <input type="checkbox" class="ui-switch" id="sw-meta-copy" ${sim.showMetaCopy ? "checked" : ""}>
+                </label>`
+                    : `
+                <label class="switch-row">
+                  <span>Hiển thị 2 khung vị trí nhãn góc giả lập</span>
+                  <input type="checkbox" class="ui-switch" id="sw-shopee-frame" ${sim.showShopeeFrame ? "checked" : ""}>
+                </label>`
+              }
+            </div>
+
+            <div class="clean-card">
+              <h3>${escapeHtml(info.copyHeading)}</h3>
+              <p class="hook-line">${escapeHtml(info.hook)}</p>
+              <p class="body-line">${escapeHtml(info.copy)}</p>
+              <p class="body-line">Nút mẫu “${escapeHtml(info.cta)}”</p>
+              ${info.auditNote ? `<p class="inline-audit-line">${escapeHtml(info.auditNote)}</p>` : ""}
+              <div class="section-actions card-foot-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-sim-copy">${icon("copy")}<span>Sao chép văn bản mẫu</span></button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-sim-detail">${icon("eye")}<span>Xem chi tiết</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    `;
+    </section>
+  `;
 
-    window.GlassSelect?.enhanceAll(container);
+  mountVideoThumbnails(host);
+  wireSimulatorEvents(host, ctx, active, info, pools);
+}
 
-    container.querySelector("#chk-tt-ui")?.addEventListener("change", (e) => {
-      simState.tiktokUiOverlay = e.target.checked;
-      const layer = document.getElementById("sim-tt-ui-layer");
-      if (layer) layer.hidden = !simState.tiktokUiOverlay;
+export function revealPreview(host, audio = false) {
+  const stage = host.querySelector(audio ? "#sel-audio" : "#preview-stage");
+  if (!stage) return;
+  stage.focus({ preventScroll: true });
+  stage.scrollIntoView({ block: "start", behavior: "instant" });
+}
+
+function wireSimulatorEvents(host, ctx, active, info, pools) {
+  host.querySelectorAll("[data-platform]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pauseExternalMedia();
+      sim.platform = btn.dataset.platform;
+      renderPreviewView(host, ctx);
     });
-
-    container.querySelector("#chk-tt-sz")?.addEventListener("change", (e) => {
-      simState.tiktokSafeZone = e.target.checked;
-      const layer = document.getElementById("sim-tt-safezone-layer");
-      if (layer) layer.hidden = !simState.tiktokSafeZone;
+  });
+  host.querySelectorAll("[data-pick-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      pauseExternalMedia();
+      sim.selected[sim.platform] = btn.dataset.pickId;
+      renderPreviewView(host, ctx);
+      revealPreview(host);
     });
+  });
 
-    container.querySelector("#sel-tt-audio")?.addEventListener("change", (e) => {
-      container.querySelectorAll("audio").forEach((a) => a.pause());
-      simState.selectedAudioId = e.target.value;
-      const nextAudio = audioTracks.find((a) => a.id === simState.selectedAudioId) || null;
-      const ticker = document.getElementById("sim-tt-audio-ticker");
-      if (ticker) {
-        ticker.textContent = nextAudio
-          ? `Âm thanh ghép thử: ${nextAudio.id} (${nextAudio.model})`
-          : "Nhạc gốc · SOLA LAB Invisible Air UV Gel";
-      }
-      renderOverlayPanel(container, item);
-    });
+  host.querySelector("#btn-sim-copy")?.addEventListener("click", () => {
+    copyToClipboard(`Minh họa AI cho thương hiệu giả định SOLA LAB.\n\n${info.hook}\n\n${info.copy}\n\n${info.auditNote}`, "Đã sao chép văn bản mẫu và lưu ý");
+  });
+  host.querySelector("#btn-sim-detail")?.addEventListener("click", () => ctx.openInspector(active.id));
+  host.querySelector("#btn-stage-inspect")?.addEventListener("click", () => ctx.openInspector(active.id));
 
-    const audioEl = container.querySelector("#sim-mixer-audio");
-    if (audioEl) {
-      audioEl.volume = simState.audioVolume;
-      audioEl.addEventListener("play", () => {
-        const videoEl = document.getElementById("sim-tiktok-video");
-        if (videoEl && !videoEl.muted) videoEl.muted = true;
-      });
-    }
+  const vid = host.querySelector("#sim-video");
+  const aud = host.querySelector("#sim-audio");
+  const playBtn = host.querySelector("#btn-vid-play");
+  const muteBtn = host.querySelector("#btn-vid-mute");
 
-    container.querySelector("#rng-audio-vol")?.addEventListener("input", (e) => {
-      simState.audioVolume = Number(e.target.value);
-      if (audioEl) audioEl.volume = simState.audioVolume;
-    });
-
-    container.querySelector("#btn-sync-av")?.addEventListener("click", () => {
-      pauseExternalMedia(host);
-      const videoEl = document.getElementById("sim-tiktok-video");
-      if (videoEl) {
-        videoEl.dataset.syncedAudio = "true";
-        videoEl.currentTime = 0;
-        videoEl.muted = true;
-        videoEl.play().catch(() => {});
-      }
-      if (audioEl) {
-        audioEl.currentTime = 0;
-        audioEl.volume = simState.audioVolume;
-        audioEl.play().catch(() => {});
-      }
-      showToast(videoEl ? "Đang phát đồng bộ video 4s cùng bản âm thanh đã chọn" : "Đang phát âm thanh cùng khung dọc 9:16");
-    });
+  let resumeAudio = false;
+  const syncVideoBtns = () => {
+    if (!vid) return;
+    if (playBtn) playBtn.innerHTML = vid.paused ? `${icon("play")}<span>Phát tiếp</span>` : `${icon("pause")}<span>Tạm dừng</span>`;
+    if (muteBtn) muteBtn.innerHTML = `${icon("volume")}<span>${vid.muted ? "Bật âm gốc" : "Tắt âm gốc"}</span>`;
   };
 
-  const paintAll = () => {
-    pauseExternalMedia();
-    const item = getCurrentItem();
-    if (!item) return;
-    const selectedAudio = audioTracks.find((a) => a.id === simState.selectedAudioId) || null;
-    const flags = item.qc?.qc_flags || [];
-
-    const stageMarkup =
-      platform === "shopee"
-        ? renderShopeeStage(item)
-        : platform === "meta"
-          ? renderMetaStage(item)
-          : renderTikTokStage(item, selectedAudio);
-
-    host.innerHTML = `
-      <header class="page-head">
-        <div>
-          <h2>${escapeHtml(PLATFORM_SUBVIEWS[platform])}</h2>
-          <p>Xem trước ấn phẩm thật đúng bối cảnh hiển thị của người dùng cuối trước khi nạp Ads Manager.</p>
-        </div>
-        <div class="head-actions">
-          <button type="button" class="btn" id="btn-sim-open-inspector">${icon("eye")}Kiểm định ${escapeHtml(item.id)}</button>
-        </div>
-      </header>
-
-      <div class="sim-layout">
-        <section class="glass-card sim-stage-card" id="sim-stage-host">
-          ${stageMarkup}
-        </section>
-
-        <div class="sim-controls-col">
-          <section class="glass-card">
-            <header class="panel-heading">
-              <div>
-                <h3>Chọn biến thể hiển thị</h3>
-                <p><strong class="num">${pool.length}</strong> ấn phẩm tương thích khung hình hiện tại.</p>
-              </div>
-            </header>
-            <div class="sim-thumb-grid" id="sim-selector-grid">
-              ${pool
-                .map((p) => {
-                  const active = p.id === item.id;
-                  const media =
-                    p.modality === "video"
-                      ? `<video src="./${escapeHtml(p.asset_path)}" preload="metadata" muted playsinline></video>`
-                      : `<img src="./${escapeHtml(p.asset_path)}" alt="${escapeHtml(p.id)}" loading="lazy">`;
-                  return `
-                    <button type="button" class="sim-thumb-btn" data-sim-pick="${escapeHtml(p.id)}" aria-pressed="${active}">
-                      <span class="sim-thumb-media">${media}</span>
-                      <span class="sim-thumb-code">${escapeHtml(p.id)}</span>
-                      <span class="sim-thumb-sub num">${p.modality === "video" ? "Video 4s" : p.ratio} · QC ${escapeHtml(p.qc?.qc_score)}</span>
-                    </button>`;
-                })
-                .join("")}
-            </div>
-          </section>
-
-          <section class="glass-card" id="sim-overlay-panel"></section>
-
-          <section class="glass-card">
-            <header class="panel-heading">
-              <div>
-                <h3>${escapeHtml(item.id)}</h3>
-                <p>${escapeHtml(item.angle_label)}</p>
-              </div>
-              ${qcBadgeHtml(item.qc?.qc_status, item.qc?.qc_score)}
-            </header>
-            <dl class="detail-facts-grid">
-              <div class="detail-fact"><dt>Tầng phễu</dt><dd>${escapeHtml(item.funnel)}</dd></div>
-              <div class="detail-fact"><dt>Mô hình / Tỉ lệ</dt><dd>${escapeHtml(item.model)} (${escapeHtml(item.ratio)})</dd></div>
-              <div class="detail-fact"><dt>Chi phí thực đo</dt><dd class="num">${formatCredits(item.total_credits)} cr (${escapeHtml(item.latency_s)}s)</dd></div>
-              <div class="detail-fact"><dt>CTA đề xuất</dt><dd>${escapeHtml(item.cta)}</dd></div>
-            </dl>
-            <p style="margin:11px 0 0;font-size:12.5px;color:var(--muted)"><strong>Ghi chú:</strong> ${escapeHtml(item.note)}</p>
-            ${flags.length ? `<ul class="flag-list">${flags.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}</ul>` : ""}
-            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-sm" id="btn-sim-copy-copy">${icon("copy")}Sao chép Hook và Copy</button>
-            </div>
-          </section>
-        </div>
-      </div>
-    `;
-
-    const overlayPanel = host.querySelector("#sim-overlay-panel");
-    if (overlayPanel) renderOverlayPanel(overlayPanel, item);
-
-    // Đồng bộ nút phát / tắt tiếng với trạng thái thực của phần tử video
-    const videoEl = host.querySelector("#sim-tiktok-video");
-    const btnPlay = host.querySelector("#btn-sim-play-toggle");
-    const btnMute = host.querySelector("#btn-sim-mute-toggle");
-    const syncVideoBtns = () => {
-      if (!videoEl) return;
-      if (btnPlay) {
-        btnPlay.innerHTML = `${icon(videoEl.paused ? "play" : "pause")}<span>${videoEl.paused ? "Phát tiếp Video" : "Tạm dừng Video"}</span>`;
-      }
-      if (btnMute) {
-        btnMute.innerHTML = `${icon("volume")}<span>${videoEl.muted ? "Bật âm thanh gốc" : "Tắt âm thanh gốc"}</span>`;
-      }
-    };
-    videoEl?.addEventListener("play", syncVideoBtns);
-    videoEl?.addEventListener("pause", syncVideoBtns);
-    videoEl?.addEventListener("volumechange", syncVideoBtns);
-    btnPlay?.addEventListener("click", () => {
-      if (!videoEl) return;
-      const mixerAudio = host.querySelector("#sim-mixer-audio");
-      if (videoEl.paused) {
-        videoEl.play().catch(() => {});
-        if (videoEl.dataset.syncedAudio === "true" && mixerAudio && mixerAudio.paused && !mixerAudio.ended) {
-          mixerAudio.play().catch(() => {});
-        }
-      } else {
-        videoEl.pause();
-        if (mixerAudio && !mixerAudio.paused) mixerAudio.pause();
-      }
-      syncVideoBtns();
-    });
-    btnMute?.addEventListener("click", () => {
-      if (!videoEl) return;
-      videoEl.muted = !videoEl.muted;
-      if (!videoEl.muted) {
-        delete videoEl.dataset.syncedAudio;
-        const mixerAudio = host.querySelector("#sim-mixer-audio");
-        if (mixerAudio && !mixerAudio.paused) mixerAudio.pause();
-      }
-      syncVideoBtns();
-    });
+  if (vid) {
     syncVideoBtns();
-
-    host.querySelectorAll("[data-sim-pick]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (simState.selectedIdByPlatform[platform] === btn.dataset.simPick) return;
-        simState.selectedIdByPlatform[platform] = btn.dataset.simPick;
-        paintAll();
-      });
+    vid.addEventListener("play", syncVideoBtns);
+    vid.addEventListener("pause", syncVideoBtns);
+    vid.addEventListener("volumechange", syncVideoBtns);
+    playBtn?.addEventListener("click", () => {
+      if (vid.paused) {
+        vid.play().catch(() => showToast("Không phát được video. Thử mở tệp gốc.", true));
+        if (resumeAudio && vid.muted && aud) {
+          aud.play().catch(() => showToast("Nhấn phát trên thanh âm thanh để nghe tiếp.", true));
+        }
+        resumeAudio = false;
+      } else {
+        resumeAudio = Boolean(aud && !aud.paused);
+        vid.pause();
+        aud?.pause();
+      }
     });
-
-    host.querySelector("#btn-sim-open-inspector")?.addEventListener("click", () => {
-      ctx.openInspector(item.id);
+    aud?.addEventListener("play", () => {
+      resumeAudio = false;
+      vid.muted = true;
     });
-
-    host.querySelector("#btn-sim-copy-copy")?.addEventListener("click", () => {
-      copyToClipboard(
-        `[${item.id}] Hook: ${item.hook}\nPrimary Copy: ${item.primary_copy}\nCTA: ${item.cta}`,
-        `Đã sao chép nội dung quảng cáo ${item.id}`
-      );
+    aud?.addEventListener("ended", () => { resumeAudio = false; });
+    muteBtn?.addEventListener("click", () => {
+      resumeAudio = false;
+      vid.muted = !vid.muted;
+      if (!vid.muted && aud && !aud.paused) aud.pause();
+      syncVideoBtns();
     });
-  };
+  }
 
-  paintAll();
+  host.querySelector("#sw-tt-ui")?.addEventListener("change", (e) => {
+    sim.showTikTokUi = e.target.checked;
+    const layer = host.querySelector("#tt-ui-layer");
+    if (layer) layer.hidden = !sim.showTikTokUi;
+  });
+  host.querySelector("#sw-tt-sz")?.addEventListener("change", (e) => {
+    sim.showSafeZone = e.target.checked;
+    const layer = host.querySelector("#tt-safezone-layer");
+    if (layer) layer.hidden = !sim.showSafeZone;
+  });
+  host.querySelector("#sw-meta-copy")?.addEventListener("change", (e) => {
+    sim.showMetaCopy = e.target.checked;
+    const el = host.querySelector("#fb-copy-block");
+    if (el) el.hidden = !sim.showMetaCopy;
+  });
+  host.querySelector("#sw-shopee-frame")?.addEventListener("change", (e) => {
+    sim.showShopeeFrame = e.target.checked;
+    const el = host.querySelector("#shopee-overlay");
+    if (el) el.hidden = !sim.showShopeeFrame;
+  });
+
+  host.querySelector("#sel-audio")?.addEventListener("change", (e) => {
+    resumeAudio = false;
+    sim.audioId = e.target.value;
+    const chosen = pools.audio.find((a) => a.id === sim.audioId);
+    if (aud && chosen) {
+      aud.pause();
+      aud.src = `./${chosen.asset_path}`;
+      aud.load();
+    }
+    const chosenInfo = chosen ? getCreativeInfo(chosen) : null;
+    const ticker = host.querySelector("#tt-audio-ticker");
+    if (ticker && chosenInfo) ticker.textContent = `${chosenInfo.title}`;
+    const hint = host.querySelector(".mixer-hint");
+    if (hint && chosenInfo) hint.textContent = chosenInfo.auditNote;
+  });
+
+  host.querySelector("#btn-sync-av")?.addEventListener("click", () => {
+    pauseExternalMedia(host.querySelector(".preview-layout"));
+    if (vid) {
+      vid.muted = true;
+      vid.currentTime = 0;
+      vid.play().catch(() => showToast("Không phát được video. Thử mở tệp gốc.", true));
+      syncVideoBtns();
+    }
+    if (aud) {
+      aud.volume = sim.volume;
+      aud.currentTime = 0;
+      aud.play().catch(() => showToast("Nhấn nút phát trên thanh âm thanh để nghe.", true));
+    }
+  });
 }

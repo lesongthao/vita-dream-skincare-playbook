@@ -1,7 +1,38 @@
 /**
- * Tiện ích chung: bảo vệ XSS, định dạng số tiếng Việt (số 0 mở), xuất CSV UTF-8 BOM,
- * tải tệp tĩnh, quản lý âm thanh/video, toast SoftUI và chuyển đổi Markdown.
+ * Tiện ích dùng chung: thoát HTML chống XSS, chuẩn hóa tiếng Việt không dấu,
+ * định dạng số mở, biểu tượng SVG nét mảnh, sao chép, tải tệp, hộp thoại và Markdown.
  */
+
+const SVG_PATHS = {
+  heart: '<path d="M12 20 3.8 12a5.5 5.5 0 0 1 8.2-7 5.5 5.5 0 0 1 8.2 7Z"/>',
+  message: '<path d="M21 11a9 8 0 0 1-9 8H7l-4 2 1-5a9 8 0 1 1 17-5Z"/>',
+  bookmark: '<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5Z"/>',
+  share: '<path d="M14 4l8 7-8 7v-4c-5 0-9 1-12 5 1-7 4-10 12-11Z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  check: '<path d="M5 12.5 9.5 17 19 7.5"/>',
+  ban: '<circle cx="12" cy="12" r="9"/><path d="m6.5 6.5 11 11"/>',
+  compare: '<rect x="3.5" y="4.5" width="7" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="7" height="15" rx="1.5"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  download: '<path d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/>',
+  expand: '<path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/>',
+  external: '<path d="M14 4h6v6M20 4l-9 9M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>',
+  zoomIn: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>',
+  zoomOut: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+  eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>',
+  play: '<path d="M7 5.5v13l11-6.5-11-6.5Z"/>',
+  pause: '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>',
+  volume: '<path d="M4 9.5h4l5-4v13l-5-4H4v-5Z"/><path d="M17 9a4.5 4.5 0 0 1 0 6"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/>',
+  workflow: '<rect x="3" y="4" width="6" height="5" rx="1.2"/><rect x="15" y="4" width="6" height="5" rx="1.2"/><rect x="9" y="15" width="6" height="5" rx="1.2"/><path d="M6 9v3h12V9M12 12v3"/>',
+  document: '<path d="M6 3.5h8l4 4v13a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20.5v-15A1.5 1.5 0 0 1 6 3.5Z"/><path d="M14 3.5V8h4M8.5 12h7M8.5 15.5h5"/>',
+  image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="m20.5 15.5-4.5-4.5-6.5 6.5"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-2.8v9.6L16 14"/>',
+  shield: '<path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  arrowRight: '<path d="M5 12h14m0 0-5-5m5 5-5 5"/>',
+};
 
 export function escapeHtml(value) {
   return String(value ?? "")
@@ -12,9 +43,6 @@ export function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-/**
- * Chuẩn hóa chuỗi tiếng Việt về dạng không dấu, chữ thường để hỗ trợ tìm kiếm linh hoạt.
- */
 export function foldVietnamese(value) {
   return String(value ?? "")
     .normalize("NFD")
@@ -24,8 +52,8 @@ export function foldVietnamese(value) {
 }
 
 export function icon(name) {
-  if (window.GlassNavigation?.icon) return window.GlassNavigation.icon(name);
-  return `<img class="ui-icon" src="images/icons/${escapeHtml(name)}.svg" alt="">`;
+  const path = SVG_PATHS[name] || SVG_PATHS.document;
+  return `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 }
 
 export function formatVnNumber(num, decimals = 0) {
@@ -44,30 +72,12 @@ export function formatCredits(num) {
   return formatVnNumber(n, hasFraction ? 1 : 0);
 }
 
-export function qcBadgeTone(status) {
-  if (status === "PASS") return "green";
-  if (status === "WARN") return "amber";
-  return "rose";
-}
-
-export function qcBadgeHtml(status, score) {
-  const tone = qcBadgeTone(status);
-  const label = score !== undefined && score !== null ? `QC ${score} · ${status}` : String(status || "");
-  return `<span class="badge ${tone}"><i class="status-dot" aria-hidden="true"></i>${escapeHtml(label)}</span>`;
-}
-
-export function funnelBadgeHtml(funnel) {
-  const map = { ANCHOR: "violet", TOFU: "blue", MOFU: "green", BOFU: "amber", ALL: "slate" };
-  const label = funnel === "ALL" ? "Dùng chung" : funnel;
-  return `<span class="badge ${map[funnel] || "slate"}">${escapeHtml(label)}</span>`;
-}
-
 export function showToast(message, isError = false) {
   const stack = document.getElementById("toast-stack");
   if (!stack) return;
   while (stack.children.length >= 2) stack.firstElementChild?.remove();
   const el = document.createElement("div");
-  el.className = `toast glass-popover${isError ? " error" : ""}`;
+  el.className = `toast-item${isError ? " is-error" : ""}`;
   el.setAttribute("role", isError ? "alert" : "status");
   el.innerHTML = `${icon(isError ? "ban" : "check")}<span>${escapeHtml(message)}</span>`;
   stack.append(el);
@@ -107,67 +117,36 @@ export function downloadTextFile(filename, content, mimeType = "application/json
   showToast(`Đã tải xuống ${filename}`);
 }
 
-export function csvCell(value) {
-  let s = String(value ?? "").replace(/\r?\n/g, " ");
-  if (typeof value === "string" && /^[=+@-]/.test(s)) s = "'" + s;
-  if (/[",]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-  return s;
-}
-
-export function downloadCsvWithBom(filename, headers, rows) {
-  const lines = [headers.map(csvCell).join(","), ...rows.map((row) => row.map(csvCell).join(","))];
-  const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showToast(`Đã xuất tệp ${filename} (UTF-8 BOM cho Excel)`);
-}
-
-export function buildAdSetName(item) {
-  if (item.funnel === "ANCHOR") return "SOLA_Master_Digital_Twin";
-  if (item.modality === "audio" || item.modality === "music") return `SOLA_Audio_${item.funnel}`;
-  const tag = item.modality === "video" ? "Motion4s" : "Static";
-  return `SOLA_${item.funnel}_${item.angle_id}_${tag}`;
-}
-
-export function exportCampaignCsv(rows) {
-  const headers = [
-    "campaign_name", "ad_set", "ad_name", "funnel", "angle", "placement",
-    "ratio", "modality", "model", "hook", "primary_copy", "cta",
-    "qc_score", "qc_status", "credits_total", "asset_file", "session_id",
-  ];
-  const dataRows = rows.map((item) => [
-    "SOLA_LAB_Summer_UV_Gel_FullFunnel",
-    buildAdSetName(item),
-    item.id,
-    item.funnel,
-    item.angle_label,
-    item.channel,
-    item.ratio,
-    item.modality,
-    item.model,
-    item.hook,
-    item.primary_copy,
-    item.cta,
-    item.qc?.qc_score ?? "",
-    item.qc?.qc_status ?? "",
-    item.total_credits,
-    item.asset_path,
-    item.session_id,
-  ]);
-  downloadCsvWithBom("SOLA_LAB_Media_Buying_Kit.csv", headers, dataRows);
-}
-
 export function pauseExternalMedia(exceptContainer = null) {
   document.querySelectorAll("video, audio").forEach((el) => {
     if (exceptContainer && exceptContainer.contains(el)) return;
     if (!el.paused) el.pause();
   });
+}
+
+export function openAppDialog({ title, subtitle = "", bodyHtml, footHtml = "", size = "default", onMount }) {
+  const dialog = document.getElementById("app-dialog");
+  const titleEl = document.getElementById("dialog-title");
+  const subEl = document.getElementById("dialog-subtitle");
+  const bodyEl = document.getElementById("dialog-body");
+  const footEl = document.getElementById("dialog-foot");
+  if (!dialog || !titleEl || !bodyEl || !footEl) return null;
+
+  pauseExternalMedia(dialog);
+  dialog.dataset.size = size;
+  titleEl.textContent = title;
+  if (subEl) {
+    subEl.textContent = subtitle;
+    subEl.hidden = !subtitle;
+  }
+  bodyEl.innerHTML = bodyHtml;
+  footEl.innerHTML = footHtml;
+  footEl.hidden = !footHtml;
+
+  if (!dialog.open) dialog.showModal();
+  bodyEl.scrollTop = 0;
+  if (typeof onMount === "function") onMount({ dialog, bodyEl, footEl });
+  return dialog;
 }
 
 function renderInlineMarkdown(text) {
@@ -178,9 +157,6 @@ function renderInlineMarkdown(text) {
   return out;
 }
 
-/**
- * Chuyển đổi PLAYBOOK.md sang HTML an toàn, hỗ trợ danh sách có thứ tự lồng danh sách gạch đầu dòng và bảng cuộn ngang.
- */
 export function renderSimpleMarkdown(mdText) {
   const cleaned = String(mdText || "").replace(/^---[\s\S]*?---\s*/, "");
   const lines = cleaned.split(/\r?\n/);
@@ -202,9 +178,8 @@ export function renderSimpleMarkdown(mdText) {
     if (!tableRows.length) return;
     const [headerLine, , ...bodyLines] = tableRows;
     const parseRow = (line) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
-    const headers = parseRow(headerLine);
-    html.push('<div class="table-scroll"><table><thead><tr>');
-    headers.forEach((h) => html.push(`<th>${renderInlineMarkdown(h)}</th>`));
+    html.push('<div class="table-scroll"><table class="md-table"><thead><tr>');
+    parseRow(headerLine).forEach((h) => html.push(`<th>${renderInlineMarkdown(h)}</th>`));
     html.push("</tr></thead><tbody>");
     bodyLines.forEach((rowLine) => {
       html.push("<tr>");
@@ -229,30 +204,25 @@ export function renderSimpleMarkdown(mdText) {
       continue;
     }
     flushTable();
-
-    if (line.startsWith("# ")) {
-      closeLists();
-      html.push(`<h1>${renderInlineMarkdown(line.slice(2))}</h1>`);
-    } else if (line.startsWith("## ")) {
-      closeLists();
-      html.push(`<h2>${renderInlineMarkdown(line.slice(3))}</h2>`);
-    } else if (line.startsWith("### ")) {
-      closeLists();
-      html.push(`<h3>${renderInlineMarkdown(line.slice(4))}</h3>`);
-    } else if (/^\d+\.\s+/.test(line)) {
-      if (inTopUl) { html.push("</ul>"); inTopUl = false; }
+    if (line.startsWith("# ")) { closeLists(); html.push(`<h3>${renderInlineMarkdown(line.slice(2))}</h3>`); }
+    else if (line.startsWith("## ")) { closeLists(); html.push(`<h4>${renderInlineMarkdown(line.slice(3))}</h4>`); }
+    else if (line.startsWith("### ")) { closeLists(); html.push(`<h5>${renderInlineMarkdown(line.slice(4))}</h5>`); }
+    else if (/^\d+\.\s+/.test(line)) {
       if (inNestedUl) { html.push("</ul>"); inNestedUl = false; }
       if (olItemOpen) { html.push("</li>"); olItemOpen = false; }
-      if (!inOl) { inOl = true; html.push("<ol>"); }
+      if (inTopUl) { html.push("</ul>"); inTopUl = false; }
+      if (!inOl) { html.push("<ol>"); inOl = true; }
       html.push(`<li>${renderInlineMarkdown(line.replace(/^\d+\.\s+/, ""))}`);
       olItemOpen = true;
-    } else if (line.startsWith("- ")) {
-      if (inOl && indent >= 2) {
-        if (!inNestedUl) { inNestedUl = true; html.push("<ul>"); }
-        html.push(`<li>${renderInlineMarkdown(line.slice(2))}</li>`);
+    } else if (/^[-*]\s+/.test(line)) {
+      const text = renderInlineMarkdown(line.slice(2));
+      if (inOl && olItemOpen && indent >= 2) {
+        if (!inNestedUl) { html.push("<ul>"); inNestedUl = true; }
+        html.push(`<li>${text}</li>`);
       } else {
-        if (!inTopUl) { closeLists(); inTopUl = true; html.push("<ul>"); }
-        html.push(`<li>${renderInlineMarkdown(line.slice(2))}</li>`);
+        if (inOl) closeLists();
+        if (!inTopUl) { html.push("<ul>"); inTopUl = true; }
+        html.push(`<li>${text}</li>`);
       }
     } else {
       closeLists();
@@ -261,5 +231,5 @@ export function renderSimpleMarkdown(mdText) {
   }
   closeLists();
   flushTable();
-  return html.join("\n");
+  return html.join("");
 }

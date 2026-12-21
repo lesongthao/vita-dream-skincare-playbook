@@ -1,0 +1,584 @@
+{
+  "kind": "pam.workflow",
+  "version": 1,
+  "exportedAt": "2026-12-21T12:28:32.187Z",
+  "workflow": {
+    "name": "SOLA LAB · Full-Funnel Performance Ad Factory",
+    "description": "",
+    "graph": {
+      "edges": [
+        {
+          "id": "edge-1",
+          "source": "ask-1",
+          "target": "text-1"
+        },
+        {
+          "id": "edge-2",
+          "source": "text-1",
+          "target": "text-2"
+        },
+        {
+          "id": "edge-3",
+          "source": "text-2",
+          "target": "if-1"
+        },
+        {
+          "id": "edge-4",
+          "port": "then",
+          "source": "if-1",
+          "target": "foreach-1"
+        },
+        {
+          "id": "edge-5",
+          "port": "then",
+          "source": "if-1",
+          "target": "image-1"
+        },
+        {
+          "id": "edge-6",
+          "port": "then",
+          "source": "if-1",
+          "target": "image-2"
+        },
+        {
+          "id": "edge-7",
+          "port": "then",
+          "source": "if-1",
+          "target": "image-3"
+        },
+        {
+          "id": "edge-8",
+          "port": "then",
+          "source": "if-1",
+          "target": "image-4"
+        },
+        {
+          "id": "edge-9",
+          "port": "then",
+          "source": "if-1",
+          "target": "foreach-2"
+        },
+        {
+          "id": "edge-10",
+          "source": "media-1",
+          "target": "foreach-1"
+        },
+        {
+          "id": "edge-11",
+          "source": "media-1",
+          "target": "image-1"
+        },
+        {
+          "id": "edge-12",
+          "source": "media-1",
+          "target": "image-3"
+        },
+        {
+          "id": "edge-13",
+          "source": "media-2",
+          "target": "image-2"
+        },
+        {
+          "id": "edge-14",
+          "source": "media-2",
+          "target": "image-4"
+        },
+        {
+          "id": "edge-15",
+          "source": "image-1",
+          "target": "video-1"
+        },
+        {
+          "id": "edge-16",
+          "source": "image-2",
+          "target": "video-1"
+        },
+        {
+          "id": "edge-17",
+          "source": "image-3",
+          "target": "video-2"
+        },
+        {
+          "id": "edge-18",
+          "source": "image-4",
+          "target": "video-2"
+        },
+        {
+          "id": "edge-19",
+          "source": "foreach-1",
+          "target": "agent-1"
+        },
+        {
+          "id": "edge-20",
+          "source": "foreach-2",
+          "target": "agent-1"
+        },
+        {
+          "id": "edge-21",
+          "source": "video-1",
+          "target": "agent-1"
+        },
+        {
+          "id": "edge-22",
+          "source": "video-2",
+          "target": "agent-1"
+        },
+        {
+          "id": "edge-23",
+          "source": "speech-1",
+          "target": "agent-1"
+        },
+        {
+          "id": "edge-24",
+          "source": "music-1",
+          "target": "agent-1"
+        },
+        {
+          "id": "edge-25",
+          "source": "agent-1",
+          "target": "text-3"
+        },
+        {
+          "id": "edge-26",
+          "source": "text-1",
+          "target": "speech-1"
+        },
+        {
+          "id": "edge-27",
+          "port": "then",
+          "source": "if-1",
+          "target": "music-1"
+        },
+        {
+          "id": "edge-28",
+          "source": "image-1",
+          "target": "foreach-2"
+        },
+        {
+          "id": "edge-29",
+          "source": "image-2",
+          "target": "foreach-2"
+        },
+        {
+          "id": "edge-30",
+          "source": "image-3",
+          "target": "foreach-2"
+        },
+        {
+          "id": "edge-31",
+          "source": "image-4",
+          "target": "foreach-2"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "ask-1",
+          "type": "ask",
+          "label": "Thông tin SKU & chiến dịch",
+          "config": {
+            "fields": [
+              {
+                "key": "sku-name-core-usp-target-audience-summer",
+                "question": "SKU Name, Core USP, Target Audience, Summer Campaign Offer, & Channels (Shopee/Meta/TikTok)",
+                "required": true
+              }
+            ]
+          },
+          "position": {
+            "x": 60,
+            "y": 963.5
+          }
+        },
+        {
+          "id": "text-1",
+          "type": "text",
+          "label": "Chiến lược 4 góc phễu (JSON)",
+          "config": {
+            "refs": [],
+            "prompt": "@[Thông tin SKU & chiến dịch](step:ask-1)Generate a structured JSON strategy with 4 full-funnel performance ad angles for SOLA LAB Invisible Air UV Gel: 1) TOFU Pain 38C, 2) MOFU Texture Proof, 3) MOFU Office Routine, 4) BOFU Duo & Compare. Include hook, visual direction, copy, CTA, and aspect ratio specs (1:1, 4:5, 9:16)."
+          },
+          "position": {
+            "x": 436,
+            "y": 977.5
+          }
+        },
+        {
+          "id": "media-1",
+          "type": "media",
+          "label": "Anchor 01 · Bottle Packshot",
+          "config": {
+            "sources": [
+              "[đã ẩn đường dẫn nguồn]"
+            ]
+          },
+          "position": {
+            "x": 60,
+            "y": 1258.5
+          }
+        },
+        {
+          "id": "media-2",
+          "type": "media",
+          "label": "Anchor 02 · Gel Texture Macro",
+          "config": {
+            "sources": [
+              "[đã ẩn đường dẫn nguồn]"
+            ]
+          },
+          "position": {
+            "x": 60,
+            "y": 1698.5
+          }
+        },
+        {
+          "id": "text-2",
+          "type": "text",
+          "label": "Rà soát rủi ro chính sách Meta/TikTok",
+          "config": {
+            "refs": [],
+            "prompt": "@[Chiến lược 4 góc phễu (JSON)](step:text-1)Audit all 4 ad angles against Meta & TikTok Beauty/Cosmetic Ad Policies: strip banned medical/absolute claims (\"100% UV block\", \"treats acne\", \"dermatologist cure\"), replace with compliant cosmetic phrasing, and output status: PASS or FIX."
+          },
+          "position": {
+            "x": 812,
+            "y": 977.5
+          }
+        },
+        {
+          "id": "if-1",
+          "type": "if",
+          "label": "Compliance Gate (Pass/Fix)",
+          "config": {
+            "op": "equals",
+            "ref": "@step:text-2",
+            "value": "PASS"
+          },
+          "position": {
+            "x": 1188,
+            "y": 973
+          }
+        },
+        {
+          "id": "foreach-1",
+          "type": "foreach",
+          "label": "Lặp ảnh Shopee 1:1",
+          "config": {
+            "over": [
+              "1:1 Shopee Main Packshot",
+              "1:1 Shopee Flash Sale Badge",
+              "1:1 Shopee Free-Ship Promo"
+            ]
+          },
+          "position": {
+            "x": 1564,
+            "y": 885
+          }
+        },
+        {
+          "id": "image-1",
+          "type": "image",
+          "label": "TOFU · Nắng 38°C · 4:5",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:media-1",
+                "role": "Reference",
+                "caption": "When to use"
+              }
+            ],
+            "count": 1,
+            "prompt": "Generate TOFU high-heat 38C urban commute pain-point key visual featuring @Anchor 01 · Bottle Packshot and @Anchor 02 · Gel Texture Macro, cooling weightless invisible finish, per @Compliance Gate (Pass/Fix) guidelines. @[Anchor 01 · Bottle Packshot](step:media-1)",
+            "aspectRatio": "4:5"
+          },
+          "position": {
+            "x": 1564,
+            "y": 1337
+          }
+        },
+        {
+          "id": "image-2",
+          "type": "image",
+          "label": "MOFU · Cận cảnh gel · 1:1",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:media-2",
+                "role": "Reference",
+                "caption": "When to use"
+              }
+            ],
+            "count": 1,
+            "prompt": "Generate MOFU extreme macro gel texture proof visual highlighting @Anchor 02 · Gel Texture Macro fast-absorbing watery droplets with @Anchor 01 · Bottle Packshot on frosted acrylic. @[Anchor 02 · Gel Texture Macro](step:media-2)",
+            "aspectRatio": "1:1"
+          },
+          "position": {
+            "x": 1564,
+            "y": 1604
+          }
+        },
+        {
+          "id": "image-3",
+          "type": "image",
+          "label": "MOFU · Buổi sáng đi làm · 4:5",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:media-1",
+                "role": "Reference",
+                "caption": "When to use"
+              }
+            ],
+            "count": 1,
+            "prompt": "Generate MOFU clean modern Vietnamese office morning skincare routine visual integrating @Anchor 01 · Bottle Packshot under makeup with zero white cast. @[Anchor 01 · Bottle Packshot](step:media-1)",
+            "aspectRatio": "4:5"
+          },
+          "position": {
+            "x": 1564,
+            "y": 1871
+          }
+        },
+        {
+          "id": "image-4",
+          "type": "image",
+          "label": "BOFU · So sánh Duo · 9:16",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:media-2",
+                "role": "Reference",
+                "caption": "When to use"
+              }
+            ],
+            "count": 1,
+            "prompt": "Generate BOFU conversion duo comparison layout contrasting sticky heavy sunscreen vs SOLA LAB @Anchor 01 · Bottle Packshot + @Anchor 02 · Gel Texture Macro with clean space for offer badge. @[Anchor 02 · Gel Texture Macro](step:media-2)",
+            "aspectRatio": "9:16"
+          },
+          "position": {
+            "x": 1564,
+            "y": 2138
+          }
+        },
+        {
+          "id": "foreach-2",
+          "type": "foreach",
+          "label": "Lặp Safe-Zone 9:16",
+          "config": {
+            "over": [
+              "9:16 TikTok Top/Bottom Safe-Zone",
+              "9:16 IG Reels Safe-Zone"
+            ]
+          },
+          "position": {
+            "x": 2116,
+            "y": 80
+          }
+        },
+        {
+          "id": "video-1",
+          "type": "video",
+          "label": "Video hook 01 · Gel macro 4s",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:image-2",
+                "role": "Reference",
+                "caption": "When to use"
+              }
+            ],
+            "count": 1,
+            "prompt": "4-second ultra-crisp vertical 9:16 motion hook: macro water-gel swatch gliding across frosted glass with sunlit refractive highlights using @Anchor 02 · Gel Texture Macro.  @[MOFU · Cận cảnh gel · 1:1](step:image-2)",
+            "aspectRatio": "9:16",
+            "durationSeconds": 4
+          },
+          "position": {
+            "x": 2116,
+            "y": 2142
+          }
+        },
+        {
+          "id": "video-2",
+          "type": "video",
+          "label": "Video hook 02 · Xoay quanh chai 4s",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:image-3",
+                "role": "Reference",
+                "caption": "When to use"
+              }
+            ],
+            "count": 1,
+            "prompt": "4-second luxury beauty hero orbit around @Anchor 01 · Bottle Packshot on warm limestone pedestal with golden sunlight sweep. @[MOFU · Buổi sáng đi làm · 4:5](step:image-3) ",
+            "aspectRatio": "9:16",
+            "durationSeconds": 4
+          },
+          "position": {
+            "x": 2116,
+            "y": 2409
+          }
+        },
+        {
+          "id": "speech-1",
+          "type": "speech",
+          "label": "Giọng tổng hợp · chia sẻ / kiểu chuyên gia",
+          "config": {
+            "prompt": "Nắng 38 độ ngoài đường nhưng da vẫn thoáng nhẹ như không! SOLA LAB Invisible Air UV Gel SPF50+ PA++++ — thấm nhanh tức thì, không vệt trắng, chuẩn lớp lót cho ngày hè năng động. @[Chiến lược 4 góc phễu (JSON)](step:text-1)",
+            "instructions": "Ấm áp, tự nhiên kiểu UGC beauty creator kết hợp chuyên gia, nhịp gọn gàng năng động"
+          },
+          "position": {
+            "x": 812,
+            "y": 1244.5
+          }
+        },
+        {
+          "id": "music-1",
+          "type": "music",
+          "label": "Nhạc nền · Ambient mùa hè",
+          "config": {
+            "refs": [],
+            "prompt": "Airy minimal luxury summer ambient instrumental, crisp water-droplet chimes, soft synth pad, 108 BPM, uplifting clean skincare commercial vibe, no vocals."
+          },
+          "position": {
+            "x": 1564,
+            "y": 2405
+          }
+        },
+        {
+          "id": "agent-1",
+          "type": "agent",
+          "label": "QC Safe-Zone & Naming Packager",
+          "config": {
+            "prompt": "Audit all visual, motion, voiceover, and BGM outputs for Meta/TikTok/Shopee 9:16 & 4:5 safe-zones and package with standardized SOLA_LAB_{Funnel}_{Angle}_{Ratio}_v1 naming. @[Lặp ảnh Shopee 1:1](step:foreach-1) @[Lặp Safe-Zone 9:16](step:foreach-2) @[Video hook 01 · Gel macro 4s](step:video-1) @[Video hook 02 · Xoay quanh chai 4s](step:video-2) @[Giọng tổng hợp · chia sẻ / kiểu chuyên gia](step:speech-1) @[Nhạc nền · Ambient mùa hè](step:music-1)"
+          },
+          "position": {
+            "x": 2668,
+            "y": 977.5
+          }
+        },
+        {
+          "id": "text-3",
+          "type": "text",
+          "label": "Nội dung kế hoạch media · CSV",
+          "config": {
+            "refs": [],
+            "prompt": "Compile final Media Buying Campaign CSV from @QC Safe-Zone & Naming Packager with columns: campaign_name, adset_angle, placement_ratio (1:1|4:5|9:16), hook_text, primary_copy, cta, asset_filename, compliance_status. @[QC Safe-Zone & Naming Packager](step:agent-1)"
+          },
+          "position": {
+            "x": 3044,
+            "y": 977.5
+          }
+        },
+        {
+          "id": "image-5",
+          "type": "image",
+          "label": "Ảnh Shopee 1:1",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:media-1",
+                "role": "Reference",
+                "caption": "When to use"
+              }
+            ],
+            "count": 1,
+            "prompt": "Tạo một ảnh SOLA LAB 1:1 cho mục hiện tại của vòng lặp: @step:item. Giữ nguyên hình dáng, màu sắc và nhãn chai theo ảnh tham chiếu; bố cục thương mại sạch, ánh sáng tự nhiên. Dành chỗ cho thông tin ưu đãi đã xác nhận, không tự bịa giá hay điều kiện. Ảnh tham chiếu:@[Anchor 01 · Bottle Packshot](step:media-1) ",
+            "aspectRatio": "1:1"
+          },
+          "parentId": "foreach-1",
+          "position": {
+            "x": 40,
+            "y": 112
+          }
+        },
+        {
+          "id": "safezone-tofu",
+          "type": "image",
+          "label": "Safe-Zone 9:16 · TOFU Nắng 38°C",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:image-1",
+                "role": "Reference",
+                "caption": "Ảnh nguồn TOFU Pain 38C"
+              }
+            ],
+            "count": 1,
+            "prompt": "Chuyển ảnh nguồn thành bản 9:16 an toàn cho nền tảng của mục hiện tại: @step:item. Nếu mục là TikTok, chừa vùng trống phía trên và phía dưới cho giao diện TikTok; nếu là IG Reels, chừa vùng trống phía trên và phía dưới cho giao diện Reels. Đặt chủ thể và nhãn ở vùng giữa an toàn. Giữ nguyên chủ thể, hình dáng, màu sắc, nhãn chai và bố cục chính theo ảnh nguồn. Không thêm giá, ưu đãi, điều kiện hay công dụng mới. Không thêm chữ mới. Ảnh nguồn: @[TOFU · Nắng 38°C · 4:5](step:image-1)",
+            "aspectRatio": "9:16"
+          },
+          "parentId": "foreach-2",
+          "position": {
+            "x": 40,
+            "y": 382
+          }
+        },
+        {
+          "id": "safezone-mofu-texture",
+          "type": "image",
+          "label": "Safe-Zone 9:16 · MOFU Cận cảnh gel",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:image-2",
+                "role": "Reference",
+                "caption": "Ảnh nguồn MOFU Texture Proof"
+              }
+            ],
+            "count": 1,
+            "prompt": "Chuyển ảnh nguồn thành bản 9:16 an toàn cho nền tảng của mục hiện tại: @step:item. Nếu mục là TikTok, chừa vùng trống phía trên và phía dưới cho giao diện TikTok; nếu là IG Reels, chừa vùng trống phía trên và phía dưới cho giao diện Reels. Đặt chủ thể và nhãn ở vùng giữa an toàn. Giữ nguyên chủ thể, hình dáng, màu sắc, nhãn chai và bố cục chính theo ảnh nguồn. Không thêm giá, ưu đãi, điều kiện hay công dụng mới. Không thêm chữ mới. Ảnh nguồn: @[MOFU · Cận cảnh gel · 1:1](step:image-2)",
+            "aspectRatio": "9:16"
+          },
+          "parentId": "foreach-2",
+          "position": {
+            "x": 40,
+            "y": 649
+          }
+        },
+        {
+          "id": "safezone-mofu-office",
+          "type": "image",
+          "label": "Safe-Zone 9:16 · MOFU Routine văn phòng",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:image-3",
+                "role": "Reference",
+                "caption": "Ảnh nguồn MOFU Office Routine"
+              }
+            ],
+            "count": 1,
+            "prompt": "Chuyển ảnh nguồn thành bản 9:16 an toàn cho nền tảng của mục hiện tại: @step:item. Nếu mục là TikTok, chừa vùng trống phía trên và phía dưới cho giao diện TikTok; nếu là IG Reels, chừa vùng trống phía trên và phía dưới cho giao diện Reels. Đặt chủ thể và nhãn ở vùng giữa an toàn. Giữ nguyên chủ thể, hình dáng, màu sắc, nhãn chai và bố cục chính theo ảnh nguồn. Không thêm giá, ưu đãi, điều kiện hay công dụng mới. Không thêm chữ mới. Ảnh nguồn: @[MOFU · Buổi sáng đi làm · 4:5](step:image-3)",
+            "aspectRatio": "9:16"
+          },
+          "parentId": "foreach-2",
+          "position": {
+            "x": 40,
+            "y": 916
+          }
+        },
+        {
+          "id": "safezone-bofu",
+          "type": "image",
+          "label": "Safe-Zone 9:16 · BOFU So sánh Duo",
+          "config": {
+            "refs": [
+              {
+                "ref": "step:image-4",
+                "role": "Reference",
+                "caption": "Ảnh nguồn BOFU Duo & Compare"
+              }
+            ],
+            "count": 1,
+            "prompt": "Chuyển ảnh nguồn thành bản 9:16 an toàn cho nền tảng của mục hiện tại: @step:item. Nếu mục là TikTok, chừa vùng trống phía trên và phía dưới cho giao diện TikTok; nếu là IG Reels, chừa vùng trống phía trên và phía dưới cho giao diện Reels. Đặt chủ thể và nhãn ở vùng giữa an toàn. Giữ nguyên chủ thể, hình dáng, màu sắc, nhãn chai và bố cục chính theo ảnh nguồn. Không thêm giá, ưu đãi, điều kiện hay công dụng mới. Không thêm chữ mới. Ảnh nguồn: @[BOFU · So sánh Duo · 9:16](step:image-4)",
+            "aspectRatio": "9:16"
+          },
+          "parentId": "foreach-2",
+          "position": {
+            "x": 40,
+            "y": 1723
+          }
+        }
+      ]
+    }
+  },
+  "publication_note": "Bản tham khảo đã ẩn định danh và đường dẫn. Câu lệnh là yêu cầu thiết kế, không chứng minh kết quả chạy. Bản nháp chưa có lượt chạy theo lịch sử được cung cấp."
+}

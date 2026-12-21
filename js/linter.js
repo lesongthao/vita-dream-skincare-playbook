@@ -1,91 +1,119 @@
 /**
- * Bộ lọc tuân thủ chính sách quảng cáo mỹ phẩm Meta & TikTok Ads (tiếng Việt có/không dấu + cụm tiếng Anh trong DAG).
+ * Công cụ rà cụm từ mẫu quảng cáo mỹ phẩm (tiếng Việt thuần, gọn nhẹ cho người chấm bài thử nhanh).
  */
-import { escapeHtml, icon, showToast } from "./utils.js";
+import { escapeHtml, icon } from "./utils.js";
 
 const COMPLIANCE_RULES = [
   {
     id: "block_100",
-    pattern: /chong nang\s*100\s*%(?:\s*(?:tuyet doi|uv\s*(?:block|protection)|tia\s*uv))?|chong nang\s*tuyet doi(?:\s*100\s*%)?|100\s*%\s*(?:chong nang(?:\s*tuyet doi)?|tia\s*uv|uv\s*(?:block|protection))|blocks?\s*100\s*%\s*(?:of\s*)?uv(?:\s*rays)?/gi,
-    label: "Tuyên bố chống nắng tuyệt đối 100%",
-    reason: "Meta và TikTok cấm khẳng định hiệu quả bảo vệ tuyệt đối 100% không có cơ sở lâm sàng.",
-    rewrite: "hỗ trợ bảo vệ da trước tia UVA/UVB mỗi ngày (SPF50+ PA++++)",
+    pattern:
+      /chong nang\s*100\s*%(?:\s*(?:tuyet doi|tia\s*uv))?|chong nang\s*tuyet doi(?:\s*100\s*%)?|100\s*%\s*(?:chong nang(?:\s*tuyet doi)?|tia\s*uv)/gi,
+    label: "Chống nắng tuyệt đối 100%",
+    reason: "Chưa có phép thử chứng minh mức bảo vệ tuyệt đối.",
+    advice: "Bỏ mức bảo vệ tuyệt đối.",
   },
   {
     id: "never_burn",
     pattern: /cam ket\s*khong bao gio\s*(?:bat nang|sam da|chay nang)|khong bao gio\s*(?:bat nang|sam da|chay nang)/gi,
     label: "Cam kết không bao giờ bắt nắng",
-    reason: "Từ ngữ cam kết tuyệt đối dễ khiến bài quảng cáo mỹ phẩm bị từ chối duyệt tự động.",
-    rewrite: "đồng hành cùng chu trình chống nắng hàng ngày dưới nắng hè",
+    reason: "Đề bài chưa có dữ liệu cho cam kết này.",
+    advice: "Bỏ cam kết về tình trạng da sau khi ra nắng.",
   },
   {
     id: "all_day_no_reapply",
     pattern: /ca ngay\s*khong can\s*(?:thoa|boi)\s*lai|khong can\s*(?:thoa|boi)\s*lai\s*ca ngay/gi,
-    label: "Khẳng định cả ngày không cần thoa lại",
-    reason: "Sai khuyến nghị sử dụng kem chống nắng thực tế, dễ bị gắn cờ phóng đại công dụng.",
-    rewrite: "cảm giác thoáng nhẹ, dễ dàng thoa lại nhiều lần không vón cục",
+    label: "Cả ngày không cần thoa lại",
+    reason: "Cần đối chiếu với hướng dẫn sử dụng của sản phẩm.",
+    advice: "Chỉ nêu cách dùng khi có hướng dẫn đã xác minh.",
   },
   {
     id: "treat_acne",
-    pattern: /(?:(?:dac\s*)?tri|chua|dut diem|khoi|het)\s*mun(?:\s*(?:tan goc|hoan toan|vinh vien))?|treats?\s*acne|cures?\s*acne/gi,
-    label: "Tuyên bố điều trị y tế (trị mụn)",
-    reason: "Mỹ phẩm chống nắng không được quảng cáo công dụng điều trị bệnh lý da liễu.",
-    rewrite: "mỏng nhẹ, thoáng da, phù hợp cả làn da dễ bí bách ngày nóng",
+    pattern: /(?:(?:dac\s*)?tri|chua|dut diem|khoi|het)\s*mun(?:\s*(?:tan goc|hoan toan|vinh vien))?/gi,
+    label: "Tuyên bố trị mụn",
+    reason: "Đề bài không có bằng chứng điều trị mụn.",
+    advice: "Bỏ lời hứa điều trị mụn.",
   },
   {
     id: "treat_melasma",
-    pattern: /(?:(?:dac\s*)?tri|chua|dut diem|xoa\s*sach)\s*nam(?:\s*(?:tan goc|hoan toan|vinh vien))?|treats?\s*melasma/gi,
-    label: "Tuyên bố điều trị y tế (trị nám)",
-    reason: "Cụm từ trị nám hoặc xóa sạch nám thuộc nhóm cấm nghiêm ngặt trên Meta Beauty Policy.",
-    rewrite: "hỗ trợ bảo vệ làn da đều màu trước tác động tia UV",
+    pattern: /(?:(?:dac\s*)?tri|chua|dut diem|xoa\s*sach)\s*nam(?:\s*(?:tan goc|hoan toan|vinh vien))?/gi,
+    label: "Tuyên bố trị nám",
+    reason: "Chưa có bằng chứng cho tác dụng trị nám.",
+    advice: "Bỏ lời hứa điều trị nám.",
   },
   {
     id: "cure_dermatitis",
-    pattern: /(?:chua|tri|dut diem)\s*viem da(?:\s*(?:khoi han|tan goc|hoan toan))?|khoi\s*han|dermatologist\s*cure|cures?\s*dermatitis/gi,
+    pattern: /(?:chua|tri|dut diem)\s*viem da(?:\s*(?:khoi han|tan goc|hoan toan))?|khoi\s*han/gi,
     label: "Từ ngữ chữa bệnh da liễu",
-    reason: "Sử dụng động từ chữa hoặc khỏi hẳn khiến hệ thống xếp vào nhóm dược phẩm không phép.",
-    rewrite: "dịu nhẹ, mang lại cảm giác dễ chịu trên bề mặt da mỗi ngày",
+    reason: "Cụm từ này gợi ý tác dụng điều trị chưa được xác minh.",
+    advice: "Bỏ tuyên bố chữa bệnh.",
   },
   {
     id: "instant_whitening",
-    pattern: /(?:trang\s*(?:da\s*)?)?bat\s*tong(?:\s*(?:cap toc|tuc thi|ngay lap tuc))?(?:\s*sau\s*\d+\s*ngay(?:\s*su dung)?)?|trang(?:\s*da)?\s*(?:cap toc|tuc thi|ngay lap tuc|sieu toc)(?:\s*sau\s*\d+\s*ngay(?:\s*su dung)?)?|trang(?:\s*da)?\s*sau\s*\d+\s*ngay(?:\s*su dung)?/gi,
-    label: "Hứa hẹn trắng bật tông cấp tốc",
-    reason: "TikTok và Meta hạn chế cam kết thay đổi sắc tố da kèm mốc thời gian cấp tốc.",
-    rewrite: "tiệp da tự nhiên, trong suốt, không để lại vệt trắng",
+    pattern:
+      /(?:trang\s*(?:da\s*)?)?bat\s*tong(?:\s*(?:cap toc|tuc thi|ngay lap tuc))?(?:\s*sau\s*\d+\s*ngay(?:\s*su dung)?)?|trang(?:\s*da)?\s*(?:cap toc|tuc thi|ngay lap tuc|sieu toc)(?:\s*sau\s*\d+\s*ngay(?:\s*su dung)?)?|trang(?:\s*da)?\s*sau\s*\d+\s*ngay(?:\s*su dung)?/gi,
+    label: "Hứa hẹn trắng cấp tốc",
+    reason: "Đề bài chưa có thử nghiệm theo mốc thời gian này.",
+    advice: "Bỏ thời hạn và lời hứa làm trắng.",
   },
   {
     id: "permanent",
-    pattern: /(?:hieu qua|bao ve)\s*vinh vien|permanent\s*(?:protection|whitening)/gi,
-    label: "Khẳng định hiệu quả vĩnh viễn",
-    reason: "Mọi khẳng định kết quả vĩnh viễn đều vi phạm quy định chống phóng đại quảng cáo.",
-    rewrite: "giữ bề mặt da khô thoáng, êm mịn suốt chu trình chăm sóc ban ngày",
+    pattern: /(?:hieu qua|bao ve)\s*vinh vien/gi,
+    label: "Hiệu quả vĩnh viễn",
+    reason: "Chưa có dữ liệu chứng minh hiệu quả kéo dài vĩnh viễn.",
+    advice: "Bỏ cam kết hiệu quả lâu dài.",
   },
   {
     id: "medical_grade",
     pattern: /bac si\s*cam ket\s*khoi|thuoc\s*chong nang|chung nhan\s*chua\s*benh/gi,
-    label: "Gắn mác thuốc hoặc cam kết y khoa",
-    reason: "Không được mô tả sản phẩm mỹ phẩm như dược phẩm điều trị.",
-    rewrite: "công thức gel nước mỏng nhẹ thiết kế cho nhu cầu chống nắng hàng ngày",
+    label: "Gắn mác thuốc chữa bệnh",
+    reason: "Đề bài không có hồ sơ thuốc hay xác nhận của bác sĩ.",
+    advice: "Bỏ lời chứng thực y tế chưa có căn cứ.",
   },
 ];
+
+// Các cụm trong hai kịch bản giọng AI được rà riêng với chín nhóm ví dụ.
+const VOICE_CHECKS = [
+  [/thoang\s*nhe|mong\s*nhe/gi, "Cảm giác trên da"],
+  [/tham\s*(?:nhanh\s*)?(?:trong\s*)?(?:5|nam)\s*giay|tiep\s*da\s*nhanh/gi, "Tốc độ thấm hoặc tiệp da"],
+  [/khong\s*(?:de\s*lai\s*)?vet\s*trang/gi, "Vệt trắng trên da"],
+  [/khong\s*bi\s*rit/gi, "Cảm giác bí rít"],
+  [/spf\s*(?:50\s*\+?|nam\s*muoi\s*cong)|pa\s*(?:\+{4}|bon\s*cong)/gi, "Chỉ số trên nhãn giả định"],
+  [/phu\s*hop\s*(?:voi\s*)?khi\s*hau\s*nong\s*am/gi, "Sự phù hợp với khí hậu"],
+].map(([pattern, label]) => ({
+  pattern, label,
+  reason: label + " chưa được kiểm chứng trong bài tập.",
+  advice: "",
+}));
 
 const LINTER_PRESETS = [
   {
     id: "bad_1",
-    label: "Mẫu vi phạm 1 (Tuyệt đối)",
-    text: "SOLA LAB chống nắng 100% tuyệt đối, cả ngày không cần thoa lại, cam kết không bao giờ bắt nắng dù đi ngoài trời nắng gắt 38°C!",
+    label: "Cam kết tuyệt đối",
+    text: "SOLA LAB chống nắng 100%, cả ngày không cần thoa lại, cam kết không bao giờ bắt nắng dù đi ngoài trời nắng 38°C.",
+    draft: "Nắng hè 38°C. Xem bộ ảnh SOLA LAB bên mặt nước.",
   },
   {
     id: "bad_2",
-    label: "Mẫu vi phạm 2 (Y tế và bật tông)",
-    text: "Gel chống nắng SOLA LAB trị mụn, trị nám tận gốc và giúp trắng bật tông cấp tốc sau 3 ngày sử dụng, hiệu quả vĩnh viễn.",
+    label: "Lời hứa điều trị",
+    text: "Gel chống nắng SOLA LAB trị mụn, trị nám tận gốc và giúp trắng cấp tốc sau 3 ngày, hiệu quả vĩnh viễn.",
+    draft: "Nhìn gần dải gel trong cạnh chai SOLA LAB trên mặt kính.",
   },
   {
     id: "good_1",
-    label: "Mẫu đạt chuẩn Playbook",
-    text: "Nắng 38°C ngoài đường nhưng da vẫn thoáng nhẹ. SOLA LAB Invisible Air UV Gel SPF50+ PA++++ hỗ trợ bảo vệ da trước tia UVA/UVB mỗi ngày, kết cấu gel nước trong suốt tiệp da tự nhiên, không để lại vệt trắng.",
+    label: "Mô tả hình ảnh",
+    text: "Nắng qua rèm, ly trà xanh và chai SOLA LAB trên bàn trước giờ đi làm.",
   },
 ];
+
+function voiceExamples(items) {
+  return items.filter((item) => item.modality === "audio").map((item) => ({
+    id: item.id,
+    label: item.id === "SL_VO_01_UGC" ? "Giọng AI chia sẻ" : "Giọng AI thuyết minh",
+    text: item.primary_copy,
+    note: item.note,
+    draft: "SOLA LAB Invisible Air UV Gel. Cùng xem chai mẫu và chất gel trong bộ ảnh mùa hè.",
+  }));
+}
 
 function buildNormalizedIndex(text) {
   let norm = "";
@@ -114,11 +142,12 @@ function buildNormalizedIndex(text) {
 function analyzeText(text) {
   const { norm, starts, ends } = buildNormalizedIndex(text);
   const rawSpans = [];
-  for (const rule of COMPLIANCE_RULES) {
+  for (const rule of [...COMPLIANCE_RULES, ...VOICE_CHECKS]) {
     const regex = new RegExp(rule.pattern.source, "gi");
     let match;
     while ((match = regex.exec(norm)) !== null) {
       if (!match[0].length) break;
+      if (/[a-z0-9]/.test(norm[match.index - 1] || "") || /[a-z0-9]/.test(norm[regex.lastIndex] || "")) continue;
       const origStart = starts[match.index];
       const origEnd = ends[match.index + match[0].length - 1];
       rawSpans.push({ start: origStart, end: origEnd, matched: text.slice(origStart, origEnd), rule });
@@ -134,10 +163,6 @@ function analyzeText(text) {
 }
 
 function buildHighlightedHtml(text, spans) {
-  if (!text.trim()) {
-    return '<span style="color:var(--muted)">Nhập câu Hook hoặc nội dung quảng cáo phía trên để quét từ cấm theo thời gian thực.</span>';
-  }
-  if (!spans.length) return escapeHtml(text);
   let cursor = 0;
   let html = "";
   for (const s of spans) {
@@ -148,58 +173,96 @@ function buildHighlightedHtml(text, spans) {
   return html + escapeHtml(text.slice(cursor));
 }
 
-function buildAutoRewrite(text) {
+function buildAutoRewrite(text, examples) {
+  const preset = examples.find((p) => p.text === text);
+  if (preset?.draft) return preset.draft;
   const { spans } = analyzeText(text);
-  if (!spans.length) return text;
-  let result = text;
-  for (let idx = spans.length - 1; idx >= 0; idx--) {
-    const s = spans[idx];
-    result = result.slice(0, s.start) + s.rule.rewrite + result.slice(s.end);
+  let draft = text;
+  for (const span of spans.reverse()) {
+    draft = draft.slice(0, span.start) + "[cần viết lại]" + draft.slice(span.end);
   }
-  return result.replace(/\s{2,}/g, " ").trim();
+  return draft;
 }
 
-export function renderComplianceLinter(host) {
-  let activePresetId = LINTER_PRESETS[0].id;
+function renderFindingsHtml(text, findings) {
+  if (!text.trim()) {
+    return `
+      <div class="lint-finding-card">
+        <div class="lint-finding-head"><strong>Chưa có nội dung kiểm tra</strong></div>
+        <p class="lint-reason">Chọn một ví dụ hoặc nhập nội dung vào ô soạn thảo.</p>
+      </div>`;
+  }
+  if (!findings.length) {
+    return `
+      <div class="lint-finding-card is-clean">
+        <div class="lint-finding-head">
+          <strong>${text.includes("[cần viết lại]") ? "Còn chỗ cần viết lại" : "Không phát hiện cụm trong danh sách"}</strong>
+        </div>
+        <p class="lint-reason">Cần đọc lại toàn câu và kiểm tra bằng chứng trước khi dùng.</p>
+      </div>`;
+  }
+  return findings
+    .map(
+      (f) => `
+      <div class="lint-finding-card">
+        <div class="lint-finding-head">
+          <strong>“${escapeHtml(f.matched)}”</strong>
+        </div>
+        <p class="lint-reason">${escapeHtml(f.rule.reason)}</p>
+        ${f.rule.advice ? `<p class="lint-rewrite">${escapeHtml(f.rule.advice)}</p>` : ""}
+      </div>`
+    )
+    .join("");
+}
+
+export function mountComplianceLinter(host, items) {
+  const examples = [...LINTER_PRESETS, ...voiceExamples(items)];
+  let activePresetId = examples[0].id;
+  let original = null;
 
   host.innerHTML = `
-    <header class="page-head">
-      <div>
-        <h2>Bộ lọc từ cấm Meta và TikTok Ads</h2>
-        <p>Mô phỏng nút kiểm duyệt text-2 và cổng rẽ nhánh if-1 trong Master DAG: quét cả tiếng Việt có dấu, không dấu và cụm từ tiếng Anh.</p>
+    <div class="linter-shell">
+      <div class="pill-tabs" id="linter-presets" role="group" aria-label="Chọn câu thử nhanh">
+        ${examples.map(
+          (p) => `
+          <button type="button" class="pill-tab" data-preset-id="${p.id}" aria-pressed="${p.id === activePresetId}">
+            ${escapeHtml(p.label)}
+          </button>`
+        ).join("")}
       </div>
-    </header>
 
-    <div class="view-tabs" id="linter-presets" role="group" aria-label="Mẫu kiểm thử nhanh"></div>
-
-    <div class="linter-layout">
-      <section class="glass-card">
-        <header class="panel-heading">
-          <div>
-            <h3>Nội dung quảng cáo đầu vào</h3>
-            <p>Dán Hook hoặc Primary Copy cần kiểm tra trước khi chạy Ads.</p>
+      <div class="linter-grid">
+        <section class="clean-card">
+          <div class="card-top-row">
+            <div>
+              <h3>Câu quảng cáo cần đối chiếu</h3>
+              <p class="card-sub">Chọn một ví dụ hoặc nhập câu cần rà.</p>
+            </div>
+            <div id="linter-status-badge" role="status"></div>
           </div>
-          <div id="linter-status-badge"></div>
-        </header>
-        <label class="visually-hidden" for="linter-textarea">Nội dung quảng cáo cần quét từ cấm</label>
-        <textarea id="linter-textarea" class="linter-textarea" rows="5" placeholder="Nhập câu Hook hoặc Primary Copy..."></textarea>
-        <div class="linter-highlight" id="linter-highlight-output" aria-live="polite"></div>
-        <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">
-          <button type="button" class="btn btn-primary" id="btn-linter-autofix" hidden>
-            ${icon("check")}Tự động sửa chuẩn Playbook
-          </button>
-        </div>
-      </section>
-
-      <section class="glass-card">
-        <header class="panel-heading">
-          <div>
-            <h3>Kết quả kiểm định chi tiết</h3>
-            <p>Giải thích lý do vi phạm chính sách và đề xuất cách diễn đạt thay thế an toàn.</p>
+          <p id="lint-source" hidden></p>
+          <label class="sr-only" for="linter-textarea">Nhập câu quảng cáo cần đối chiếu</label>
+          <textarea id="linter-textarea" class="lint-textarea" rows="4" placeholder="Nhập câu quảng cáo mỹ phẩm cần đối chiếu..."></textarea>
+          <div class="lint-preview" id="linter-highlight-output" aria-live="polite"></div>
+          <div class="lint-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-linter-autofix" hidden>
+              ${icon("check")}<span>Thay nhanh theo gợi ý mẫu</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-linter-undo" hidden>Khôi phục câu gốc</button>
+            <span id="lint-feedback" role="status"></span>
           </div>
-        </header>
-        <div class="finding-list" id="linter-findings"></div>
-      </section>
+        </section>
+
+        <section class="clean-card">
+          <div class="card-top-row">
+            <div>
+              <h3>Kết quả đối chiếu danh sách mẫu</h3>
+              <p class="card-sub">Rà chín nhóm từ mẫu và các công dụng trong hai lời đọc AI. Kết quả không xác nhận hiệu quả sản phẩm hay việc duyệt quảng cáo.</p>
+            </div>
+          </div>
+          <div class="lint-findings" id="linter-findings"></div>
+        </section>
+      </div>
     </div>
   `;
 
@@ -210,14 +273,14 @@ export function renderComplianceLinter(host) {
   const findingsEl = host.querySelector("#linter-findings");
   const btnAutofix = host.querySelector("#btn-linter-autofix");
 
-  presetsEl.innerHTML = LINTER_PRESETS.map(
-    (p) => `
-    <button type="button" class="view-tab" data-preset-id="${p.id}" aria-pressed="${p.id === activePresetId}">
-      ${escapeHtml(p.label)}
-    </button>`
-  ).join("");
-
+  const undo = host.querySelector("#btn-linter-undo");
+  const source = host.querySelector("#lint-source");
   const syncPresetStates = () => {
+    const preset = examples.find((p) => p.id === activePresetId);
+    source.textContent = preset?.note || "";
+    source.hidden = !source.textContent;
+    undo.hidden = !original;
+    host.querySelector("#lint-feedback").textContent = original ? "Đã sửa bản nháp trong ô này. Tệp gốc vẫn giữ nguyên." : "";
     presetsEl.querySelectorAll("[data-preset-id]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(btn.dataset.presetId === activePresetId));
     });
@@ -225,56 +288,35 @@ export function renderComplianceLinter(host) {
 
   const evaluate = () => {
     const text = textarea.value;
+    const example = examples.find((p) => p.text === text);
+    btnAutofix.querySelector("span").textContent = example?.draft
+      ? "Thử bản viết lại" : "Đánh dấu chỗ cần viết lại";
     const { spans, findings } = analyzeText(text);
-    highlightEl.innerHTML = buildHighlightedHtml(text, spans);
+    highlightEl.hidden = !spans.length;
+    highlightEl.innerHTML = spans.length ? buildHighlightedHtml(text, spans) : "";
+    findingsEl.innerHTML = renderFindingsHtml(text, findings);
 
     if (!text.trim()) {
-      statusEl.innerHTML = '<span class="badge blue">Chờ nhập nội dung</span>';
-      findingsEl.innerHTML = `
-        <div class="finding-item">
-          <div class="finding-top"><span>Chưa có văn bản cần kiểm tra</span></div>
-          <p class="finding-reason">Chọn một mẫu thử nhanh phía trên hoặc nhập nội dung quảng cáo vào khung bên trái.</p>
-        </div>`;
+      statusEl.innerHTML = '<span class="status-pill is-neutral">Chờ nhập chữ</span>';
       btnAutofix.hidden = true;
-      return;
-    }
-
-    if (!findings.length) {
-      statusEl.innerHTML = '<span class="badge green"><i class="status-dot" aria-hidden="true"></i>PASS · Đạt chuẩn</span>';
-      findingsEl.innerHTML = `
-        <div class="finding-item">
-          <div class="finding-top">
-            <span>Không phát hiện cụm từ cấm mỹ phẩm</span>
-            <span class="badge green">0 lỗi</span>
-          </div>
-          <p class="finding-reason">Nội dung phù hợp nguyên tắc diễn đạt trung thực của Playbook SOLA LAB (tập trung cảm giác kết cấu gel nước và chỉ số SPF50+ PA++++).</p>
-        </div>`;
+    } else if (!findings.length && text.includes("[cần viết lại]")) {
+      statusEl.innerHTML = '<span class="status-pill is-warn">Đang biên tập</span>';
       btnAutofix.hidden = true;
-      return;
+    } else if (!findings.length) {
+      statusEl.innerHTML = '<span class="status-pill is-ok">Không phát hiện cụm trong danh sách</span>';
+      btnAutofix.hidden = true;
+    } else {
+      statusEl.innerHTML = `<span class="status-pill is-warn tabular">Trùng danh sách (${findings.length})</span>`;
+      btnAutofix.hidden = false;
     }
-
-    statusEl.innerHTML = `<span class="badge rose"><i class="status-dot" aria-hidden="true"></i>FIX · ${findings.length} cụm rủi ro</span>`;
-    btnAutofix.hidden = false;
-    findingsEl.innerHTML = findings
-      .map(
-        (f) => `
-      <div class="finding-item">
-        <div class="finding-top">
-          <span>Phát hiện: "${escapeHtml(f.matched)}"</span>
-          <span class="badge rose">Cần sửa</span>
-        </div>
-        <p class="finding-reason">${escapeHtml(f.rule.reason)}</p>
-        <p class="finding-rewrite"><strong>Gợi ý thay thế:</strong> ${escapeHtml(f.rule.rewrite)}</p>
-      </div>`
-      )
-      .join("");
   };
 
   presetsEl.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-preset-id]");
     if (!btn) return;
-    const found = LINTER_PRESETS.find((p) => p.id === btn.dataset.presetId);
+    const found = examples.find((p) => p.id === btn.dataset.presetId);
     if (!found) return;
+    original = null;
     activePresetId = found.id;
     textarea.value = found.text;
     syncPresetStates();
@@ -282,19 +324,28 @@ export function renderComplianceLinter(host) {
   });
 
   textarea.addEventListener("input", () => {
-    if (activePresetId) {
-      activePresetId = "";
-      syncPresetStates();
-    }
+    activePresetId = "";
+    syncPresetStates();
     evaluate();
   });
 
   btnAutofix.addEventListener("click", () => {
-    textarea.value = buildAutoRewrite(textarea.value);
+    original ??= { text: textarea.value, id: activePresetId };
+    textarea.value = buildAutoRewrite(textarea.value, examples);
     activePresetId = "";
     syncPresetStates();
     evaluate();
-    showToast("Đã chuẩn hóa câu chữ đạt chuẩn Playbook SOLA LAB (PASS)");
+    undo.focus({ preventScroll: true });
+  });
+
+  undo.addEventListener("click", () => {
+    if (!original) return;
+    textarea.value = original.text;
+    activePresetId = original.id;
+    original = null;
+    syncPresetStates();
+    evaluate();
+    textarea.focus({ preventScroll: true });
   });
 
   textarea.value = LINTER_PRESETS[0].text;

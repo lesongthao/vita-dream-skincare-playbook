@@ -1,383 +1,425 @@
 /**
- * Dock 4: Kiến trúc & Playbook — Sơ đồ 18-Node DAG phóng to + 5 làn tương tác từ sola-lab-master-dag.json,
- * trình đọc PLAYBOOK.md chuẩn Inputs -> Steps -> Outputs, và Bộ lọc từ cấm Meta/TikTok.
+ * Mục 2: Quy trình Playbook trên Vita Dream.
+ * Hai sơ đồ từ JSON, ảnh chụp bản đầu, chi tiết từng bước và bộ đối chiếu từ mẫu.
  */
-import {
-  escapeHtml,
-  icon,
-  copyToClipboard,
-  downloadTextFile,
-  renderSimpleMarkdown,
-} from "./utils.js";
-import { renderComplianceLinter } from "./linter.js";
+import { copyToClipboard, downloadTextFile, escapeHtml, icon, openAppDialog, renderSimpleMarkdown } from "./utils.js";
+import { WORKFLOW_GROUPS } from "./catalog.js";
+import { buildDagSvgMarkup, computeDagLayout, extractNodeConfigText } from "./dag-viewer.js";
+import { mountComplianceLinter } from "./linter.js";
 
-const ARCH_LAYERS = [
-  {
-    step: "Tầng 01",
-    title: "Digital Twin",
-    brief: "2 ảnh khóa gốc cố định hình dáng chai và kết cấu gel",
-    detail: "Tạo và lưu vĩnh viễn Anchor 01 (packshot chai trụ trắng sứ, vòng cổ hổ phách, 3 dòng nhãn SOLA LAB) và Anchor 02 (vệt gel nước trong suốt) trong Thư viện Vita Dream trước khi phân nhánh.",
-    specs: ["Seedream 5.5 · 1024×1024", "Khóa 15/15 ảnh và clip", "855,4 credits"],
-  },
-  {
-    step: "Tầng 02",
-    title: "18-Node Master DAG",
-    brief: "5 làn xử lý tự động có cổng kiểm duyệt chính sách",
-    detail: "Sơ đồ 18 nút và 27 luồng kết nối trên Vita Dream /workflows: tiếp nhận brief, sinh chiến lược 4 góc JSON, quét từ cấm mỹ phẩm và chặn tại nhánh if-1 trước khi rẽ nhánh ảnh, video, âm thanh.",
-    specs: ["18 nút / 27 luồng", "Revision 102", "Cổng duyệt if-1 PASS/FIX"],
-  },
-  {
-    step: "Tầng 03",
-    title: "20 Ấn phẩm thật",
-    brief: "Ảnh 1:1 / 4:5 / 9:16, 3 Video 4s, 2 Voice VN, 1 BGM",
-    detail: "Tách hoàn toàn chữ quảng cáo khỏi ảnh AI để tránh lỗi dấu tiếng Việt và dễ thử nghiệm nhiều Hook khác nhau. Toàn bộ clip dọc 9:16 dài 4 giây dùng làm 3 giây đầu giữ chân người xem.",
-    specs: ["12 ảnh Ads + 2 Anchor", "3 clip Veo 3.1 Lite 4s", "Eleven v4 + Lyria 3"],
-  },
-  {
-    step: "Tầng 04",
-    title: "Kiểm định Python QC",
-    brief: "Đo tỉ lệ, độ thoáng vùng Hook, Safe-Zone và đỉnh âm lượng",
-    detail: "Tập lệnh scripts/audit_batch.py kiểm tra tự động toàn bộ 20 tệp media thật: kích thước pixel, độ thoáng vùng đặt Hook, hài hòa màu thương hiệu, mép phải 9:16 TikTok và đỉnh dB âm thanh.",
-    specs: ["19/20 PASS · 1 WARN", "Điểm QC TB 91,5/100", "28,49 MB tổng media"],
-  },
-  {
-    step: "Tầng 05",
-    title: "Trung tâm điều hành",
-    brief: "Mô phỏng Shopee, Meta, TikTok và xuất CSV chạy Ads",
-    detail: "Media Buyer đối chiếu đồng nhất sản phẩm cạnh Anchor 01, bật lưới Safe-Zone 9:16, ghép thử giọng đọc tiếng Việt với video 4s và tải bảng chiến dịch CSV UTF-8 BOM nạp Ads Manager.",
-    specs: ["3 giả lập nền tảng thật", "Ghép thoại + Video 4s", "CSV UTF-8 BOM"],
-  },
+const SUBTABS = [
+  { id: "summary", label: "Tóm tắt" },
+  { id: "diagram", label: "Hai sơ đồ" },
+  { id: "linter", label: "Rà câu chữ" },
 ];
 
-export const DAG_LANES = [
-  { id: "lane1", label: "Làn 1 · Tiếp nhận & Anchor", nodeIds: ["ask-1", "media-1", "media-2"] },
-  { id: "lane2", label: "Làn 2 · Chiến lược & Luật", nodeIds: ["text-1", "text-2", "if-1"] },
-  { id: "lane3", label: "Làn 3 · Xưởng ảnh đa tỉ lệ", nodeIds: ["foreach-1", "image-1", "image-2", "image-3", "image-4", "foreach-2"] },
-  { id: "lane4", label: "Làn 4 · Video & Âm thanh", nodeIds: ["video-1", "video-2", "speech-1", "music-1"] },
-  { id: "lane5", label: "Làn 5 · QC & Xuất CSV", nodeIds: ["agent-1", "text-3"] },
-];
+let revisedMode = false;
+let activeSubtab = "summary";
+let activeGroupId = "g1";
+let diagramFocus = "all";
+let diagramMode = "vector";
+let selectedNodeId = "ask-1";
+let vectorZoom = 1;
 
-const NODE_TYPE_LABELS = {
-  ask: "Đầu vào Brief",
-  media: "Thư viện Anchor",
-  text: "LLM Văn bản",
-  if: "Cổng điều kiện",
-  foreach: "Vòng lặp Batch",
-  image: "Sinh ảnh AI",
-  video: "Sinh Video AI",
-  speech: "Giọng đọc TTS",
-  music: "Nhạc nền AI",
-  agent: "Tác tử đóng gói",
-};
-
-let pendingHighlightNodeId = "";
-let playbookRawMode = false;
-
-export function setHighlightedDagNode(nodeId) {
-  pendingHighlightNodeId = nodeId || "";
+export function setPlaybookSubtab(subtabId) {
+  if (SUBTABS.some((s) => s.id === subtabId)) activeSubtab = subtabId;
 }
 
-function summarizeNodeConfig(node) {
-  const cfg = node.config || {};
-  if (cfg.prompt) return cfg.prompt;
-  if (Array.isArray(cfg.fields) && cfg.fields.length) {
-    return `Biểu mẫu tiếp nhận bắt buộc: ${cfg.fields.map((f) => f.question).join("; ")}`;
+export function setHighlightedDagNode(nodeId, revised = false) {
+  revisedMode = revised;
+  vectorZoom = 1;
+  selectedNodeId = nodeId;
+  activeSubtab = "diagram";
+  diagramMode = "vector";
+  const grp = WORKFLOW_GROUPS.find((g) => g.nodeIds.includes(nodeId));
+  if (grp) {
+    activeGroupId = grp.id;
+    diagramFocus = grp.id;
   }
-  if (Array.isArray(cfg.over) && cfg.over.length) {
-    return `Lặp qua ${cfg.over.length} nhánh đầu ra: ${cfg.over.join(" | ")}`;
-  }
-  if (cfg.op && cfg.ref) {
-    return `Điều kiện rẽ nhánh: ${cfg.ref} ${cfg.op} "${cfg.value}" (chỉ mở luồng sinh media khi đạt chuẩn).`;
-  }
-  return "Nguồn tài sản khóa cố định nạp từ Thư viện ảnh Vita Dream.";
 }
 
-function openDagFullscreenModal() {
-  const dialog = document.getElementById("app-dialog");
-  if (!dialog) return;
-  dialog.dataset.size = "full";
-  dialog.innerHTML = `
-    <div class="dialog-frame">
-      <header class="dialog-head">
-        <span class="dialog-emblem" aria-hidden="true">${icon("workflow")}</span>
-        <div class="dialog-heading">
-          <h2 id="dag-full-title" tabindex="-1">Toàn cảnh Master Workflow DAG (18 nút / 27 luồng)</h2>
-          <p>Ảnh chụp thật luồng tự động hóa SOLA LAB trên Vita Dream (/workflows, Revision 102)</p>
+export function openPlaybookModal(ctx) {
+  let rawMode = false;
+  openAppDialog({
+    title: "Playbook SOLA LAB",
+    subtitle: "Đầu vào, hai bản cấu hình và danh mục 20 tệp có sẵn",
+    size: "wide",
+    bodyHtml: '<div class="playbook-md-wrap" id="pb-md-view"></div>',
+    footHtml: `
+      <button type="button" class="btn btn-outline btn-sm" id="btn-pb-raw">Xem dạng chữ gốc</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-pb-copy">${icon("copy")}<span>Sao chép</span></button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-pb-dl">${icon("download")}<span>Tải PLAYBOOK.md</span></button>
+    `,
+    onMount({ bodyEl, footEl }) {
+      const viewEl = bodyEl.querySelector("#pb-md-view");
+      const rawBtn = footEl.querySelector("#btn-pb-raw");
+      const draw = () => {
+        viewEl.innerHTML = rawMode
+          ? `<pre class="md-raw">${escapeHtml(ctx.playbookMd || "")}</pre>`
+          : renderSimpleMarkdown(ctx.playbookMd || "");
+        rawBtn.textContent = rawMode ? "Xem dạng trình bày" : "Xem dạng chữ gốc";
+      };
+      draw();
+      rawBtn.addEventListener("click", () => { rawMode = !rawMode; draw(); });
+      footEl.querySelector("#btn-pb-copy").addEventListener("click", () => copyToClipboard(ctx.playbookMd || "", "Đã sao chép tài liệu Playbook"));
+      footEl.querySelector("#btn-pb-dl").addEventListener("click", () => downloadTextFile("PLAYBOOK.md", ctx.playbookMd || "", "text/markdown;charset=utf-8"));
+    },
+  });
+}
+
+function renderSummaryTab(pane, ctx) {
+  pane.innerHTML = `
+    <div class="three-col-grid">
+      <article class="clean-card">
+        <h3>Đầu vào</h3>
+        <p>Đề bài kem chống nắng giả định, ảnh chai, ảnh kết cấu gel và chín nhóm cụm từ cần rà. Bốn hướng hình ảnh gồm nắng hè, chất gel, buổi sáng và so sánh sản phẩm.</p>
+      </article>
+      <article class="clean-card">
+        <h3>Sơ đồ ban đầu</h3>
+        <p>18 bước và 27 đường nối. Hai bước ảnh mẫu chưa gắn nguồn, hai vòng lặp còn trống. Hai bước video đặt khung 16:9, dài 6 giây.</p>
+      </article>
+      <article class="clean-card">
+        <h3>Bản nháp đã sửa</h3>
+        <p>23 bước và 31 đường nối. Có thêm 5 bước con, tham chiếu ảnh và cấu hình video 9:16 dài 4 giây. Lịch sử được ghi nhận chưa có lượt chạy.</p>
+      </article>
+    </div>
+    <p>Thư viện gồm 2 ảnh tham chiếu, 12 ảnh quảng cáo, 3 video và 3 tệp âm thanh có sẵn. Chưa có nhật ký gắn 20 tệp này với một lượt chạy của hai sơ đồ.</p>
+    <section class="principles-block">
+      <div class="section-header compact">
+        <div>
+          <h3>Bốn điểm cần kiểm tra</h3>
+          <p>Giữ đồng bộ ngoại quan chai mẫu và hạn chế lỗi bố cục trước khi người phụ trách duyệt thủ công.</p>
         </div>
-        <button type="button" class="icon-btn dialog-close" data-dialog-close aria-label="Đóng cửa sổ">
-          ${icon("close")}
-        </button>
-      </header>
-      <div class="dialog-body" style="text-align:center">
-        <img src="./assets/workflow_master_dag.png" alt="Sơ đồ toàn cảnh 18 nút Master Workflow DAG trên Vita Dream" style="max-width:100%;height:auto;border-radius:14px">
+        <div class="section-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-jump-diagram">${icon("workflow")}<span>Xem hai sơ đồ</span></button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-jump-linter">${icon("shield")}<span>Thử đối chiếu từ mẫu</span></button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-open-md">${icon("document")}<span>Đọc PLAYBOOK.md</span></button>
+        </div>
       </div>
-      <footer class="dialog-footer">
-        <div class="dialog-actions">
-          <button type="button" class="btn btn-primary" data-dialog-close>Đóng</button>
+      <div class="two-col-grid">
+        <article class="clean-card compact-card">
+          <span class="step-index">01</span>
+          <div>
+            <h4>Khóa ngoại quan từ ảnh tham chiếu</h4>
+            <p>Đối chiếu từng ảnh và video với mẫu chai, nhất là dáng trụ trắng, vòng cổ hổ phách và chữ SOLA LAB.</p>
+          </div>
+        </article>
+        <article class="clean-card compact-card">
+          <span class="step-index">02</span>
+          <div>
+            <h4>Tách lớp chữ khỏi nền hình AI</h4>
+            <p>Đặt tiêu đề trên lớp chữ riêng để dễ sửa dấu tiếng Việt và thử nhiều cách trình bày.</p>
+          </div>
+        </article>
+        <article class="clean-card compact-card">
+          <span class="step-index">03</span>
+          <div>
+            <h4>Ước lượng vùng chừa khung dọc</h4>
+            <p>Khung thử chừa 20% phía trên, 25% phía dưới và 18% bên phải. Cần kiểm tra lại trên ứng dụng thật.</p>
+          </div>
+        </article>
+        <article class="clean-card compact-card">
+          <span class="step-index">04</span>
+          <div>
+            <h4>Rà sơ bộ cụm từ nhạy cảm</h4>
+            <p>Loại sớm các cụm cam kết tuyệt đối hoặc điều trị y tế nằm trong danh sách mẫu; bước này hỗ trợ biên tập, không thay thế kiểm duyệt người thật.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  `;
+
+  const root = pane.closest("#page-root");
+  pane.querySelector("#btn-jump-diagram")?.addEventListener("click", () => {
+    activeSubtab = "diagram";
+    renderPlaybookView(root, ctx);
+    root.scrollIntoView();
+  });
+  pane.querySelector("#btn-jump-linter")?.addEventListener("click", () => {
+    activeSubtab = "linter";
+    renderPlaybookView(root, ctx);
+    root.scrollIntoView();
+  });
+  pane.querySelector("#btn-open-md")?.addEventListener("click", () => openPlaybookModal(ctx));
+}
+
+function renderNodeInspectorHtml(layout, nodeId) {
+  const item = layout.nodeMap.get(nodeId) || layout.nodes[0];
+  if (!item) return "";
+  const incoming = layout.edges.filter((e) => e.target === item.id).map((e) => layout.nodeMap.get(e.source)?.title || e.source);
+  const outgoing = layout.edges.filter((e) => e.source === item.id).map((e) => layout.nodeMap.get(e.target)?.title || e.target);
+  const cfgText = extractNodeConfigText(item.raw);
+  const parent = layout.nodeMap.get(item.parentId);
+  const membership = item.parentId
+    ? `<p class="node-parent">Bước con của <strong>${escapeHtml(item.parentId)}</strong>${parent ? " (" + escapeHtml(parent.title) + ")" : ""}</p>`
+    : "";
+
+  return `
+    <div class="node-inspector-head">
+      <div>
+        <span class="subtle-badge">${escapeHtml(item.id)} (${escapeHtml(item.typeLabel)})</span>
+        <h4>${escapeHtml(item.title)}</h4>
+        <p class="node-orig-line">Nhãn gốc trong JSON Vita Dream: <code>${escapeHtml(item.origLabel)}</code></p>
+      </div>
+      ${membership}
+      <div class="node-io-pills">
+        <span>${incoming.length ? "Cạnh vào trực tiếp từ <strong>" + escapeHtml(incoming.join(", ")) + "</strong>" : "Không có cạnh vào trực tiếp"}</span>
+        <span>${outgoing.length ? "Cạnh ra trực tiếp tới <strong>" + escapeHtml(outgoing.join(", ")) + "</strong>" : "Không có cạnh ra trực tiếp"}</span>
+      </div>
+    </div>
+    <div class="node-config-box">
+      <small>Trích cấu hình ${layout.isRevised ? "bản nháp" : "ban đầu"} (lệnh thiết kế, chưa xác minh đầu ra)</small>
+      <p>${escapeHtml(cfgText)}</p>
+    </div>`;
+}
+
+function renderDiagramTab(pane, ctx) {
+  const source = revisedMode ? ctx.revised : ctx.dag;
+  const layout = computeDagLayout(source);
+  const groups = WORKFLOW_GROUPS.map(g => ({ ...g, nodeIds: g.nodeIds.filter(id => layout.nodeMap.has(id)) }));
+  const count = layout.nodes.length;
+  const filename = revisedMode ? "sola-lab-revised-draft" : "sola-lab-master-dag";
+  if (!layout.nodeMap.has(selectedNodeId) && layout.nodes[0]) selectedNodeId = layout.nodes[0].id;
+
+  pane.innerHTML = `
+    <div class="clean-card diagram-card">
+      <div class="diagram-bar">
+        <div>
+          <div class="chip-group" aria-label="Phiên bản">
+            <button type="button" class="filter-chip" data-version="initial" aria-pressed="${!revisedMode}">Ban đầu (18 bước)</button>
+            <button type="button" class="filter-chip" data-version="revised" aria-pressed="${revisedMode}">Bản nháp (23 bước)</button>
+          </div>
+          <h3 class="diagram-count">${layout.edges.length} cạnh trực tiếp${revisedMode ? ", 5 bước con trong 2 vòng lặp" : ""}</h3>
+          <p class="card-sub">${revisedMode
+            ? "<strong>Chưa có lượt chạy trong lịch sử bản nháp.</strong>"
+            : "Bố cục được sắp lại từ JSON. Ảnh toàn cảnh chỉ thuộc sơ đồ ban đầu."}</p>
         </div>
-      </footer>
+        <div class="segmented-tabs" role="tablist" aria-label="Chế độ xem sơ đồ" ${revisedMode ? "hidden" : ""}>
+          <button type="button" class="seg-tab" role="tab" aria-selected="${diagramMode === "vector"}" data-dag-mode="vector">Sơ đồ tương tác</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="${diagramMode === "screenshot"}" data-dag-mode="screenshot">Ảnh toàn cảnh</button>
+        </div>
+      </div>
+
+      <div class="diagram-controls" id="vector-controls" ${diagramMode === "vector" ? "" : "hidden"}>
+        <div class="chip-group" id="dag-focus-bar" role="group" aria-label="Chọn khung cận cảnh">
+          <button type="button" class="filter-chip" aria-pressed="${diagramFocus === "all"}" data-focus="all">Cỡ gốc</button>
+          ${groups.map(
+            (g) => `<button type="button" class="filter-chip" aria-pressed="${diagramFocus === g.id}" data-focus="${g.id}">${escapeHtml(g.shortLabel)}</button>`
+          ).join("")}
+        </div>
+        <div class="zoom-bar">
+          <button type="button" class="btn btn-outline btn-xs" id="btn-z-out" aria-label="Thu nhỏ sơ đồ">${icon("minus")}</button>
+          <span class="zoom-pct tabular" id="zoom-pct">${Math.round(vectorZoom * 100)}%</span>
+          <button type="button" class="btn btn-outline btn-xs" id="btn-z-in" aria-label="Phóng to sơ đồ">${icon("plus")}</button>
+          <button type="button" class="btn btn-outline btn-xs" id="btn-fit">Vừa khung</button>
+          <button type="button" class="btn btn-outline btn-xs" id="btn-dl-svg">${icon("download")}<span>Tải SVG</span></button>
+          <button type="button" class="btn btn-primary btn-xs" id="btn-dl-dag">${icon("download")}<span>Tải JSON đã ẩn mã riêng</span></button>
+        </div>
+      </div>
+
+      <div class="diagram-key" id="diagram-key">
+        <span class="edge-key">Cạnh trực tiếp</span>
+        ${revisedMode ? '<span class="parent-key">Bước con của vòng lặp (parentId)</span><strong>Nháp chưa chạy</strong>' : ''}
+        <span class="pan-note">Cuộn để xem các nhóm. Chọn một bước để đọc chi tiết.</span>
+      </div>
+      <div class="diagram-viewport" id="diagram-viewport" tabindex="0" aria-label="Sơ đồ có thể cuộn theo hai chiều"></div>
+      <div class="node-inspector" id="dag-node-inspector" ${diagramMode === "vector" ? "" : "hidden"}></div>
+    </div>
+
+    <div class="clean-card steps-card">
+      <div class="section-header compact">
+        <div>
+          <h3>Giải thích ${count} bước theo 5 nhóm</h3>
+          <p>Nhấn vào từng nhóm hoặc từng thẻ bước bên dưới để định vị và xem cấu hình gốc trên sơ đồ.</p>
+        </div>
+      </div>
+      <div class="pill-tabs" id="dag-group-tabs" role="tablist">
+        ${groups.map(
+          (g) => `<button type="button" class="pill-tab" role="tab" aria-selected="${g.id === activeGroupId}" data-group-id="${g.id}">${escapeHtml(g.label)} (${g.nodeIds.length})</button>`
+        ).join("")}
+      </div>
+      <div class="steps-grid" id="dag-steps-grid"></div>
     </div>
   `;
-  dialog.querySelectorAll("[data-dialog-close]").forEach((b) => b.addEventListener("click", () => dialog.close()));
-  if (!dialog.open) dialog.showModal();
-  dialog.querySelector("#dag-full-title")?.focus({ preventScroll: true });
-}
 
-function renderDagView(host, ctx) {
-  const dag = ctx.dag || {};
-  const nodes = dag.draft?.nodes || [];
-  const edges = dag.draft?.edges || [];
-  const nodeMap = new Map(nodes.map((n) => [n.id, n]));
+  pane.querySelectorAll("[data-version]").forEach(btn => btn.addEventListener("click", () => {
+    revisedMode = btn.dataset.version === "revised";
+    diagramMode = "vector";
+    diagramFocus = "all";
+    activeGroupId = "g1";
+    selectedNodeId = "ask-1";
+    vectorZoom = 1;
+    renderDiagramTab(pane, ctx);
+  }));
+  const viewportEl = pane.querySelector("#diagram-viewport");
+  const inspectorEl = pane.querySelector("#dag-node-inspector");
+  const gridEl = pane.querySelector("#dag-steps-grid");
+  const zoomPctEl = pane.querySelector("#zoom-pct");
 
-  let activeArchIdx = 0;
-  let zoom = 1;
-  let activeLaneId = DAG_LANES[0].id;
-
-  if (pendingHighlightNodeId) {
-    const lane = DAG_LANES.find((l) => l.nodeIds.includes(pendingHighlightNodeId));
-    if (lane) activeLaneId = lane.id;
-  }
-
-  host.innerHTML = `
-    <header class="page-head">
-      <div>
-        <h2>Sơ đồ 18-Node Master DAG</h2>
-        <p>${escapeHtml(dag.name || "SOLA LAB Performance Ad Factory")} · ${dag.nodeCount || 18} nút, ${dag.edgeCount || 27} luồng · Revision ${dag.revision || 102}</p>
-      </div>
-      <div class="head-actions">
-        <button type="button" class="btn" id="btn-dag-open-playbook">${icon("document")}Xem Playbook</button>
-        <button type="button" class="btn btn-primary" id="btn-download-dag-json">${icon("download")}Tải sola-lab-master-dag.json</button>
-      </div>
-    </header>
-
-    <div class="arch-strip" id="arch-strip" role="tablist" aria-label="Kiến trúc 5 tầng SOLA LAB"></div>
-    <div class="arch-detail-bar" id="arch-detail-bar"></div>
-
-    <section class="glass-card" style="margin-bottom:18px">
-      <header class="panel-heading">
-        <div>
-          <h3>Ảnh chụp thực tế Workflow DAG trên Vita Dream</h3>
-          <p>Phóng to trực tiếp hoặc mở toàn màn hình để kiểm tra từng kết nối giữa 5 làn xử lý.</p>
-        </div>
-        <div class="row-actions">
-          <button type="button" class="icon-btn" id="btn-dag-zoom-out" title="Thu nhỏ" aria-label="Thu nhỏ sơ đồ">${icon("minus")}</button>
-          <span class="badge slate num" id="dag-zoom-label">100%</span>
-          <button type="button" class="icon-btn" id="btn-dag-zoom-in" title="Phóng to" aria-label="Phóng to sơ đồ">${icon("plus")}</button>
-          <button type="button" class="btn btn-sm" id="btn-dag-zoom-reset">Đặt lại</button>
-          <button type="button" class="btn btn-sm" id="btn-dag-fullscreen">${icon("expand")}Toàn màn hình</button>
-        </div>
-      </header>
-      <div class="dag-viewport">
-        <div class="dag-stage" id="dag-stage">
-          <img src="./assets/workflow_master_dag.png" alt="Sơ đồ 18 nút Master DAG trên Vita Dream">
-        </div>
-      </div>
-    </section>
-
-    <section class="glass-card">
-      <header class="panel-heading">
-        <div>
-          <h3>Khám phá 18 nút theo 5 làn xử lý</h3>
-          <p>Đọc trực tiếp cấu trúc thực từ tệp assets/sola-lab-master-dag.json.</p>
-        </div>
-      </header>
-      <div class="view-tabs" id="dag-lane-tabs" role="tablist" aria-label="5 làn quy trình DAG"></div>
-      <div class="dag-nodes-grid" id="dag-lane-nodes"></div>
-    </section>
-  `;
-
-  const paintArch = () => {
-    const strip = host.querySelector("#arch-strip");
-    const detail = host.querySelector("#arch-detail-bar");
-    strip.innerHTML = ARCH_LAYERS.map(
-      (layer, idx) => `
-      <button type="button" class="arch-node" role="tab" aria-selected="${idx === activeArchIdx}" data-arch-idx="${idx}">
-        <span class="arch-step">${escapeHtml(layer.step)}</span>
-        <strong>${escapeHtml(layer.title)}</strong>
-        <small>${escapeHtml(layer.brief)}</small>
-      </button>`
-    ).join("");
-    const active = ARCH_LAYERS[activeArchIdx];
-    detail.innerHTML = `
-      <div>
-        <strong>${escapeHtml(active.step)}: ${escapeHtml(active.title)}</strong>
-        <p>${escapeHtml(active.detail)}</p>
-      </div>
-      <div class="arch-specs">
-        ${active.specs.map((s) => `<span class="badge blue">${escapeHtml(s)}</span>`).join("")}
-      </div>
-    `;
+  const drawStage = () => {
+    pane.querySelector("#diagram-key").hidden = diagramMode !== "vector";
+    if (diagramMode === "screenshot") {
+      viewportEl.innerHTML = `
+        <div class="raw-shot-box">
+          <div class="raw-shot-note">Ảnh chụp toàn cảnh sơ đồ ban đầu. <a href="./assets/workflow_master_dag.png" target="_blank" rel="noopener">Mở ảnh PNG gốc ở tab mới</a></div>
+          <img src="./assets/workflow_master_dag.png" alt="Ảnh chụp toàn cảnh sơ đồ 18 bước trên Vita Dream">
+        </div>`;
+      return;
+    }
+    const width = Math.round(layout.width * vectorZoom);
+    viewportEl.innerHTML = `<div class="diagram-stage" style="width:${width}px">${buildDagSvgMarkup(layout, { selectedNodeId })}</div>`;
+    inspectorEl.innerHTML = renderNodeInspectorHtml(layout, selectedNodeId);
+    const selected = viewportEl.querySelector(".is-selected");
+    if (selected) {
+      const box = selected.getBoundingClientRect();
+      const frame = viewportEl.getBoundingClientRect();
+      const top = box.top - frame.top + viewportEl.scrollTop;
+      viewportEl.scrollBy(box.left - frame.left + (box.width - frame.width) / 2,
+        top < frame.height - box.height ? -viewportEl.scrollTop : box.top - frame.top + (box.height - frame.height) / 2);
+    }
+    viewportEl.querySelectorAll("[data-node-id]").forEach((gEl) => {
+      const pick = () => {
+        selectedNodeId = gEl.dataset.nodeId;
+        const foundGrp = groups.find((g) => g.nodeIds.includes(selectedNodeId));
+        if (foundGrp) {
+          activeGroupId = foundGrp.id;
+          if (diagramFocus !== "all") diagramFocus = foundGrp.id;
+        }
+        syncAll();
+        viewportEl.querySelector(".is-selected")?.focus({ preventScroll: true });
+      };
+      gEl.addEventListener("click", pick);
+      gEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+      });
+    });
   };
 
-  const paintLane = () => {
-    const tabsEl = host.querySelector("#dag-lane-tabs");
-    const listEl = host.querySelector("#dag-lane-nodes");
-    tabsEl.innerHTML = DAG_LANES.map((lane) => {
-      const count = lane.nodeIds.filter((id) => nodeMap.has(id)).length;
-      return `
-        <button type="button" class="view-tab" role="tab" aria-selected="${lane.id === activeLaneId}" data-lane-id="${lane.id}">
-          ${escapeHtml(lane.label)}<span class="num">${count}</span>
-        </button>`;
-    }).join("");
-
-    const activeLane = DAG_LANES.find((l) => l.id === activeLaneId) || DAG_LANES[0];
-    const laneNodes = activeLane.nodeIds.map((id) => nodeMap.get(id)).filter(Boolean);
-    listEl.innerHTML = laneNodes
-      .map((node) => {
-        const inCount = edges.filter((e) => e.target === node.id).length;
-        const outCount = edges.filter((e) => e.source === node.id).length;
-        const typeText = NODE_TYPE_LABELS[node.type] || node.type;
-        const isHi = pendingHighlightNodeId && node.id === pendingHighlightNodeId;
-        const extras = [];
-        if (node.config?.aspectRatio) extras.push(`Tỉ lệ mẫu: ${node.config.aspectRatio}`);
-        if (node.config?.durationSeconds) extras.push(`Thời lượng config: ${node.config.durationSeconds}s`);
-        return `
-          <article class="dag-node-card${isHi ? " is-highlighted" : ""}" data-dag-node="${escapeHtml(node.id)}">
-            <div class="dag-node-top">
-              <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-                <code>${escapeHtml(node.id)}</code>
-                <span class="badge blue">${escapeHtml(typeText)}</span>
-              </div>
-              <span class="badge slate num">${inCount} vào / ${outCount} ra</span>
-            </div>
-            <div class="dag-node-title">${escapeHtml(node.label)}</div>
-            <p class="dag-node-prompt">${escapeHtml(summarizeNodeConfig(node))}</p>
-            ${extras.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${extras.map((x) => `<span class="badge amber">${escapeHtml(x)}</span>`).join("")}</div>` : ""}
-          </article>`;
-      })
+  const drawStepsGrid = () => {
+    const grp = groups.find((g) => g.id === activeGroupId) || groups[0];
+    const items = grp.nodeIds.map((id) => layout.nodeMap.get(id)).filter(Boolean);
+    gridEl.innerHTML = items
+      .map(
+        (n) => `
+        <article class="step-detail-card${selectedNodeId === n.id ? " is-highlighted" : ""}" data-step-pick="${escapeHtml(n.id)}" tabindex="0" role="button">
+          <div class="step-card-head">
+            <strong>${escapeHtml(n.title)}</strong>
+            <span class="subtle-badge">${escapeHtml(n.id)}</span>
+          </div>
+          <p>${escapeHtml(n.desc)}</p>
+        </article>`
+      )
       .join("");
+  };
 
-    if (pendingHighlightNodeId) {
-      const targetEl = listEl.querySelector(`[data-dag-node="${CSS.escape(pendingHighlightNodeId)}"]`);
-      targetEl?.scrollIntoView({ behavior: "smooth", block: "center" });
-      pendingHighlightNodeId = "";
+  const syncAll = () => {
+    pane.querySelectorAll("[data-dag-mode]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.dagMode === diagramMode)));
+    pane.querySelectorAll("[data-focus]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.focus === diagramFocus && vectorZoom === 1)));
+    pane.querySelectorAll("[data-group-id]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.groupId === activeGroupId)));
+    pane.querySelector("#vector-controls").hidden = diagramMode !== "vector";
+    inspectorEl.hidden = diagramMode !== "vector";
+    if (zoomPctEl) zoomPctEl.textContent = `${Math.round(vectorZoom * 100)}%`;
+    drawStage();
+    drawStepsGrid();
+  };
+
+  pane.querySelectorAll("[data-dag-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => { diagramMode = btn.dataset.dagMode; syncAll(); });
+  });
+  pane.querySelector("#dag-focus-bar")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-focus]");
+    if (!btn) return;
+    diagramFocus = btn.dataset.focus;
+    vectorZoom = 1;
+    if (diagramFocus === "all") {
+      activeGroupId = "g1";
+      selectedNodeId = "ask-1";
+    } else {
+      activeGroupId = diagramFocus;
+      const grp = groups.find((g) => g.id === diagramFocus);
+      if (grp && !grp.nodeIds.includes(selectedNodeId)) selectedNodeId = grp.nodeIds[0];
     }
-  };
-
-  const applyZoom = () => {
-    const stage = host.querySelector("#dag-stage");
-    const lbl = host.querySelector("#dag-zoom-label");
-    if (stage) stage.style.width = `${Math.round(zoom * 100)}%`;
-    if (lbl) lbl.textContent = `${Math.round(zoom * 100)}%`;
-  };
-
-  host.querySelector("#arch-strip").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-arch-idx]");
+    syncAll();
+  });
+  pane.querySelector("#btn-fit")?.addEventListener("click", () => {
+    diagramFocus = "all";
+    vectorZoom = Math.min(1, (viewportEl.clientWidth - 4) / layout.width, (innerHeight * .65 - 6) / layout.height);
+    syncAll();
+  });
+  pane.querySelector("#btn-z-in")?.addEventListener("click", () => { vectorZoom = Math.min(1.8, Number((vectorZoom + 0.2).toFixed(2))); syncAll(); });
+  pane.querySelector("#btn-z-out")?.addEventListener("click", () => { vectorZoom = Math.max(Math.min(vectorZoom, 0.4), Number((vectorZoom - 0.2).toFixed(2))); syncAll(); });
+  pane.querySelector("#btn-dl-svg")?.addEventListener("click", () => {
+    const svgText = buildDagSvgMarkup(layout).trim();
+    downloadTextFile(`${filename}.svg`, svgText, "image/svg+xml;charset=utf-8");
+  });
+  pane.querySelector("#btn-dl-dag")?.addEventListener("click", () => {
+    downloadTextFile(`${filename}.json`, JSON.stringify(source, null, 2));
+  });
+  pane.querySelector("#dag-group-tabs")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-group-id]");
     if (!btn) return;
-    activeArchIdx = Number(btn.dataset.archIdx);
-    paintArch();
+    activeGroupId = btn.dataset.groupId;
+    const grp = groups.find((g) => g.id === activeGroupId);
+    if (grp && grp.nodeIds[0]) selectedNodeId = grp.nodeIds[0];
+    diagramFocus = activeGroupId;
+    vectorZoom = 1;
+    diagramMode = "vector";
+    syncAll();
+  });
+  gridEl.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      e.target.closest("[data-step-pick]")?.click();
+    }
+  });
+  gridEl.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-step-pick]");
+    if (!card) return;
+    selectedNodeId = card.dataset.stepPick;
+    diagramFocus = activeGroupId;
+    vectorZoom = 1;
+    diagramMode = "vector";
+    syncAll();
+    inspectorEl.scrollIntoView({ block: "center" });
   });
 
-  host.querySelector("#dag-lane-tabs").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-lane-id]");
-    if (!btn) return;
-    activeLaneId = btn.dataset.laneId;
-    paintLane();
-  });
-
-  host.querySelector("#btn-dag-zoom-in").addEventListener("click", () => { zoom = Math.min(2.4, +(zoom + 0.25).toFixed(2)); applyZoom(); });
-  host.querySelector("#btn-dag-zoom-out").addEventListener("click", () => { zoom = Math.max(0.75, +(zoom - 0.25).toFixed(2)); applyZoom(); });
-  host.querySelector("#btn-dag-zoom-reset").addEventListener("click", () => { zoom = 1; applyZoom(); });
-  host.querySelector("#btn-dag-fullscreen").addEventListener("click", openDagFullscreenModal);
-  host.querySelector("#btn-dag-open-playbook").addEventListener("click", () => ctx.navigate("architecture", "Playbook (Inputs → Outputs)"));
-  host.querySelector("#btn-download-dag-json").addEventListener("click", () => {
-    downloadTextFile("sola-lab-master-dag.json", JSON.stringify(dag, null, 2), "application/json;charset=utf-8");
-  });
-
-  paintArch();
-  paintLane();
+  syncAll();
 }
 
-function renderPlaybookView(host, ctx) {
-  const md = ctx.playbookMd || "";
-
-  const paintBody = () => {
-    const body = host.querySelector("#playbook-reader-body");
-    const btnToggle = host.querySelector("#btn-pb-toggle-raw");
-    if (!body) return;
-    if (playbookRawMode) {
-      body.innerHTML = `<pre class="playbook-raw">${escapeHtml(md)}</pre>`;
-      if (btnToggle) btnToggle.innerHTML = `${icon("eye")}Xem bản định dạng`;
-    } else {
-      body.innerHTML = `<div class="playbook-rendered">${renderSimpleMarkdown(md)}</div>`;
-      if (btnToggle) btnToggle.innerHTML = `${icon("document")}Xem mã Markdown`;
-    }
-  };
-
+export function renderPlaybookView(host, ctx) {
   host.innerHTML = `
-    <header class="page-head">
-      <div>
-        <h2>Playbook SOLA LAB (Inputs → Outputs)</h2>
-        <p>Tài liệu chuẩn hóa quy trình sản xuất nội dung hiệu năng cho ngành Skincare D2C trên Vita Dream.</p>
+    <section class="page-section">
+      <div class="container">
+        <div class="view-header">
+          <div>
+            <h1>Quy trình trên Vita Dream</h1>
+            <p>So sánh sơ đồ ban đầu với bản nháp chưa chạy và rà lời quảng cáo mẫu.</p>
+          </div>
+          <div class="segmented-tabs" role="tablist" aria-label="Phần con của Playbook">
+            ${SUBTABS.map(
+              (t) => `<button type="button" class="seg-tab" role="tab" aria-selected="${t.id === activeSubtab}" data-pb-tab="${t.id}">${escapeHtml(t.label)}</button>`
+            ).join("")}
+          </div>
+        </div>
+        <div id="playbook-pane"></div>
       </div>
-      <div class="head-actions">
-        <button type="button" class="btn" id="btn-pb-toggle-raw">${icon("document")}Xem mã Markdown</button>
-        <button type="button" class="btn" id="btn-pb-copy">${icon("copy")}Sao chép</button>
-        <button type="button" class="btn btn-primary" id="btn-pb-download">${icon("download")}Tải PLAYBOOK.md</button>
-      </div>
-    </header>
-
-    <div class="iso-summary-grid">
-      <article class="glass-card iso-card">
-        <header class="panel-heading" style="margin-bottom:6px">
-          <div><h3>1. Inputs đầu vào</h3><p>Khóa tài sản trước khi chạy</p></div>
-          <span class="badge violet">5 thành phần</span>
-        </header>
-        <ul>
-          <li>SKU Brief và chân dung tệp khách hàng</li>
-          <li>Anchor 01 — ảnh chai gốc chuẩn studio</li>
-          <li>Anchor 02 — ảnh macro kết cấu gel nước</li>
-          <li>Brand DNA bảng màu và ánh sáng</li>
-          <li>Bộ 12 từ cấm mỹ phẩm Meta/TikTok</li>
-        </ul>
-      </article>
-      <article class="glass-card iso-card">
-        <header class="panel-heading" style="margin-bottom:6px">
-          <div><h3>2. Steps thực thi</h3><p>5 làn / 18 nút trên Vita Dream</p></div>
-          <span class="badge blue">27 kết nối</span>
-        </header>
-        <ul>
-          <li>Chiến lược JSON 4 góc TOFU, MOFU, BOFU</li>
-          <li>Cổng kiểm duyệt chính sách if-1 (PASS/FIX)</li>
-          <li>Tách chữ khỏi ảnh AI, khóa Safe-Zone 9:16</li>
-          <li>Sinh 3 Video 4s, 2 Voiceover và 1 BGM</li>
-        </ul>
-      </article>
-      <article class="glass-card iso-card">
-        <header class="panel-heading" style="margin-bottom:6px">
-          <div><h3>3. Outputs bàn giao</h3><p>20 ấn phẩm thật + dữ liệu QC</p></div>
-          <span class="badge green">19/20 PASS</span>
-        </header>
-        <ul>
-          <li>01 Master DAG JSON + ảnh chụp sơ đồ</li>
-          <li>02 Anchor + 12 Ảnh Ads (1:1, 4:5, 9:16)</li>
-          <li>03 Video Veo 4s + 02 Voice VN + 01 BGM</li>
-          <li>Báo cáo Python QC và bảng CSV Ads Manager</li>
-        </ul>
-      </article>
-    </div>
-
-    <section class="glass-card">
-      <div id="playbook-reader-body"></div>
     </section>
   `;
 
-  host.querySelector("#btn-pb-toggle-raw").addEventListener("click", () => {
-    playbookRawMode = !playbookRawMode;
-    paintBody();
-  });
-  host.querySelector("#btn-pb-copy").addEventListener("click", () => {
-    copyToClipboard(md, "Đã sao chép toàn bộ nội dung PLAYBOOK.md");
-  });
-  host.querySelector("#btn-pb-download").addEventListener("click", () => {
-    downloadTextFile("PLAYBOOK.md", md, "text/markdown;charset=utf-8");
+  const pane = host.querySelector("#playbook-pane");
+  const drawPane = () => {
+    if (activeSubtab === "diagram") renderDiagramTab(pane, ctx);
+    else if (activeSubtab === "linter") mountComplianceLinter(pane, ctx.creatives.items);
+    else renderSummaryTab(pane, ctx);
+  };
+
+  host.querySelectorAll("[data-pb-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeSubtab = btn.dataset.pbTab;
+      host.querySelectorAll("[data-pb-tab]").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+      drawPane();
+    });
   });
 
-  paintBody();
-}
-
-export function renderArchitectureView(host, ctx, subview) {
-  if (subview === "Playbook (Inputs → Outputs)") renderPlaybookView(host, ctx);
-  else if (subview === "Bộ lọc từ cấm Meta/TikTok") renderComplianceLinter(host);
-  else renderDagView(host, ctx);
+  drawPane();
 }
