@@ -1,208 +1,304 @@
 /**
- * Điểm khởi chạy chính cho SOLA LAB · Performance Creative OS.
- * Tải dữ liệu thật từ ./data/creatives.json, ./assets/sola-lab-master-dag.json và ./assets/PLAYBOOK.md.
+ * Điểm khởi chạy SOLA LAB Performance Creative OS trên nền tảng SoftUI:
+ * nạp toàn bộ dữ liệu thực, điều phối 5 Dock View, Tìm kiếm toàn cục (⌘K) và Menu tác vụ nhanh.
  */
-import { escapeHtml, formatCredits, formatVnNumber } from "./js/utils.js";
-import { initArchitectureSection } from "./js/dag.js";
-import { initComplianceLinter } from "./js/linter.js";
-import { initCreativeMatrix } from "./js/matrix.js";
-import { initAdSimulator } from "./js/simulator.js";
-import { initMediaKitAndEconomics } from "./js/kit.js";
+import { escapeHtml, foldVietnamese, icon, pauseExternalMedia, downloadTextFile, exportCampaignCsv, showToast } from "./js/utils.js";
+import { renderOverviewView } from "./js/overview.js";
+import { renderMatrixView, openItemInspector } from "./js/matrix.js";
+import { renderSimulatorView, selectSimulatorTargetForItem } from "./js/simulator.js";
+import { renderArchitectureView, setHighlightedDagNode } from "./js/architecture.js";
+import { renderKitView } from "./js/kit.js";
 
-function renderHeroAnchors(items, onInspect) {
-  const container = document.getElementById("hero-anchor-pair");
-  if (!container) return;
-  const anchors = items.filter((i) => i.funnel === "ANCHOR");
-  container.innerHTML = anchors
-    .map(
-      (a) => `
-    <button type="button" class="anchor-mini-card" data-hero-inspect="${escapeHtml(a.id)}">
-      <div class="anchor-mini-media">
-        <img src="./${escapeHtml(a.asset_path)}" alt="${escapeHtml(a.id)}" />
-      </div>
-      <div class="anchor-mini-info">
-        <div class="anchor-mini-top">
-          <span class="anchor-mini-code">${escapeHtml(a.id)}</span>
-          <span class="badge badge-pass">QC ${escapeHtml(a.qc?.qc_score)}</span>
-        </div>
-        <p class="anchor-mini-desc">${escapeHtml(a.id === "ANCHOR_01" ? "Packshot chai gốc 1024×1024" : "Macro gel nước 1024×1024")}</p>
-      </div>
-    </button>
-  `
-    )
-    .join("");
+const workspace = document.getElementById("workspace");
+const content = document.getElementById("page-content");
+const appDialog = document.getElementById("app-dialog");
 
-  container.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-hero-inspect]");
-    if (!btn) return;
-    onInspect(btn.dataset.heroInspect);
-  });
+let featherFrame = 0;
+function updateFeather() {
+  featherFrame = 0;
+  if (!content) return;
+  const max = Math.max(0, content.scrollHeight - content.clientHeight);
+  const size = Math.min(26, Math.max(14, content.clientHeight * 0.05));
+  const top = max > 1 && content.scrollTop > 1 ? Math.min(size, content.scrollTop) : 0;
+  const bottom = max > 1 && max - content.scrollTop > 1 ? Math.min(size, max - content.scrollTop) : 0;
+  content.style.setProperty("--content-fade-top", `${top}px`);
+  content.style.setProperty("--content-fade-bottom", `${bottom}px`);
+}
+function queueFeather() {
+  if (!featherFrame) featherFrame = requestAnimationFrame(updateFeather);
 }
 
-function renderHeroKpis(summary) {
-  const container = document.getElementById("hero-kpis");
-  if (!container || !summary) return;
-
-  const counts = summary.counts || {};
-  const credits = summary.credits || {};
-  const qc = summary.qc_summary || {};
-
-  const kpis = [
-    {
-      label: "Tổng ấn phẩm thật",
-      value: `${summary.total_artifacts} tệp`,
-      sub: `${counts.anchors} Anchor · ${counts.ads_images} Ảnh Ads · ${counts.videos} Video 4s · ${counts.voiceovers} Voice · ${counts.music} BGM`,
-    },
-    {
-      label: "Kiểm định Python QC",
-      value: `${qc.pass_count}/${summary.total_artifacts} PASS`,
-      sub: `Điểm trung bình ${formatVnNumber(qc.avg_score, 1)}/100 · ${qc.warn_count} cảnh báo Safe-Zone`,
-    },
-    {
-      label: "Master Workflow DAG",
-      value: `${summary.workflow_nodes} nút / ${summary.workflow_edges} luồng`,
-      sub: "5 làn xử lý tự động xuất trực tiếp từ Vita Dream",
-    },
-    {
-      label: "Tổng chi phí thực đo",
-      value: `${formatCredits(credits.total)} cr`,
-      sub: `$${formatVnNumber(credits.est_usd_commercial, 2)} thương mại · $${formatVnNumber(credits.est_usd_vingroup, 2)} nội bộ Vingroup`,
-    },
-    {
-      label: "Tổng dung lượng lô",
-      value: `${formatVnNumber(qc.total_media_mb, 2)} MB`,
-      sub: `Render ${formatCredits(credits.render)} cr + Overhead ${formatCredits(credits.overhead)} cr`,
-    },
-  ];
-
-  container.innerHTML = kpis
-    .map(
-      (k) => `
-    <div class="kpi-card">
-      <span class="kpi-label">${escapeHtml(k.label)}</span>
-      <strong class="kpi-value">${escapeHtml(k.value)}</strong>
-      <span class="kpi-sub">${escapeHtml(k.sub)}</span>
-    </div>
-  `
-    )
-    .join("");
+function fitOverviewDial() {
+  const dial = content?.querySelector(".overview-dial");
+  const amount = dial?.querySelector("strong");
+  if (!dial || !amount) return;
+  const available = dial.clientWidth * 0.62;
+  const scale = Math.min(1, available / Math.max(1, amount.offsetWidth));
+  amount.style.setProperty("--dial-amount-scale", String(scale));
 }
 
-function initNavigation() {
-  const topbar = document.getElementById("topbar");
-  const nav = document.getElementById("main-nav");
-  const toggleBtn = document.getElementById("btn-nav-toggle");
-  const links = Array.from(document.querySelectorAll(".nav-link[data-section]"));
+function initGlobalSearch(ctx) {
+  const box = document.getElementById("global-search");
+  const input = document.getElementById("global-search-input");
+  const resultsEl = document.getElementById("global-search-results");
+  if (!box || !input || !resultsEl) return;
 
-  const closeMenu = () => {
-    nav?.classList.remove("open");
-    toggleBtn?.setAttribute("aria-expanded", "false");
+  const nav = window.GlassNavigation;
+  const pageEntries = Object.entries(nav.groups).flatMap(([view, list]) =>
+    list.map(([label, iconName]) => ({
+      title: label,
+      sub: view === "overview" ? "Tổng quan" : view === "matrix" ? "Ma trận 20 ấn phẩm" : view === "simulator" ? "Mô phỏng Ads" : view === "architecture" ? "Kiến trúc và Playbook" : "Media Buying Kit",
+      kind: "Trang",
+      icon: iconName,
+      searchText: foldVietnamese(`${label} ${view}`),
+      run: () => ctx.navigate(view, label),
+    }))
+  );
+
+  const artifactEntries = (ctx.creatives.items || []).map((item) => ({
+    title: item.id,
+    sub: `${item.funnel} · ${item.ratio} · ${item.hook}`,
+    kind: "Ấn phẩm",
+    icon: item.modality === "video" ? "video" : item.modality === "image" ? "image" : "volume",
+    searchText: foldVietnamese(`${item.id} ${item.hook} ${item.primary_copy} ${item.model} ${item.ratio} ${item.funnel} ${item.channel} ${item.angle_label}`),
+    run: () => ctx.openInspector(item.id),
+  }));
+
+  const dagEntries = (ctx.dag.draft?.nodes || []).map((node) => ({
+    title: `${node.id} (${node.label})`,
+    sub: node.config?.prompt || `Nút loại ${node.type}`,
+    kind: "Nút DAG",
+    icon: "workflow",
+    searchText: foldVietnamese(`${node.id} ${node.label} ${node.type} ${node.config?.prompt || ""}`),
+    run: () => {
+      setHighlightedDagNode(node.id);
+      ctx.navigate("architecture", "Sơ đồ 18-Node DAG");
+    },
+  }));
+
+  let entries = [];
+  let selectedIdx = -1;
+
+  const buildMatches = (rawQuery) => {
+    const q = foldVietnamese(rawQuery.trim());
+    if (!q) {
+      return [...pageEntries.slice(0, 4), ...artifactEntries.slice(0, 4), ...dagEntries.slice(0, 2)];
+    }
+    const hits = [
+      ...artifactEntries.filter((x) => x.searchText.includes(q)),
+      ...dagEntries.filter((x) => x.searchText.includes(q)),
+      ...pageEntries.filter((x) => x.searchText.includes(q)),
+    ];
+    return hits.slice(0, 10);
   };
 
-  toggleBtn?.addEventListener("click", () => {
-    const isOpen = nav?.classList.toggle("open");
-    toggleBtn.setAttribute("aria-expanded", String(Boolean(isOpen)));
-  });
+  const renderResults = () => {
+    entries = buildMatches(input.value);
+    selectedIdx = -1;
+    input.removeAttribute("aria-activedescendant");
+    resultsEl.innerHTML = entries.length
+      ? entries
+          .map(
+            (e, idx) => `
+          <div class="global-search-option" id="search-opt-${idx}" role="option" aria-selected="false" data-search-idx="${idx}">
+            ${icon(e.icon)}
+            <span class="search-title-col">
+              <strong>${escapeHtml(e.title)}</strong>
+              <span class="search-sub">${escapeHtml(e.sub)}</span>
+            </span>
+            <small>${escapeHtml(e.kind)}</small>
+          </div>`
+          )
+          .join("")
+      : '<p class="search-empty" role="status">Không tìm thấy ấn phẩm, nút DAG hoặc trang phù hợp.</p>';
+    resultsEl.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  };
 
-  links.forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  document.addEventListener("click", (e) => {
-    if (nav?.classList.contains("open") && topbar && !topbar.contains(e.target)) {
-      closeMenu();
+  const setActive = (idx) => {
+    const opts = [...resultsEl.querySelectorAll('[role="option"]')];
+    opts.forEach((o, i) => o.setAttribute("aria-selected", String(i === idx)));
+    selectedIdx = idx;
+    if (opts[idx]) {
+      input.setAttribute("aria-activedescendant", opts[idx].id);
+      opts[idx].scrollIntoView({ block: "nearest" });
     }
+  };
+
+  const openSearch = () => {
+    box.classList.add("is-open");
+    renderResults();
+  };
+
+  const closeSearch = () => {
+    box.classList.remove("is-open");
+    resultsEl.hidden = true;
+    input.setAttribute("aria-expanded", "false");
+    input.removeAttribute("aria-activedescendant");
+    selectedIdx = -1;
+  };
+
+  const runEntry = (idx) => {
+    const entry = entries[idx];
+    if (!entry) return;
+    closeSearch();
+    input.value = "";
+    input.blur();
+    entry.run();
+  };
+
+  input.addEventListener("focus", openSearch);
+  input.addEventListener("input", renderResults);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeSearch();
+      input.blur();
+    } else if (e.key === "ArrowDown" && entries.length) {
+      e.preventDefault();
+      setActive((selectedIdx + 1) % entries.length);
+    } else if (e.key === "ArrowUp" && entries.length) {
+      e.preventDefault();
+      setActive(selectedIdx <= 0 ? entries.length - 1 : selectedIdx - 1);
+    } else if (e.key === "Enter" && entries.length) {
+      e.preventDefault();
+      runEntry(selectedIdx >= 0 ? selectedIdx : 0);
+    }
+  });
+
+  resultsEl.addEventListener("mousedown", (e) => {
+    if (e.target.closest("[data-search-idx]")) e.preventDefault();
+  });
+  resultsEl.addEventListener("click", (e) => {
+    const opt = e.target.closest("[data-search-idx]");
+    if (opt) runEntry(Number(opt.dataset.searchIdx));
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    if (!box.contains(e.target)) closeSearch();
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav?.classList.contains("open")) {
-      closeMenu();
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (appDialog?.open) appDialog.close();
+      input.focus();
+      openSearch();
     }
   });
+}
 
-  const sections = links
-    .map((l) => document.getElementById(l.dataset.section))
-    .filter(Boolean);
-
-  if (sections.length) {
-    let rafPending = false;
-    const updateActiveNav = () => {
-      rafPending = false;
-      const anchorOffset = 140;
-      const nearBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
-      let activeId = sections[0].id;
-
-      if (nearBottom) {
-        activeId = sections[sections.length - 1].id;
-      } else {
-        for (const sec of sections) {
-          if (sec.getBoundingClientRect().top <= anchorOffset) {
-            activeId = sec.id;
-          }
-        }
-      }
-
-      links.forEach((l) => {
-        l.classList.toggle("active", l.dataset.section === activeId);
-      });
-    };
-
-    const onScroll = () => {
-      if (rafPending) return;
-      rafPending = true;
-      window.requestAnimationFrame(updateActiveNav);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    updateActiveNav();
-  }
+function initAccountActions(ctx) {
+  document.getElementById("action-open-playbook")?.addEventListener("click", () => {
+    window.GlassNavigation?.closeAccountMenu();
+    ctx.navigate("architecture", "Playbook (Inputs → Outputs)");
+  });
+  document.getElementById("action-download-dag")?.addEventListener("click", () => {
+    window.GlassNavigation?.closeAccountMenu();
+    downloadTextFile("sola-lab-master-dag.json", JSON.stringify(ctx.dag, null, 2), "application/json;charset=utf-8");
+  });
+  document.getElementById("action-export-csv")?.addEventListener("click", () => {
+    window.GlassNavigation?.closeAccountMenu();
+    const coreRows = (ctx.creatives.items || []).filter(
+      (i) => i.funnel !== "ANCHOR" && i.modality !== "audio" && i.modality !== "music"
+    );
+    exportCampaignCsv(coreRows);
+  });
 }
 
 async function bootstrap() {
-  initNavigation();
-
   try {
-    const [creativesRes, dagRes, playbookRes] = await Promise.all([
+    const [creativesRes, auditRes, dagRes, pbRes] = await Promise.all([
       fetch("./data/creatives.json"),
+      fetch("./data/qc_audit.json"),
       fetch("./assets/sola-lab-master-dag.json"),
       fetch("./assets/PLAYBOOK.md"),
     ]);
 
-    if (!creativesRes.ok || !dagRes.ok || !playbookRes.ok) {
-      throw new Error("Không thể tải đầy đủ tệp dữ liệu cục bộ.");
+    if (!creativesRes.ok) throw new Error("Không thể nạp data/creatives.json");
+
+    const creatives = await creativesRes.json();
+    const qcAudit = auditRes.ok ? await auditRes.json() : { summary: {}, items: [] };
+    const dag = dagRes.ok ? await dagRes.json() : { draft: { nodes: [], edges: [] } };
+    const playbookMd = pbRes.ok ? await pbRes.text() : "";
+
+    let currentKey = "";
+
+    const ctx = {
+      creatives,
+      qcAudit,
+      dag,
+      playbookMd,
+      fitDial: fitOverviewDial,
+      navigate(view, subview) {
+        window.GlassNavigation?.navigate(view, subview);
+      },
+      openInspector(itemId) {
+        openItemInspector(itemId, ctx);
+      },
+      openInSimulator(item) {
+        const subview = selectSimulatorTargetForItem(item, creatives.items || []);
+        window.GlassNavigation?.navigate("simulator", subview);
+      },
+    };
+
+    const renderRoute = (view, subview, animate = true) => {
+      const nextKey = `${view}::${subview}`;
+      const entering = animate && currentKey && currentKey !== nextKey;
+      currentKey = nextKey;
+
+      const draw = () => {
+        pauseExternalMedia();
+        window.GlassSelect?.closeMenu();
+        content.scrollTop = 0;
+
+        if (view === "overview") renderOverviewView(content, ctx, subview);
+        else if (view === "matrix") renderMatrixView(content, ctx, subview);
+        else if (view === "simulator") renderSimulatorView(content, ctx, subview);
+        else if (view === "architecture") renderArchitectureView(content, ctx, subview);
+        else if (view === "kit") renderKitView(content, ctx, subview);
+
+        window.GlassSelect?.enhanceAll(content);
+        if (entering) window.GlassMotion?.mount(content, { enter: true });
+        fitOverviewDial();
+        queueFeather();
+      };
+
+      if (entering && window.GlassMotion?.swap) window.GlassMotion.swap(content, draw, { enter: true });
+      else draw();
+    };
+
+    workspace.addEventListener("viewchange", (e) => {
+      const { view, subview } = e.detail || {};
+      renderRoute(view || workspace.dataset.view, subview || workspace.dataset.subview, true);
+    });
+
+    // Đóng dialog khi nhấn ra vùng nền mờ bên ngoài khung hộp thoại
+    appDialog?.addEventListener("click", (e) => {
+      if (e.target === appDialog) appDialog.close();
+    });
+
+    content.addEventListener("scroll", queueFeather, { passive: true });
+    window.addEventListener("resize", () => {
+      fitOverviewDial();
+      queueFeather();
+    });
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(() => {
+        fitOverviewDial();
+        queueFeather();
+      }).observe(content);
     }
 
-    const [creativesData, dagData, playbookMd] = await Promise.all([
-      creativesRes.json(),
-      dagRes.json(),
-      playbookRes.text(),
-    ]);
+    initGlobalSearch(ctx);
+    initAccountActions(ctx);
 
-    renderHeroKpis(creativesData.summary);
-    initArchitectureSection(dagData, playbookMd);
-    initComplianceLinter();
-
-    const simApi = initAdSimulator(creativesData.items);
-    const matrixApi = initCreativeMatrix(creativesData.items, {
-      onOpenInSimulator: (item) => simApi?.openItemInSimulator(item),
-    });
-
-    renderHeroAnchors(creativesData.items, (id) => matrixApi.openInspector(id));
-    initMediaKitAndEconomics(creativesData, {
-      onInspectItem: (id) => matrixApi.openInspector(id),
-    });
+    renderRoute(workspace.dataset.view || "overview", workspace.dataset.subview || "Tổng quan chiến dịch", false);
   } catch (err) {
-    const kpiBox = document.getElementById("hero-kpis");
-    if (kpiBox) {
-      kpiBox.innerHTML = `
-        <div class="kpi-card" style="grid-column:1 / -1">
-          <span class="kpi-label">Lỗi tải dữ liệu</span>
-          <strong class="kpi-value">Không thể đọc tệp JSON/Markdown</strong>
-          <span class="kpi-sub">Vui lòng mở ứng dụng qua máy chủ HTTP (GitHub Pages hoặc <code>python -m http.server</code>). Chi tiết: ${escapeHtml(err.message)}</span>
-        </div>
-      `;
+    console.error("Lỗi khởi chạy SOLA LAB OS:", err);
+    showToast("Không thể nạp dữ liệu chiến dịch. Vui lòng kiểm tra kết nối tệp tĩnh.", true);
+    if (content) {
+      content.innerHTML = `<div class="glass-card empty-state"><h3>Không thể nạp dữ liệu</h3><p>${escapeHtml(err.message)}</p></div>`;
     }
   }
 }
