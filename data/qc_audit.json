@@ -1,0 +1,299 @@
+{
+  "summary": {
+    "avg_score": 91.5,
+    "pass_count": 19,
+    "warn_count": 1,
+    "total_media_mb": 28.49
+  },
+  "items": [
+    {
+      "id": "ANCHOR_01",
+      "width": 1024,
+      "height": 1024,
+      "file_size_kb": 1323.6,
+      "ratio_ok": true,
+      "headline_zone_calmness": 72.7,
+      "headline_zone_luminance": 0.835,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 78.4,
+      "qc_score": 100,
+      "qc_status": "PASS",
+      "qc_flags": []
+    },
+    {
+      "id": "ANCHOR_02",
+      "width": 1024,
+      "height": 1024,
+      "file_size_kb": 1754.4,
+      "ratio_ok": true,
+      "headline_zone_calmness": 33.0,
+      "headline_zone_luminance": 0.687,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 65.9,
+      "qc_score": 86,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Vùng trên nhiều chi tiết, cần nền mờ khi chèn Hook",
+        "Màu nền lệch nhẹ khỏi tông Ivory/Stone gốc"
+      ]
+    },
+    {
+      "id": "SL_TOFU_A1_1x1",
+      "width": 1024,
+      "height": 1024,
+      "file_size_kb": 1856.5,
+      "ratio_ok": true,
+      "headline_zone_calmness": 41.9,
+      "headline_zone_luminance": 0.548,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 63.9,
+      "qc_score": 86,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Vùng trên nhiều chi tiết, cần nền mờ khi chèn Hook",
+        "Màu nền lệch nhẹ khỏi tông Ivory/Stone gốc"
+      ]
+    },
+    {
+      "id": "SL_TOFU_A1_4x5",
+      "width": 860,
+      "height": 1075,
+      "file_size_kb": 1850.7,
+      "ratio_ok": true,
+      "headline_zone_calmness": 50.9,
+      "headline_zone_luminance": 0.655,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 60.1,
+      "qc_score": 94,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Màu nền lệch nhẹ khỏi tông Ivory/Stone gốc"
+      ]
+    },
+    {
+      "id": "SL_TOFU_A1_9x16",
+      "width": 720,
+      "height": 1280,
+      "file_size_kb": 1398.2,
+      "ratio_ok": true,
+      "headline_zone_calmness": 92.3,
+      "headline_zone_luminance": 0.874,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 81.4,
+      "qc_score": 100,
+      "qc_status": "PASS",
+      "qc_flags": []
+    },
+    {
+      "id": "SL_MOFU_A2_1x1",
+      "width": 1024,
+      "height": 1024,
+      "file_size_kb": 1454.9,
+      "ratio_ok": true,
+      "headline_zone_calmness": 41.2,
+      "headline_zone_luminance": 0.608,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 70.3,
+      "qc_score": 92,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Vùng trên nhiều chi tiết, cần nền mờ khi chèn Hook"
+      ]
+    },
+    {
+      "id": "SL_MOFU_A2_4x5",
+      "width": 860,
+      "height": 1075,
+      "file_size_kb": 1594.3,
+      "ratio_ok": true,
+      "headline_zone_calmness": 27.6,
+      "headline_zone_luminance": 0.628,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 58.8,
+      "qc_score": 86,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Vùng trên nhiều chi tiết, cần nền mờ khi chèn Hook",
+        "Màu nền lệch nhẹ khỏi tông Ivory/Stone gốc"
+      ]
+    },
+    {
+      "id": "SL_MOFU_A2_9x16",
+      "width": 720,
+      "height": 1280,
+      "file_size_kb": 1407.1,
+      "ratio_ok": true,
+      "headline_zone_calmness": 52.1,
+      "headline_zone_luminance": 0.66,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 81.1,
+      "qc_score": 100,
+      "qc_status": "PASS",
+      "qc_flags": []
+    },
+    {
+      "id": "SL_MOFU_A3_1x1",
+      "width": 1024,
+      "height": 1024,
+      "file_size_kb": 2352.0,
+      "ratio_ok": true,
+      "headline_zone_calmness": 41.1,
+      "headline_zone_luminance": 0.289,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 45.9,
+      "qc_score": 86,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Vùng trên nhiều chi tiết, cần nền mờ khi chèn Hook",
+        "Màu nền lệch nhẹ khỏi tông Ivory/Stone gốc"
+      ]
+    },
+    {
+      "id": "SL_MOFU_A3_4x5",
+      "width": 860,
+      "height": 1075,
+      "file_size_kb": 1705.3,
+      "ratio_ok": true,
+      "headline_zone_calmness": 34.3,
+      "headline_zone_luminance": 0.558,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 58.0,
+      "qc_score": 86,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Vùng trên nhiều chi tiết, cần nền mờ khi chèn Hook",
+        "Màu nền lệch nhẹ khỏi tông Ivory/Stone gốc"
+      ]
+    },
+    {
+      "id": "SL_MOFU_A3_9x16",
+      "width": 720,
+      "height": 1280,
+      "file_size_kb": 1702.7,
+      "ratio_ok": true,
+      "headline_zone_calmness": 49.2,
+      "headline_zone_luminance": 0.805,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 56.1,
+      "qc_score": 94,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Màu nền lệch nhẹ khỏi tông Ivory/Stone gốc"
+      ]
+    },
+    {
+      "id": "SL_BOFU_A4_1x1",
+      "width": 1024,
+      "height": 1024,
+      "file_size_kb": 1753.6,
+      "ratio_ok": true,
+      "headline_zone_calmness": 39.4,
+      "headline_zone_luminance": 0.616,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 65.9,
+      "qc_score": 86,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Vùng trên nhiều chi tiết, cần nền mờ khi chèn Hook",
+        "Màu nền lệch nhẹ khỏi tông Ivory/Stone gốc"
+      ]
+    },
+    {
+      "id": "SL_BOFU_A4_4x5",
+      "width": 860,
+      "height": 1075,
+      "file_size_kb": 1488.2,
+      "ratio_ok": true,
+      "headline_zone_calmness": 34.7,
+      "headline_zone_luminance": 0.675,
+      "safe_zone_right_clear": true,
+      "brand_harmony_pct": 61.8,
+      "qc_score": 86,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Vùng trên nhiều chi tiết, cần nền mờ khi chèn Hook",
+        "Màu nền lệch nhẹ khỏi tông Ivory/Stone gốc"
+      ]
+    },
+    {
+      "id": "SL_BOFU_A4_9x16",
+      "width": 720,
+      "height": 1280,
+      "file_size_kb": 1480.0,
+      "ratio_ok": true,
+      "headline_zone_calmness": 41.4,
+      "headline_zone_luminance": 0.583,
+      "safe_zone_right_clear": false,
+      "brand_harmony_pct": 60.0,
+      "qc_score": 79,
+      "qc_status": "WARN",
+      "qc_flags": [
+        "Vùng trên nhiều chi tiết, cần nền mờ khi chèn Hook",
+        "Mép phải 9:16 hơi có chi tiết gần icon TikTok",
+        "Màu nền lệch nhẹ khỏi tông Ivory/Stone gốc"
+      ]
+    },
+    {
+      "id": "SL_VID_01_TEXTURE",
+      "file_size_kb": 913.3,
+      "duration_s": 4.0,
+      "resolution": "720×1280",
+      "qc_score": 88,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Audio peak chạm 0.0 dB (cần hạ -1.5 dB trước khi mix Voice)"
+      ]
+    },
+    {
+      "id": "SL_VID_02_SUNLIGHT",
+      "file_size_kb": 3161.8,
+      "duration_s": 4.0,
+      "resolution": "720×1280",
+      "qc_score": 96,
+      "qc_status": "PASS",
+      "qc_flags": []
+    },
+    {
+      "id": "SL_VID_03_ROUTINE",
+      "file_size_kb": 928.9,
+      "duration_s": 4.0,
+      "resolution": "720×1280",
+      "qc_score": 96,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Âm nền rất êm (-46 dB), thuận lợi chèn Voiceover"
+      ]
+    },
+    {
+      "id": "SL_VO_01_UGC",
+      "file_size_kb": 137.3,
+      "duration_s": 10.0,
+      "resolution": "MP3 Audio",
+      "qc_score": 96,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Overhead gấp 2.5x tiền tạo (điểm có thể tối ưu ở hạ tầng)"
+      ]
+    },
+    {
+      "id": "SL_VO_02_EXPERT",
+      "file_size_kb": 167.3,
+      "duration_s": 13.0,
+      "resolution": "MP3 Audio",
+      "qc_score": 96,
+      "qc_status": "PASS",
+      "qc_flags": [
+        "Overhead gấp 3.4x tiền tạo (điểm có thể tối ưu ở hạ tầng)"
+      ]
+    },
+    {
+      "id": "SL_BGM_SUMMER",
+      "file_size_kb": 746.1,
+      "duration_s": 30.0,
+      "resolution": "MP3 Audio",
+      "qc_score": 96,
+      "qc_status": "PASS",
+      "qc_flags": []
+    }
+  ]
+}

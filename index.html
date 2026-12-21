@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLA LAB | Performance Creative OS trên Vita Dream</title>
+  <meta name="description" content="Hệ thống sản xuất Performance Ads đa định dạng cho SOLA LAB Invisible Air UV Gel SPF50+ PA++++ trên nền tảng Vita Dream: 18-Node Master DAG, 20 ấn phẩm thật, kiểm định QC tự động và trình mô phỏng quảng cáo Shopee, Meta, TikTok." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FAF8F4' stroke='%23E6E0D6'/%3E%3Crect x='11' y='5' width='10' height='6' rx='1.5' fill='%23E6E0D6'/%3E%3Crect x='11' y='11' width='10' height='2.2' fill='%23C68627'/%3E%3Crect x='10.5' y='13.2' width='11' height='13.8' rx='2' fill='%23FFFFFF' stroke='%231E1916' stroke-width='1.4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#overview" aria-label="SOLA LAB Performance Creative OS">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <rect x="9.5" y="3.5" width="9" height="5.5" rx="1.4" stroke="currentColor" stroke-width="1.5" />
+            <rect x="9.5" y="9" width="9" height="2.4" fill="#C68627" />
+            <rect x="8.5" y="11.4" width="11" height="13.1" rx="2" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-wordmark">SOLA LAB</span>
+          <span class="brand-sub">Performance Creative OS</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="main-nav" aria-label="Điều hướng chính">
+        <a href="#overview" class="nav-link active" data-section="overview">Tổng quan</a>
+        <a href="#architecture" class="nav-link" data-section="architecture">Kiến trúc &amp; DAG</a>
+        <a href="#matrix" class="nav-link" data-section="matrix">Ma trận 20 ấn phẩm</a>
+        <a href="#simulator" class="nav-link" data-section="simulator">Mô phỏng Ads</a>
+        <a href="#kit" class="nav-link" data-section="kit">Media Kit &amp; Chi phí</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-open-playbook-nav" aria-label="Mở tài liệu PLAYBOOK.md" title="Mở tài liệu PLAYBOOK.md">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4.5 3.5h8l3 3v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z" />
+            <path d="M12.5 3.5v3h3M7 10h6M7 13h4" stroke-linecap="round" />
+          </svg>
+          <span>Playbook</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-export-csv-nav" aria-label="Xuất tệp CSV Media Buying Kit" title="Xuất tệp CSV Media Buying Kit">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M10 3.5v9m0 0-3.2-3.2M10 12.5l3.2-3.2M4 15.5h12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Xuất CSV</span>
+        </button>
+        <button type="button" class="nav-toggle" id="btn-nav-toggle" aria-label="Mở menu điều hướng" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO & COMMAND KPIs -->
+    <section class="section hero-section" id="overview">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-row">
+              <span class="pill pill-amber">Vita Dream Creative Playbook</span>
+              <span class="pill pill-aqua">Skincare D2C / Full-Funnel</span>
+            </div>
+            <h1 class="hero-title">
+              Xưởng sản xuất Performance Ads đa định dạng cho <span class="serif-accent">SOLA LAB</span>
+            </h1>
+            <p class="hero-lead">
+              Trong quảng cáo Skincare D2C trên Shopee, Meta Feed và TikTok/Reels, mẫu quảng cáo thường suy giảm hiệu quả
+              (<em>Creative Fatigue</em>) chỉ sau <strong>5–7 ngày</strong>. Playbook này chuẩn hóa luồng tạo đồng loạt
+              <strong>20 ấn phẩm đa phương thức thật</strong> từ 2 ảnh khóa chuẩn (<em>Digital Twin</em>), giữ đồng nhất dáng chai &amp;
+              nhãn <code>SOLA LAB</code>, kiểm tra Safe-Zone tự động và loại bỏ từ cấm mỹ phẩm trước khi chạy ngân sách.
+            </p>
+            <div class="hero-actions">
+              <a href="#simulator" class="btn btn-primary">
+                <span>Chạy mô phỏng quảng cáo</span>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M4.5 10h11m0 0-4-4m4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="#matrix" class="btn btn-secondary">Khám phá 20 ấn phẩm thật</a>
+              <button type="button" class="btn btn-ghost" id="btn-open-playbook-hero">Đọc PLAYBOOK.md</button>
+            </div>
+            <div class="hero-meta-strip">
+              <span><strong>SKU:</strong> Invisible Air UV Gel SPF50+ PA++++</span>
+              <span><strong>Workflow:</strong> <code>bfa42bcc…42d3</code></span>
+              <span><strong>Tác giả:</strong> Lê Sông Thao (VinSmart Future)</span>
+            </div>
+          </div>
+
+          <aside class="anchor-showcase" aria-label="Hai ảnh khóa gốc Digital Twin">
+            <div class="anchor-showcase-head">
+              <div>
+                <p class="mini-label">Nguồn tham chiếu gốc (Digital Twin)</p>
+                <h2 class="anchor-showcase-title">Khóa 100% dáng chai &amp; chất gel trước khi nhân bản</h2>
+              </div>
+              <span class="badge badge-pass">Khóa 15/15 đầu ra</span>
+            </div>
+            <div class="anchor-pair" id="hero-anchor-pair">
+              <!-- Populated from creatives.json -->
+            </div>
+            <p class="anchor-caption">
+              Mọi biến thể ảnh (1:1, 4:5, 9:16) và video 4s phía sau đều tham chiếu trực tiếp 2 nguồn khóa này trong Thư viện Vita Dream.
+              Nhấn vào ảnh để mở hộp kiểm định chi tiết.
+            </p>
+          </aside>
+        </div>
+
+        <div class="kpi-grid" id="hero-kpis" aria-label="Các chỉ số đo lường thực tế">
+          <!-- Populated dynamically from creatives.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ARCHITECTURE, PLAYBOOK & 18-NODE MASTER DAG -->
+    <section class="section section-tinted" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="mini-label">Kiến trúc hệ thống &amp; Quy trình vận hành</p>
+            <h2 class="section-title">Playbook 5 tầng và sơ đồ 18-Node Master DAG trên Vita Dream</h2>
+          </div>
+          <div class="section-head-actions">
+            <a href="./assets/sola-lab-master-dag.json" download="sola-lab-master-dag.json" class="btn btn-secondary btn-sm">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M10 3.5v9m0 0-3-3m3 3 3-3M4 15.5h12" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Tải sola-lab-master-dag.json</span>
+            </a>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-open-playbook-arch">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M4.5 3.5h8l3 3v10a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z" />
+                <path d="M12.5 3.5v3h3M7 10h6M7 13h4" stroke-linecap="round" />
+              </svg>
+              <span>Xem &amp; sao chép PLAYBOOK.md</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5-Layer Interactive Architecture -->
+        <div class="arch-flow" id="arch-flow" role="tablist" aria-label="Kiến trúc 5 tầng">
+          <!-- Populated by dag.js -->
+        </div>
+        <div class="arch-detail-bar" id="arch-detail-bar" aria-live="polite">
+          <!-- Populated by dag.js -->
+        </div>
+
+        <!-- Playbook Inputs -> Steps -> Outputs -->
+        <div class="iso-grid">
+          <article class="card iso-card">
+            <div class="iso-head">
+              <span class="iso-step">01</span>
+              <h3>Inputs (Đầu vào chuẩn hóa)</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>SKU_Brief (<code>ask-1</code>):</strong> SOLA LAB Invisible Air UV Gel SPF50+ PA++++, nắng nóng 38°C, tệp văn phòng &amp; sinh viên 20–35 tuổi.</li>
+              <li><strong>Master Anchors (<code>media-1/2</code>):</strong> 2 ảnh 1024×1024 khóa dáng chai trụ trắng sứ, vòng cổ hổ phách và chất gel nước trong suốt.</li>
+              <li><strong>Brand DNA &amp; Compliance:</strong> Bảng màu Ivory / Stone / Amber và bộ lọc 12 cụm từ cấm mỹ phẩm Meta/TikTok.</li>
+            </ul>
+          </article>
+          <article class="card iso-card">
+            <div class="iso-head">
+              <span class="iso-step">02</span>
+              <h3>Steps (5 làn xử lý tự động)</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Chiến lược &amp; Duyệt luật:</strong> Sinh 4 góc phễu JSON, quét từ cấm và chỉ mở nhánh sản xuất khi đạt <code>PASS</code>.</li>
+              <li><strong>Xưởng ảnh không chữ AI:</strong> Sinh ảnh tách riêng 3 tỉ lệ <code>1:1</code>, <code>4:5</code>, <code>9:16</code>, chừa Safe-Zone chuẩn nền tảng.</li>
+              <li><strong>Video, Thoại &amp; Kiểm định:</strong> Sinh 3 clip Veo 4s, 2 voiceover tiếng Việt, 1 nhạc nền và chạy kiểm định Python QC.</li>
+            </ul>
+          </article>
+          <article class="card iso-card">
+            <div class="iso-head">
+              <span class="iso-step">03</span>
+              <h3>Outputs (Sản phẩm bàn giao thật)</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Master DAG:</strong> Tệp JSON thực 18 nút / 27 kết nối cùng ảnh chụp canvas Vita Dream.</li>
+              <li><strong>20 ấn phẩm đa phương thức:</strong> 2 Anchor, 12 Ảnh Ads, 3 Video 9:16 4s, 2 Voiceover MP3, 1 BGM 30s (28,49 MB).</li>
+              <li><strong>Bộ chạy Ads ngay:</strong> Báo cáo <code>qc_audit.json</code> và tệp <code>CSV</code> chuẩn UTF-8 BOM cho Ads Manager.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- DAG Canvas Viewer + Live 5-Lane Node Explorer -->
+        <div class="dag-workspace">
+          <div class="card dag-canvas-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">Bằng chứng Master Workflow DAG thật trên Vita Dream</h3>
+                <p class="panel-sub" id="dag-meta-line">Đang tải thông số từ sola-lab-master-dag.json…</p>
+              </div>
+              <div class="zoom-controls" aria-label="Điều khiển phóng to sơ đồ DAG">
+                <button type="button" class="btn-icon" id="btn-dag-zoom-out" title="Thu nhỏ" aria-label="Thu nhỏ sơ đồ">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 10h10" stroke-linecap="round" /></svg>
+                </button>
+                <span class="zoom-level" id="dag-zoom-label">100%</span>
+                <button type="button" class="btn-icon" id="btn-dag-zoom-in" title="Phóng to" aria-label="Phóng to sơ đồ">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 5v10M5 10h10" stroke-linecap="round" /></svg>
+                </button>
+                <button type="button" class="btn-icon" id="btn-dag-zoom-reset" title="Đặt lại 100%" aria-label="Đặt lại tỉ lệ">
+                  <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 10a5.5 5.5 0 1 1 1.6 3.9M4.5 14v-3.5H8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+                <button type="button" class="btn btn-ghost btn-xs" id="btn-dag-lightbox">Toàn màn hình</button>
+              </div>
+            </div>
+            <div class="dag-viewport" id="dag-viewport">
+              <div class="dag-stage" id="dag-stage">
+                <img
+                  src="./assets/workflow_master_dag.png"
+                  alt="Ảnh chụp toàn cảnh Master Workflow DAG 18 nút trên Vita Dream của SOLA LAB"
+                  id="dag-image"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <p class="dag-hint">Dùng nút +/- để phóng to kiểm tra từng nút hoặc nhấn "Toàn màn hình" để xem độ phân giải gốc.</p>
+          </div>
+
+          <div class="card dag-explorer-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">Trình khám phá 5 làn nút (đọc trực tiếp từ JSON)</h3>
+                <p class="panel-sub">Chọn từng làn để xem chính xác nhãn nút, loại nút, liên kết và prompt cấu hình.</p>
+              </div>
+            </div>
+            <div class="lane-tabs" id="dag-lane-tabs" role="tablist" aria-label="Chọn làn xử lý DAG">
+              <!-- Populated from sola-lab-master-dag.json -->
+            </div>
+            <div class="lane-nodes-list" id="dag-lane-nodes">
+              <!-- Populated from sola-lab-master-dag.json -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Meta/TikTok Ad Policy Compliance Linter -->
+        <div class="card linter-card" id="compliance-linter">
+          <div class="linter-head">
+            <div>
+              <p class="mini-label">Cổng kiểm duyệt chính sách quảng cáo mỹ phẩm (Node text-2 / if-1)</p>
+              <h3 class="panel-title">Bộ kiểm tra từ cấm Meta &amp; TikTok Ads theo thời gian thực</h3>
+            </div>
+            <div class="linter-status-wrap" id="linter-status-badge">
+              <!-- Updated dynamically -->
+            </div>
+          </div>
+
+          <div class="preset-bar">
+            <span class="preset-label">Mẫu thử nhanh:</span>
+            <div class="preset-chips" id="linter-presets">
+              <!-- Populated by linter.js -->
+            </div>
+          </div>
+
+          <div class="linter-grid">
+            <div class="linter-input-col">
+              <label for="linter-textarea" class="field-label">Nhập hoặc chỉnh sửa câu Hook / Primary Copy tiếng Việt:</label>
+              <textarea
+                id="linter-textarea"
+                class="linter-textarea"
+                rows="5"
+                spellcheck="false"
+                placeholder="Nhập nội dung quảng cáo mỹ phẩm cần kiểm tra chính sách Meta/TikTok…"
+              ></textarea>
+              <div class="linter-preview-box">
+                <span class="preview-caption">Vùng đánh dấu cụm từ rủi ro:</span>
+                <div class="linter-highlight-output" id="linter-highlight-output"></div>
+              </div>
+            </div>
+
+            <div class="linter-report-col">
+              <div class="linter-report-head">
+                <span class="field-label">Kết quả quét &amp; gợi ý viết lại theo Playbook</span>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-linter-autofix" hidden>
+                  Áp dụng bản viết lại an toàn
+                </button>
+              </div>
+              <div class="linter-findings" id="linter-findings">
+                <!-- Populated live by linter.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FULL-FUNNEL CREATIVE MATRIX (ALL 20 REAL ARTIFACTS) -->
+    <section class="section" id="matrix">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="mini-label">Kho ấn phẩm thực tế đã kiểm định</p>
+            <h2 class="section-title">Ma trận 20 ấn phẩm Full-Funnel &amp; Đối chiếu đồng nhất Anchor</h2>
+          </div>
+          <div class="matrix-counter" id="matrix-counter">Đang tải 20 ấn phẩm…</div>
+        </div>
+
+        <div class="filter-panel card">
+          <div class="filter-group">
+            <span class="filter-label">Tầng phễu</span>
+            <div class="chip-row" id="filter-funnel" role="group" aria-label="Lọc theo tầng phễu"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Góc tiếp cận</span>
+            <div class="chip-row" id="filter-angle" role="group" aria-label="Lọc theo góc tiếp cận"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Định dạng</span>
+            <div class="chip-row" id="filter-format" role="group" aria-label="Lọc theo định dạng"></div>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-ghost btn-xs" id="btn-reset-filters">Đặt lại bộ lọc</button>
+          </div>
+        </div>
+
+        <div class="creative-grid" id="creative-grid">
+          <!-- Populated dynamically from creatives.json -->
+        </div>
+        <div class="empty-state card" id="matrix-empty" hidden>
+          <p>Không có ấn phẩm nào khớp tổ hợp bộ lọc hiện tại.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-empty-reset">Hiển thị lại toàn bộ 20 ấn phẩm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LIVE SOCIAL AD SIMULATOR -->
+    <section class="section section-tinted" id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="mini-label">Kiểm thử hiển thị thực tế trước khi nạp Ads Manager</p>
+            <h2 class="section-title">Trình mô phỏng quảng cáo 3 nền tảng, Safe-Zone &amp; Ghép âm thanh</h2>
+          </div>
+          <div class="platform-switcher" id="sim-platform-tabs" role="tablist" aria-label="Chọn nền tảng mô phỏng">
+            <button type="button" class="platform-tab active" role="tab" aria-selected="true" data-platform="shopee">
+              Shopee Mall (1:1)
+            </button>
+            <button type="button" class="platform-tab" role="tab" aria-selected="false" data-platform="meta">
+              Meta Feed (4:5)
+            </button>
+            <button type="button" class="platform-tab" role="tab" aria-selected="false" data-platform="tiktok">
+              TikTok / Reels (9:16 &amp; Video 4s)
+            </button>
+          </div>
+        </div>
+
+        <div class="simulator-layout">
+          <div class="simulator-stage card" id="sim-stage">
+            <!-- Active platform mockup rendered here -->
+          </div>
+
+          <div class="simulator-controls">
+            <div class="card sim-control-card">
+              <div class="panel-head">
+                <h3 class="panel-title" id="sim-selector-title">Chọn biến thể hiển thị</h3>
+                <span class="mini-count" id="sim-selector-count"></span>
+              </div>
+              <div class="sim-thumb-grid" id="sim-creative-selector">
+                <!-- Populated dynamically per platform -->
+              </div>
+            </div>
+
+            <div class="card sim-control-card" id="sim-overlay-card">
+              <!-- Dynamic toggles: Shopee Flash Sale / Meta Headline / TikTok Safe-Zone + Audio Mixer -->
+            </div>
+
+            <div class="card sim-control-card" id="sim-spec-card">
+              <!-- Selected creative QC + Hook + Primary Copy + CTA -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: MEDIA BUYING KIT, UNIT ECONOMICS & FIELD NOTES -->
+    <section class="section" id="kit">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="mini-label">Bàn giao vận hành Media Buying &amp; Kinh tế đơn vị</p>
+            <h2 class="section-title">Bảng chiến dịch sẵn sàng chạy, Chi phí thực đo &amp; Ghi chú kỹ thuật</h2>
+          </div>
+          <div class="section-head-actions">
+            <label class="toggle-inline">
+              <input type="checkbox" id="toggle-kit-all" />
+              <span>Hiện cả Anchor &amp; Audio (20/20)</span>
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-export-csv-kit">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M10 3.5v9m0 0-3-3m3 3 3-3M4 15.5h12" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Tải SOLA_LAB_Media_Buying_Kit.csv</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table class="data-table" id="media-kit-table">
+              <thead>
+                <tr>
+                  <th>Ad Set (Góc &amp; Phễu)</th>
+                  <th>Ad Name (SKU)</th>
+                  <th>Vị trí hiển thị</th>
+                  <th>Phễu</th>
+                  <th>Hook đề xuất</th>
+                  <th>CTA</th>
+                  <th class="num">Điểm QC</th>
+                  <th class="num">Credits</th>
+                </tr>
+              </thead>
+              <tbody id="media-kit-tbody">
+                <!-- Populated from creatives.json -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Unit Economics -->
+        <div class="econ-grid">
+          <div class="card econ-card">
+            <div class="panel-head">
+              <div>
+                <p class="mini-label">Kinh tế đơn vị (Unit Economics, đã đo thực tế)</p>
+                <h3 class="panel-title">So sánh Vita Dream Playbook với Sản xuất Studio truyền thống</h3>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table compact-table" id="econ-compare-table">
+                <thead>
+                  <tr>
+                    <th>Tiêu chí đo lường</th>
+                    <th>SOLA LAB Playbook (Đã đo)</th>
+                    <th>Studio truyền thống (Ước tính)</th>
+                  </tr>
+                </thead>
+                <tbody id="econ-compare-tbody">
+                  <!-- Populated from creatives.json -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card econ-card">
+            <div class="panel-head">
+              <div>
+                <p class="mini-label">Phân bổ tiêu thụ 13.516,5 Credits</p>
+                <h3 class="panel-title">Cơ cấu Render vs Overhead và phân bổ theo loại ấn phẩm</h3>
+              </div>
+            </div>
+            <div id="econ-breakdown-chart">
+              <!-- Rendered dynamically from creatives.json -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Field Notes -->
+        <div class="field-notes-block">
+          <div class="section-subhead">
+            <p class="mini-label">Ghi chú kỹ thuật thực chiến (Field Notes)</p>
+            <h3 class="subsection-title">Điểm vận hành hiệu quả và 3 quan sát cần tối ưu khi mở rộng</h3>
+          </div>
+          <div class="notes-grid" id="field-notes-grid">
+            <!-- Populated by kit.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <strong>SOLA LAB</strong> | Performance Creative OS trên Vita Dream
+        </div>
+        <div class="footer-links">
+          <a href="#overview">Lên đầu trang</a>
+          <a href="./assets/sola-lab-master-dag.json" download="sola-lab-master-dag.json">Master DAG JSON</a>
+          <button type="button" class="link-btn" id="btn-open-playbook-footer">PLAYBOOK.md</button>
+          <a href="./data/qc_audit.json" target="_blank" rel="noopener">QC Audit JSON</a>
+        </div>
+      </div>
+      <div class="footer-row footer-meta">
+        <span>Thực hiện bởi Lê Sông Thao (AI Infrastructure Intern, VinSmart Future) | Day 1 Challenge Option A</span>
+        <span>Toàn bộ 20 ấn phẩm &amp; thông số QC được đo trực tiếp từ dữ liệu chạy thật trên Vita Dream.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INSPECTOR MODAL -->
+  <div class="modal-backdrop" id="inspector-modal" hidden role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="inspector-badges"></div>
+          <h3 class="modal-title" id="inspector-title">Chi tiết ấn phẩm</h3>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-secondary btn-xs" id="btn-toggle-compare" hidden>
+            So sánh với Anchor 01
+          </button>
+          <button type="button" class="btn btn-primary btn-xs" id="btn-open-in-sim">
+            Mở trong Mô phỏng Ads
+          </button>
+          <button type="button" class="btn-icon" id="btn-close-inspector" aria-label="Đóng hộp kiểm định">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l10 10M15 5 5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body inspector-body" id="inspector-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAYBOOK MODAL -->
+  <div class="modal-backdrop" id="playbook-modal" hidden role="dialog" aria-modal="true" aria-labelledby="playbook-modal-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <p class="mini-label">Tài liệu đặc tả vận hành</p>
+          <h3 class="modal-title" id="playbook-modal-title">PLAYBOOK.md: SOLA LAB Performance Ad Factory</h3>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-ghost btn-xs" id="btn-playbook-toggle-raw">Xem mã Markdown</button>
+          <button type="button" class="btn btn-secondary btn-xs" id="btn-playbook-copy">Sao chép Markdown</button>
+          <a href="./assets/PLAYBOOK.md" download="PLAYBOOK.md" class="btn btn-primary btn-xs">Tải file .md</a>
+          <button type="button" class="btn-icon" id="btn-close-playbook" aria-label="Đóng tài liệu Playbook">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l10 10M15 5 5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body playbook-body" id="playbook-modal-body">
+        <p class="muted">Đang tải nội dung PLAYBOOK.md…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAG FULLSCREEN LIGHTBOX -->
+  <div class="modal-backdrop" id="dag-lightbox-modal" hidden role="dialog" aria-modal="true" aria-labelledby="dag-lightbox-title">
+    <div class="modal-dialog modal-full">
+      <div class="modal-header">
+        <div>
+          <p class="mini-label">Ảnh chụp độ phân giải gốc</p>
+          <h3 class="modal-title" id="dag-lightbox-title">SOLA LAB: 18-Node / 27-Edge Master Workflow DAG</h3>
+        </div>
+        <div class="modal-header-actions">
+          <a href="./assets/workflow_master_dag.png" download="workflow_master_dag.png" class="btn btn-secondary btn-xs">Tải ảnh PNG</a>
+          <button type="button" class="btn-icon" id="btn-close-dag-lightbox" aria-label="Đóng chế độ toàn màn hình">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l10 10M15 5 5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body lightbox-body">
+        <img src="./assets/workflow_master_dag.png" alt="Master Workflow DAG 18 nút trên Vita Dream" class="lightbox-img" />
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
