@@ -3,10 +3,10 @@
 Trang web tĩnh theo hướng **Beauty Editorial Playbook**, xây dựng bằng **Astro** (nền cấu trúc từ `satnaing/astro-paper` MIT), **Tailwind CSS v4** và **Cytoscape.js + cytoscape-dagre** để trình bày đặc tả kỹ thuật v2 trên nền tảng Vita Dream.
 
 - **Đường dẫn triển khai GitHub Pages:** `https://lesongthao.github.io/vita-dream-skincare-playbook/`
-- **Trạng thái dữ liệu hiện tại:** `PENDING_VITA_RUN` (chưa có lượt chạy thật, chưa sinh ảnh/video AI hay chi phí credit thực tế).
+- **Trạng thái dữ liệu hiện tại:** Đã chạy kiểm chứng thực tế trên Vita Dream qua **3 lượt (Run 3–5)** (`Pre-Gen PASS`, `QC FAIL → HITL`, chi tiết tại `data/romand/vita_run_log.json`). Lô sản xuất **36 slot** chuẩn D65 vẫn giữ trạng thái `PENDING_VITA_RUN` cho tới khi có ảnh chụp RAW + Phiếu công bố mỹ phẩm thật.
 - **Trạng thái số liệu màu:** `HEX` / `CIE L*a*b*` trong `data/romand/sku_truth_pack.json` đang gắn cờ `UNVERIFIED_ESTIMATE` cho đến khi đo bằng máy quang phổ dưới ánh sáng D65 kèm ColorChecker.
 - **Trạng thái kiểm thử tự động:** `47/47 pytest passed` (`scripts/romand_qc/`).
-- **Cấu trúc đồ thị v2:** `26 node / 45 cạnh`, `0` chu trình, đủ 10 `type` hợp lệ (`assets/romand/romand-tjlt-workflow.json`).
+- **Cấu trúc đồ thị v2:** `26 node / 36 cạnh`, `0` chu trình, đủ 10 `type` hợp lệ (`assets/romand/romand-tjlt-workflow.json`), `0` lỗi validation trên canvas Vita Dream.
 - **Độ chính xác công thức `CIEDE2000 (ΔE00)`:** `max_abs_error = 4.12e-5` (ngưỡng `1e-4` trên 8 vector chuẩn Sharma et al.).
 
 ## 6 trang chính

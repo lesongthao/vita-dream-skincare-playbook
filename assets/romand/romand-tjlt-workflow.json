@@ -104,7 +104,7 @@
                 "caption": "SKU Truth Pack và brief chiến dịch"
               }
             ],
-            "prompt": "Lập kế hoạch JSON cho 4 góc creative (SWATCH, TEXTURE, ROUTINE, DEAL) trên 3 màu Renewed 3,5 g (#02 Nucadamia [cũ #23], #03 Bare Grape [cũ #25], #13 Eat Dotori) × 3 tông da (VN_FAIR, VN_MEDIUM, VN_TAN) × 3 kênh chính (TT 9:16, META_FEED 4:5, SHOPEE_MALL 1:1). Ghi rõ hook_text, primary_copy, cta_text, kịch bản VO và disclaimer màu sắc phụ thuộc ánh sáng/sắc tố môi nền. Không dùng số liệu kiểm nghiệm giả định. Đầu vào: @[Thông tin SKU Truth Pack & chiến dịch](step:ask-sku-brief)."
+            "prompt": "Lập kế hoạch JSON thật gọn gồm đúng 12 mục (4 góc creative: SWATCH, TEXTURE, ROUTINE, DEAL × 3 màu Renewed 3,5 g: #02 Nucadamia [cũ #23], #03 Bare Grape [cũ #25], #13 Eat Dotori), phân bổ đều trên 3 tông da (VN_FAIR, VN_MEDIUM, VN_TAN) và 3 kênh (TT 9:16, META_FEED 4:5, SHOPEE_MALL 1:1). Mỗi mục chỉ gồm hook_text, primary_copy (1 câu ngắn), cta_text, vo_line (1 câu ngắn) và dùng 1 trường shared_disclaimer chung về màu sắc phụ thuộc ánh sáng/sắc tố môi nền. Không dùng số liệu kiểm nghiệm giả định, không lặp 36 bài, không giải thích ngoài JSON; tổng độ dài tối đa 8.000 ký tự để không vượt giới hạn 50.000 ký tự của bước sau. Đầu vào: @[Thông tin SKU Truth Pack & chiến dịch](step:ask-sku-brief)."
           },
           "position": {
             "x": 460,
@@ -123,7 +123,7 @@
                 "caption": "Kế hoạch copy và kịch bản VO cần rà soát"
               }
             ],
-            "prompt": "Kiểm toán toàn bộ hook_text, primary_copy, cta_text và kịch bản VO trong @[Chiến lược 4 góc phễu (JSON)](step:text-strategy) theo 16 quy tắc compliance_rules.json (Luật 75/2025/QH15, NĐ 38/2021/NĐ-CP, NĐ 181/2013/NĐ-CP, TT 06/2011/TT-BYT, TikTok Shop VN, Meta Ads). Xóa/chặn claim tuyệt đối, điều trị bệnh, hiệu ứng tiêm filler, số liệu % giả định, nhầm lẫn 3,5 g vs 5,5 g và thiếu nhãn QC/AI. Xuất trường status duy nhất là \"PASS\" (khi 0 vi phạm BLOCK) hoặc \"FIX\" kèm danh sách rule_id cần sửa."
+            "prompt": "Kiểm toán toàn bộ hook_text, primary_copy, cta_text và kịch bản VO trong @[Chiến lược 4 góc phễu (JSON)](step:text-strategy) theo 16 quy tắc compliance_rules.json (Luật 75/2025/QH15, NĐ 38/2021/NĐ-CP, NĐ 181/2013/NĐ-CP, TT 06/2011/TT-BYT, TikTok Shop VN, Meta Ads). Xóa/chặn claim tuyệt đối, điều trị bệnh, hiệu ứng tiêm filler, số liệu % giả định, nhầm lẫn 3,5 g vs 5,5 g và thiếu nhãn QC/AI. Nếu 0 vi phạm BLOCK, trả về DUY NHẤT đúng 4 ký tự PASS (không dấu ngoặc kép, không JSON, không markdown, không xuống dòng, không giải thích thêm để khớp điều kiện equals PASS); nếu có vi phạm BLOCK, trả về FIX kèm danh sách rule_id cần sửa."
           },
           "position": {
             "x": 860,
@@ -265,7 +265,7 @@
             ],
             "count": 1,
             "aspectRatio": "1:1",
-            "prompt": "Tạo ảnh bìa Shopee Mall tỉ lệ 1:1 (1024x1024, <= 2048 KB) cho mục hiện tại: @step:item. Nền trắng thuần #FFFFFF, sản phẩm chiếm tối thiểu 60% khung hình, tuyệt đối không chèn text khuyến mãi, badge giá hay viền. Khóa nguyên thân son và chữ rom&nd từ @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot)."
+            "prompt": "Tạo ảnh bìa Shopee Mall tỉ lệ 1:1 (1024x1024, <= 2048 KB) cho mục hiện tại: @step:item. Phóng lớn thỏi son đứng thẳng chính giữa sao cho cụm sản phẩm chiếm 65%–78% diện tích khung hình (mép trên/dưới cách viền 8%–12%, luôn >= 60% khung). Nền studio trắng thuần sáng tuyệt đối #FFFFFF (RGB 255,255,255, không đổ bóng nền xám, không viền, không chữ khuyến mãi hay badge giá). Khóa nguyên thân son và chữ rom&nd từ @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot)."
           },
           "position": {
             "x": 40,
@@ -307,7 +307,7 @@
             ],
             "count": 1,
             "aspectRatio": "9:16",
-            "prompt": "Mở rộng khung ảnh nguồn 4:5 sang 9:16 (1080x1920) theo vùng an toàn: @step:item. Chừa vùng giao diện theo lưới ở @[Anchor 03 · Logo rom&nd & Safe-Zone PNG](step:media-logo-safezone), đặt chủ thể và chữ ở vùng trung tâm an toàn, giữ nguyên màu son từ @[SWATCH · 3 tông da · 4:5](step:image-swatch-4x5). Không thêm claim mới."
+            "prompt": "Mở rộng khung ảnh nguồn 4:5 sang 9:16 (1080x1920) cho @step:item. Thu nhỏ (zoom out) toàn bộ sản phẩm và vệt swatch vào vùng trung tâm lệch trái, nằm hoàn toàn trong 16%–60% chiều cao từ mép trên và 6%–68% chiều rộng từ mép trái. Chừa trống hoàn toàn nền studio trơn sáng trung tính D65: tối thiểu 15% phía trên, tối thiểu 38% phía dưới cùng (không đặt thỏi son hay vệt môi xuống 1/3 đáy), tối thiểu 30% dọc mép phải (tránh cột nút tương tác TikTok/Reels). Giữ nguyên màu son từ @[SWATCH · 3 tông da · 4:5](step:image-swatch-4x5), tham khảo vùng né UI ở @[Anchor 03 · Logo rom&nd & Safe-Zone PNG](step:media-logo-safezone). Tuyệt đối không vẽ đường kẻ lưới, khung chữ hay chữ đỏ từ tệp Safe-Zone overlay lên ảnh đầu ra; không thêm claim mới."
           },
           "position": {
             "x": 40,
@@ -334,7 +334,7 @@
             ],
             "count": 1,
             "aspectRatio": "9:16",
-            "prompt": "Mở rộng khung ảnh nguồn 1:1 sang 9:16 (1080x1920) theo vùng an toàn: @step:item. Dùng khung lưới ở @[Anchor 03 · Logo rom&nd & Safe-Zone PNG](step:media-logo-safezone), giữ nguyên vỏ bóng 2 lớp và chất son từ @[TEXTURE · Cận cảnh chất son · 1:1](step:image-texture-1x1). Không đổi màu hoặc thêm chữ khuyến mãi."
+            "prompt": "Mở rộng khung ảnh nguồn 1:1 sang 9:16 (1080x1920) cho @step:item. Thu nhỏ (zoom out) toàn bộ sản phẩm và vệt swatch vào vùng trung tâm lệch trái, nằm hoàn toàn trong 16%–60% chiều cao từ mép trên và 6%–68% chiều rộng từ mép trái. Chừa trống hoàn toàn nền studio trơn sáng trung tính D65: tối thiểu 15% phía trên, tối thiểu 38% phía dưới cùng (không đặt thỏi son hay vệt môi xuống 1/3 đáy), tối thiểu 30% dọc mép phải (tránh cột nút tương tác TikTok/Reels). Giữ nguyên vỏ bóng 2 lớp và chất son từ @[TEXTURE · Cận cảnh chất son · 1:1](step:image-texture-1x1), tham khảo vùng né UI ở @[Anchor 03 · Logo rom&nd & Safe-Zone PNG](step:media-logo-safezone). Tuyệt đối không vẽ đường kẻ lưới, khung chữ hay chữ đỏ từ tệp Safe-Zone overlay lên ảnh đầu ra; không đổi màu hoặc thêm chữ khuyến mãi."
           },
           "position": {
             "x": 40,
@@ -361,7 +361,7 @@
             ],
             "count": 1,
             "aspectRatio": "9:16",
-            "prompt": "Mở rộng khung ảnh nguồn 4:5 sang 9:16 (1080x1920) theo vùng an toàn: @step:item. Dùng khung lưới ở @[Anchor 03 · Logo rom&nd & Safe-Zone PNG](step:media-logo-safezone), giữ nguyên sắc son và bố cục bàn trang điểm từ @[ROUTINE · Ứng dụng đi làm · 4:5](step:image-routine-4x5). Không thêm Before/After."
+            "prompt": "Mở rộng khung ảnh nguồn 4:5 sang 9:16 (1080x1920) cho @step:item. Thu nhỏ (zoom out) toàn bộ sản phẩm và vệt swatch vào vùng trung tâm lệch trái, nằm hoàn toàn trong 16%–60% chiều cao từ mép trên và 6%–68% chiều rộng từ mép trái. Chừa trống hoàn toàn nền studio trơn sáng trung tính D65: tối thiểu 15% phía trên, tối thiểu 38% phía dưới cùng (không đặt thỏi son hay vệt môi xuống 1/3 đáy), tối thiểu 30% dọc mép phải (tránh cột nút tương tác TikTok/Reels). Giữ nguyên sắc son và bố cục bàn trang điểm từ @[ROUTINE · Ứng dụng đi làm · 4:5](step:image-routine-4x5), tham khảo vùng né UI ở @[Anchor 03 · Logo rom&nd & Safe-Zone PNG](step:media-logo-safezone). Tuyệt đối không vẽ đường kẻ lưới, khung chữ hay chữ đỏ từ tệp Safe-Zone overlay lên ảnh đầu ra; không thêm Before/After."
           },
           "position": {
             "x": 40,
@@ -443,7 +443,7 @@
           "type": "agent",
           "label": "Automated QC Gate (Delta E00, OCR, Safe-Zone)",
           "config": {
-            "prompt": "Kiểm định tự động Fail-Closed cho toàn bộ tài sản từ @[Lặp ảnh bìa Shopee Mall 1:1](step:foreach-shopee-cover), @[Lặp Safe-Zone dọc 9:16 (TT / Reels)](step:foreach-vertical-safezone), @[Video 01 · Swatch bóng 9:16 · 4s](step:video-swatch-4s), @[Video 02 · Xoay vỏ 3,5 g 9:16 · 4s](step:video-texture-4s), @[Giọng đọc AI (sau cổng Pre-Gen)](step:speech-vo) và @[Nhạc nền không lời (Ambient sáng)](step:music-bgm) đối chiếu @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot) cùng @[Anchor 03 · Logo rom&nd & Safe-Zone PNG](step:media-logo-safezone). Tiêu chí: (1) CIEDE2000 Delta E00 <= 1,5 PASS / 1,5–2,5 WARN / > 2,5 FAIL; (2) OCR chữ 'rom&nd' không mất ký tự '&'; (3) Bounding-box không lấn vùng UI TikTok/Meta; (4) Shopee Mall nền trắng #FFFFFF, <= 2048 KB, sản phẩm >= 60%, không chữ; (5) Không sai finish vỏ hoặc môi phồng kiểu filler. Trả duy nhất \"PASS\" hoặc \"FAIL\" kèm JSON chỉ số chi tiết."
+            "prompt": "Kiểm định tự động Fail-Closed cho toàn bộ tài sản từ @[Lặp ảnh bìa Shopee Mall 1:1](step:foreach-shopee-cover), @[Lặp Safe-Zone dọc 9:16 (TT / Reels)](step:foreach-vertical-safezone), @[Video 01 · Swatch bóng 9:16 · 4s](step:video-swatch-4s), @[Video 02 · Xoay vỏ 3,5 g 9:16 · 4s](step:video-texture-4s), @[Giọng đọc AI (sau cổng Pre-Gen)](step:speech-vo) và @[Nhạc nền không lời (Ambient sáng)](step:music-bgm) đối chiếu @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot) cùng @[Anchor 03 · Logo rom&nd & Safe-Zone PNG](step:media-logo-safezone). Tiêu chí: (1) CIEDE2000 Delta E00 vùng màu son/vỏ so với Anchor 01 <= 1,5 PASS / 1,5–2,5 WARN / > 2,5 FAIL; (2) OCR chữ 'rom&nd' không mất ký tự '&'; (3) Safe-Zone 9:16 (trên 15%, dưới y > 62%, phải x > 70%) không lấn vùng UI TikTok/Meta và không rò đường lưới overlay; (4) Shopee Mall nền trắng đạt khi mean RGB >= 250 (hoặc Delta E00 vs #FFFFFF <= 1,5), <= 2048 KB, sản phẩm >= 60%, không chữ khuyến mãi/badge; (5) Không sai finish vỏ/dáng nắp hoặc môi phồng kiểu filler; (6) Định dạng video 9:16 thực (không letterbox viền đen). Nếu đạt toàn bộ tiêu chí kiểm định, trả về DUY NHẤT đúng 4 ký tự PASS (không dấu ngoặc kép, không JSON, không markdown, không văn bản thừa để khớp điều kiện equals PASS của cổng if-qc-pass); nếu không đạt, trả về FAIL kèm JSON chỉ số chi tiết."
           },
           "position": {
             "x": 2620,
@@ -469,7 +469,7 @@
           "type": "agent",
           "label": "HITL & Circuit Breaker (max_auto_retries=2)",
           "config": {
-            "prompt": "Nhánh else của cổng hậu kiểm QC. Áp dụng Circuit Breaker max_auto_retries=2: nếu retry_count < 2, xuất khuyến nghị chỉnh LUT cân bằng trắng D65 / siết mask khóa thỏi son gốc để chạy lại cục bộ; nếu chạm ngưỡng 2 lần mà vẫn Delta E00 > 2,5 hoặc lỗi OCR/Safe-Zone, ngắt mạch tự động và chuyển hàng đợi duyệt tay Human-in-the-loop."
+            "prompt": "Nhánh else của cổng hậu kiểm QC. Đọc kết quả từ @[Automated QC Gate (Delta E00, OCR, Safe-Zone)](step:agent-qc-gate). Áp dụng Circuit Breaker max_auto_retries=2: nếu retry_count < 2, xuất khuyến nghị chỉnh LUT cân bằng trắng D65 / siết mask khóa thỏi son gốc để chạy lại cục bộ; nếu chạm ngưỡng 2 lần mà vẫn Delta E00 > 2,5 hoặc lỗi OCR/Safe-Zone, ngắt mạch tự động và chuyển hàng đợi duyệt tay Human-in-the-loop."
           },
           "position": {
             "x": 2980,
@@ -481,7 +481,7 @@
           "type": "agent",
           "label": "Đóng gói bàn giao Media Buying",
           "config": {
-            "prompt": "Chỉ chạy từ nhánh then của @[Cổng QC Gate (Pass / HITL)]. Gán tên chuẩn RMND_{LINE}_{VER}_{SHADE_KEY}_{SKINTONE}_{ANGLE}_{CH}_{RATIO}_{YYYYMMDD}_{RUNID}_v{NN}.{ext}, gắn disclaimer_included=true, ai_disclosure=true và utm_campaign đồng bộ theo sku_truth_pack.json."
+            "prompt": "Chỉ chạy khi cổng QC đạt PASS. Đóng gói dữ liệu từ @[Thông tin SKU Truth Pack & chiến dịch](step:ask-sku-brief), @[Chiến lược 4 góc phễu (JSON)](step:text-strategy), @[Lặp ảnh bìa Shopee Mall 1:1](step:foreach-shopee-cover), @[Lặp Safe-Zone dọc 9:16 (TT / Reels)](step:foreach-vertical-safezone), @[Video 01 · Swatch bóng 9:16 · 4s](step:video-swatch-4s), @[Video 02 · Xoay vỏ 3,5 g 9:16 · 4s](step:video-texture-4s), @[Giọng đọc AI (sau cổng Pre-Gen)](step:speech-vo), @[Nhạc nền không lời (Ambient sáng)](step:music-bgm) và @[Automated QC Gate (Delta E00, OCR, Safe-Zone)](step:agent-qc-gate). Gán tên chuẩn RMND_{LINE}_{VER}_{SHADE_KEY}_{SKINTONE}_{ANGLE}_{CH}_{RATIO}_{YYYYMMDD}_{RUNID}_v{NN}.{ext}, gắn disclaimer_included=true, ai_disclosure=true và utm_campaign đồng bộ theo sku_truth_pack.json."
           },
           "position": {
             "x": 3340,
@@ -702,5 +702,5 @@
       ]
     }
   },
-  "publication_note": "Trạng thái: PENDING_VITA_RUN — Đặc tả thiết kế v2 đang chờ nạp bộ ảnh packshot/swatch chuẩn D65 và logo vector rom&nd thật vào nền tảng Vita Dream. Chưa có lượt chạy, đầu ra media AI hay chi phí credit thực tế. Toàn bộ URL ký, token, email và đường dẫn máy cá nhân đã được loại bỏ."
+  "publication_note": "Trạng thái: TESTED_ON_VITA_QC_FAIL_TO_HITL — Đã chạy thật trên Vita Dream (lượt 3 gặp giới hạn <=50.000 ký tự và đã sửa; lượt 4 toàn luồng sinh 16 tài sản; lượt 5 chạy lại chọn lọc sau khi chỉnh prompt và chọn video Veo 3.1 Lite 9:16 4s 1080p audio OFF). Cổng Pre-Gen PASS; cổng QC trả FAIL và rẽ đúng nhánh else sang agent-hitl (đã đọc JSON QC thật). Lô sản xuất 36 slot chuẩn D65 vẫn giữ PENDING_VITA_RUN. Đã loại bỏ toàn bộ UUID nội bộ, URL ký, email và token."
 }

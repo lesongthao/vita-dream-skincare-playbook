@@ -333,8 +333,50 @@ export function loadQcReport(): QcReport {
   return readJson<QcReport>("data/romand/qc_report.json");
 }
 
+export interface VitaRunEntry {
+  run_label: string;
+  result: string;
+  credit_before: number;
+  credit_after: number;
+  credit_delta: number;
+  credit_source: string;
+  summary: string;
+  root_cause?: string;
+  assets_generated?: number;
+  pregen_verdict?: string;
+  qc_verdict?: string;
+  findings?: string[];
+}
+
+export interface VitaRunLog {
+  schema_version: string;
+  recorded_date: string;
+  privacy_note: string;
+  overall_status: string;
+  production_batch_status: string;
+  workflow_structure: {
+    nodes: number;
+    edges: number;
+    if_gates: number;
+    foreach_groups: number;
+    canvas_validation_errors: number;
+  };
+  runs: VitaRunEntry[];
+  qc_criteria_run5: Array<{
+    id: string;
+    label: string;
+    status: string;
+    detail: string;
+  }>;
+  runtime_observations: string[];
+}
+
 export function loadWorkflowSpec(): WorkflowSpec {
   return readJson<WorkflowSpec>("assets/romand/romand-tjlt-workflow.json");
+}
+
+export function loadVitaRunLog(): VitaRunLog {
+  return readJson<VitaRunLog>("data/romand/vita_run_log.json");
 }
 
 export function loadPlaybookDocs() {

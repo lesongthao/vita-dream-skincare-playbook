@@ -1,0 +1,109 @@
+{
+  "schema_version": "romand-vita-run-log/v1",
+  "recorded_date": "2026-12-22",
+  "privacy_note": "Đã loại bỏ toàn bộ UUID nội bộ (workspace/brand/workflow/run), URL ký, token, email và đường dẫn máy cá nhân.",
+  "overall_status": "TESTED_ON_VITA_QC_FAIL_TO_HITL",
+  "production_batch_status": "PENDING_VITA_RUN",
+  "workflow_structure": {
+    "nodes": 26,
+    "edges": 36,
+    "if_gates": 2,
+    "foreach_groups": 2,
+    "canvas_validation_errors": 0
+  },
+  "runs": [
+    {
+      "run_label": "Lượt 3 (Toàn luồng ban đầu)",
+      "result": "RUNTIME_ERROR",
+      "credit_before": 80195,
+      "credit_after": 79684,
+      "credit_delta": 511,
+      "credit_source": "Chênh lệch hiển thị trên tài khoản trước/sau phiên (API /credits/spent từng node trả HTTP 406)",
+      "summary": "Đạt 5 bước đầu (ask-sku-brief, 3 node media đủ 11 ảnh, text-strategy xuất 36.008 ký tự). Dừng lỗi tại text-pregen-audit vì vượt giới hạn chuỗi Zod <= 50.000 ký tự.",
+      "root_cause": "Too big: expected string to have <=50000 characters"
+    },
+    {
+      "run_label": "Lượt 4 (Chạy lại từ text-strategy, JSON gọn 4.723 ký tự)",
+      "result": "QC_FAIL_TO_HITL",
+      "credit_before": 79684,
+      "credit_after": 49958,
+      "credit_delta": 29726,
+      "credit_source": "Chênh lệch số dư quỹ chung hiển thị trước/sau lượt 4",
+      "summary": "19/26 node chạy mới thành công (4 node giữ nguyên, 3 node nhánh khác bỏ qua), sinh 16 tài sản thực tế (3 ảnh tĩnh, 3 ảnh Shopee Mall 1:1, 6 ảnh Safe-Zone 9:16, 2 video 4s, 1 giọng đọc 0:34, 1 nhạc nền 2:55). Pre-Gen trả đúng 4 ký tự PASS; agent-qc-gate trả FAIL và rẽ đúng nhánh else sang agent-hitl.",
+      "assets_generated": 16,
+      "pregen_verdict": "PASS",
+      "qc_verdict": "FAIL",
+      "findings": [
+        "Video mặc định khóa tỷ lệ theo khung hình đầu (858x1072 và 960x960 thay vì 9:16).",
+        "Shopee Mall nền RGB trung bình [252, 252, 252.2], nhưng diện tích sản phẩm 2/3 ảnh dưới 60% (48,1% và 48,4%).",
+        "Safe-Zone 9:16 chưa đẩy vệt swatch/sản phẩm khỏi vùng đáy và cột nút phải.",
+        "agent-hitl chưa nhận trực tiếp JSON từ agent-qc-gate nên chỉ trả khung logic mẫu."
+      ]
+    },
+    {
+      "run_label": "Lượt 5 (Chạy lại chọn lọc sau 4 cụm sửa)",
+      "result": "QC_FAIL_TO_HITL",
+      "credit_before": 49280.7,
+      "credit_after": 28864.73,
+      "credit_delta": 20415.97,
+      "credit_source": "Chênh lệch API số dư quỹ chung (chênh ~677,30 giữa cuối lượt 4 và trước lượt 5 không thuộc thao tác chạy lại này)",
+      "summary": "Đổi 2 video sang Veo 3.1 Lite (9:16, 4s, 1080p, Audio OFF, 1.000 credit/clip), siết prompt Shopee/Safe-Zone, gắn chip @mention vào agent-hitl & agent-handover. Chạy lại chọn lọc 4 node media + QC + HITL (giữ 11 node đã đạt).",
+      "pregen_verdict": "PASS",
+      "qc_verdict": "FAIL",
+      "findings": [
+        "Rò rỉ lưới Safe-Zone overlay giảm về 0; 3/6 ảnh Safe-Zone 9:16 đạt, 3/6 còn vượt biên phải/đáy (x=75%, x=81%, y=69%).",
+        "Shopee Mall 1:1 đạt nền trắng (mean RGB = 252), dung lượng (1.531–1.725 KB <= 2.048 KB) và 0 chữ khuyến mãi; bbox sản phẩm đạt 49,2% / 50,3% / 51,5% (chưa tới 60%).",
+        "Video 01 & 02 đạt container 1080x1920 (4s, 24 fps) nhưng còn letterbox viền đen (nội dung cao 70,3% / 71,3%); Video 02 đổi nắp vòm thành cổ hở sau giây 1.",
+        "ΔE00 thân son đo được 2,93–4,31 (swatch 3,28–8,38); 3 ảnh Shopee ra đỏ–đào–đỏ (thiếu hồng #03).",
+        "OCR rom&nd gắn WARN (chưa chạy OCR tự động; mắt thường chỉ thấy 'rom' và chữ ngược trên nắp giống ảnh anchor).",
+        "agent-hitl đọc trực tiếp được JSON QC thật và phân tích chi tiết 8/8 tệp trượt cùng hướng dẫn Circuit Breaker."
+      ]
+    }
+  ],
+  "qc_criteria_run5": [
+    {
+      "id": "1_color_deltaE00",
+      "label": "Màu sắc CIEDE2000 (ΔE00)",
+      "status": "FAIL",
+      "detail": "body_dE00: 4,31 / 2,93 / 3,37; swatch_dE00: 8,38 / 3,28 / 5,95. Bộ 3 Shopee ra đỏ–đào–đỏ, thiếu hồng #03."
+    },
+    {
+      "id": "2_ocr_romand",
+      "label": "OCR chữ rom&nd",
+      "status": "WARN",
+      "detail": "Chưa chạy OCR tự động; kiểm tra mắt trên crop giống anchor gốc (chỉ thấy 'rom' trên thân, không thấy '&')."
+    },
+    {
+      "id": "3_safezone_9x16",
+      "label": "Safe-Zone dọc 9:16",
+      "status": "FAIL",
+      "detail": "0 rò lưới overlay. 3/6 ảnh PASS; 3/6 ảnh chạm biên phải/đáy (x=75%, x=81%, y=69%)."
+    },
+    {
+      "id": "4_shopee_mall_1x1",
+      "label": "Shopee Mall 1:1",
+      "status": "FAIL",
+      "detail": "Nền mean RGB 252 PASS, dung lượng 1.531–1.725 KB PASS, 0 badge/text PASS; diện tích bbox 49,2%–51,5% (< 60%)."
+    },
+    {
+      "id": "5_finish_shape",
+      "label": "Hình dáng thỏi & finish",
+      "status": "FAIL",
+      "detail": "Video 02 đổi nắp vòm thành cổ hở từ giây 1. Không phát hiện môi phồng kiểu filler."
+    },
+    {
+      "id": "6_video_format",
+      "label": "Định dạng video 9:16",
+      "status": "FAIL",
+      "detail": "Container đạt 1080x1920, 4,0s, 24 fps nhưng bị letterbox viền đen (nội dung cao 70,3% / 71,3%)."
+    }
+  ],
+  "runtime_observations": [
+    "Giới hạn độ dài đầu vào chuỗi trên bước text của Vita Dream là <= 50.000 ký tự (lỗi Zod).",
+    "Toán tử của cổng if chỉ hỗ trợ 6 lựa chọn: là, không là, là một trong, không thuộc, trống, có kết quả (không có startsWith/contains).",
+    "Vita Dream tự tách mỗi tệp trong node media thành 1 chip @mention riêng (8 node nguồn -> 14 chip ở agent-qc-gate).",
+    "Dữ liệu giữa các node agent truyền được qua chip @mention mà không cần thêm cạnh mới trên đồ thị React Flow (vẫn giữ 36 cạnh).",
+    "Chế độ video Mặc định khóa tỷ lệ theo khung hình đầu; Veo 3.1 Lite mở khóa 9:16 (1.000 credit/clip 4s 1080p tắt âm) nhưng vẫn đặt khung đầu 4:5/1:1 vào letterbox.",
+    "API thống kê /credits/spent theo từng node trả HTTP 406 nên phải đối soát theo số dư quỹ chung; luồng SSE tự khôi phục khi tải lại trang."
+  ]
+}

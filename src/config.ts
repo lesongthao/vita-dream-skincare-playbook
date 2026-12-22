@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
     "Đặc tả kỹ thuật v2 (Beauty Editorial Playbook) cho nhà máy quảng cáo Fail-Closed dòng rom&nd The Juicy Lasting Tint bản Renewed 3,5 g trên Vita Dream.",
   author: "Lê Sông Thao · AI Thực chiến VinUni & Vingroup (Khóa 5)",
   lang: "vi",
-  status: "PENDING_VITA_RUN",
+  status: "TESTED_ON_VITA · QC_FAIL_TO_HITL",
   repoBasePath: "/vita-dream-skincare-playbook",
 } as const;
 
@@ -90,7 +90,7 @@ export const V1_TO_V2_DIFF = [
   {
     topic: "Quy mô & cấu trúc đồ thị",
     v1: "18 node / 27 cạnh (master); 23 node / 31 cạnh (revised draft)",
-    v2: "26 node / 45 cạnh, đủ 10 loại node hợp lệ, 0 chu trình (DAG thuần)",
+    v2: "26 node / 36 cạnh (khớp luật vòng lặp Vita Dream), đủ 10 loại node, 0 chu trình",
   },
   {
     topic: "Cổng Pre-Gen & nhánh speech-vo",
@@ -100,12 +100,12 @@ export const V1_TO_V2_DIFF = [
   {
     topic: "Nhánh else & Circuit Breaker",
     v1: "0 cạnh port=\"else\" ở if-1; thiếu cổng kiểm định sau render",
-    v2: "Đủ else → agent-copy-rework (maxRetries: 2) và else → agent-hitl (max_auto_retries = 2)",
+    v2: "Đủ else → agent-copy-rework và else → agent-hitl (max_auto_retries = 2 qua prompt; UI chưa có trường maxRetries riêng)",
   },
   {
     topic: "Khớp refs 1-1 & @mention",
     v1: "Master để rỗng refs; revised lệch cạnh trên image-1..4, video-1..2",
-    v2: "Mọi node text/image/video/music khớp 1-1 refs với cạnh; dùng @[Label](step:id)",
+    v2: "Node text/image/video/music khớp refs (không trỏ node if); agent nhận dữ liệu qua chip @mention không cần thêm cạnh",
   },
   {
     topic: "Vòng lặp foreach & tỉ lệ",
@@ -125,6 +125,6 @@ export const V1_TO_V2_DIFF = [
   {
     topic: "Trung thực dữ liệu & credit",
     v1: "20 tệp rời không log run, credit 13.516,5 khai báo thủ công",
-    v2: "Ghi rõ PENDING_VITA_RUN, UNVERIFIED_ESTIMATE, không tạo số liệu hay ảnh giả định",
+    v2: "Kiểm chứng thật Run 3–5 trên Vita Dream (Pre-Gen PASS, QC FAIL → HITL); lô 36 slot chuẩn D65 vẫn giữ PENDING_VITA_RUN",
   },
 ] as const;

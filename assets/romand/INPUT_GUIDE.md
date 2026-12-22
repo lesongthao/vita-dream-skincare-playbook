@@ -2,7 +2,7 @@
 name: romand-tjlt-input-guide
 description: Hướng dẫn kỹ thuật chụp ảnh tham chiếu chuẩn D65, đo hiệu chuẩn CIE L*a*b*, chuẩn bị hồ sơ pháp lý và nạp workflow rom&nd The Juicy Lasting Tint (Renewed 3,5 g) lên Vita Dream.
 version: 2.0.0
-status: PENDING_VITA_RUN
+status: TESTED_ON_VITA_QC_FAIL_TO_HITL
 ---
 
 # Hướng dẫn chuẩn bị đầu vào & chạy trên Vita Dream (`rom&nd` v2)
@@ -65,7 +65,7 @@ Tài liệu này mô tả thao tác cần làm để chuyển bộ đặc tả t
 
 ## 4. Quy trình nạp & chạy thử trên Vita Dream
 
-1. **Import đồ thị:** Tải tệp `assets/romand/romand-tjlt-workflow.json` (26 node, 45 edge) vào Vita Dream. Kiểm tra không có node nào mất liên kết `step:<id>` hoặc cảnh báo `refs`.
+1. **Import đồ thị:** Tải tệp `assets/romand/romand-tjlt-workflow.json` (26 node, 36 edge) vào Vita Dream. Kiểm tra không có node nào mất liên kết `step:<id>` hoặc cảnh báo `refs`. *(Lưu ý thực nghiệm: bước `text` giới hạn đầu vào `<= 50.000` ký tự; cổng `if` chỉ hỗ trợ 6 toán tử `là`, `không là`, `là một trong`, `không thuộc`, `trống`, `có kết quả`; mô hình video `Mặc định` khóa theo khung đầu nên chọn `Veo 3.1 Lite` nếu cần mở khóa `9:16`.)*
 2. **Nạp dữ liệu vào 4 node đầu vào (Chặng 1):**
    - `ask-sku-brief`: điền số Phiếu công bố VN thật thay cho `PENDING_VN_COSMETIC_NOTIFICATION_NUMBER`, xác nhận `sku_version = renewed_3.5g`, mã `RUN01`.
    - `media-packshot`: tải 3 ảnh `packshot_*`, thay chuỗi `PENDING_VITA_UPLOAD: ...`.

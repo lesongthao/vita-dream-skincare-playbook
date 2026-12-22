@@ -7,11 +7,12 @@
 import Layout from "@/layouts/Layout.astro";
 import StatusPill from "@/components/StatusPill.astro";
 import { NAV_ITEMS, V1_TO_V2_DIFF } from "@/config";
-import { loadQcReport, loadSkuTruthPack } from "@/utils/loadPlaybookData";
+import { loadQcReport, loadSkuTruthPack, loadVitaRunLog } from "@/utils/loadPlaybookData";
 import { withBase } from "@/utils/withBase";
 
 const sku = loadSkuTruthPack();
 const qc = loadQcReport();
+const runLog = loadVitaRunLog();
 const nucadamia = sku.shades[0];
 const renewedMeta = sku.legacy_version_warning.comparison["renewed_3.5g"];
 const legacyMeta = sku.legacy_version_warning.comparison["legacy_5.5g"];
@@ -97,10 +98,10 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
     <!-- Thanh trạng thái trung thực (4 cột hairline, không thẻ KPI phồng) -->
     <div class="border-border mt-14 grid grid-cols-2 border-y lg:grid-cols-4">
       <div class="border-border border-r border-b py-5 pr-4 lg:border-b-0">
-        <div class="hairline-label">Trạng thái chạy thực</div>
-        <div class="mt-2 font-mono text-sm font-semibold text-foreground">{qc.run_status}</div>
+        <div class="hairline-label">Kiểm chứng trên Vita Dream</div>
+        <div class="mt-2 font-mono text-sm font-semibold text-foreground">Run 3–5 · QC → HITL</div>
         <p class="text-muted-foreground mt-1 text-xs leading-snug">
-          Chưa giả mạo ảnh AI hay chi phí credit.
+          Pre-Gen PASS, QC FAIL chặn bàn giao. Lô 36 slot vẫn <code class="font-mono">PENDING_VITA_RUN</code>.
         </p>
       </div>
       <div class="border-border border-b py-5 pl-4 lg:border-r lg:border-b-0 lg:px-6">
@@ -284,6 +285,58 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
           }
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Kết quả kiểm chứng thực tế trên Vita Dream (Run 3–5) -->
+  <section class="border-border bg-surface/60 border-t py-14 md:py-16">
+    <div class="editorial-shell space-y-8">
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl space-y-2">
+          <p class="hairline-label">Bằng chứng thực nghiệm · {runLog.recorded_date}</p>
+          <h2 class="font-display text-foreground text-3xl font-semibold md:text-4xl">
+            Kết quả chạy thật trên Vita Dream (Run 3–5)
+          </h2>
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            Quy trình đã chạy thật từ đầu tới cuối trên Vita Dream để xác minh thiết kế <em>Fail-Closed</em>.
+            Cổng Pre-Gen cho qua (<code class="font-mono">PASS</code>); cổng QC chặn đúng <code class="font-mono">FAIL</code> và chuyển dữ liệu lỗi sang <code class="font-mono">agent-hitl</code>.
+          </p>
+        </div>
+        <StatusPill tone="warn" label="Lô sản xuất 36 slot: PENDING_VITA_RUN" mono />
+      </div>
+
+      <div class="grid gap-4 lg:grid-cols-3">
+        {
+          runLog.runs.map((run) => (
+            <article class="border-border bg-surface flex flex-col justify-between gap-3 rounded-sm border p-5">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-foreground text-sm font-semibold leading-snug">{run.run_label}</h3>
+                  <StatusPill
+                    tone={run.result === "RUNTIME_ERROR" ? "fail" : "warn"}
+                    label={run.result === "RUNTIME_ERROR" ? "LỖI ZOD" : "QC → HITL"}
+                    mono
+                  />
+                </div>
+                <p class="text-muted-foreground text-xs leading-relaxed">{run.summary}</p>
+              </div>
+              <div class="border-border text-muted-foreground flex items-center justify-between border-t pt-3 font-mono text-[11px] tabular-nums">
+                <span>{run.credit_before.toLocaleString("vi-VN")} → {run.credit_after.toLocaleString("vi-VN")}</span>
+                <span class="text-foreground font-semibold">−{run.credit_delta.toLocaleString("vi-VN")} cr</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+        <p class="text-muted-foreground">
+          Đã loại bỏ UUID nội bộ, URL ký và email. API <code class="font-mono">/credits/spent</code> trả <code class="font-mono">HTTP 406</code> nên credit được đối soát theo chênh lệch số dư quỹ chung.
+        </p>
+        <a href={withBase("/workflow/#ket-qua-chay-thuc")} class="text-accent hover:text-accent-hover font-medium underline underline-offset-4">
+          Xem chi tiết 6 tiêu chí QC Run 5 →
+        </a>
+      </div>
     </div>
   </section>
 
