@@ -14,6 +14,9 @@
   "runs": [
     {
       "run_label": "Lượt 3 (Toàn luồng ban đầu)",
+      "short_title": "Lượt 3 (Toàn luồng)",
+      "short_badge": "Giới hạn 50k ký tự",
+      "short_summary": "Đạt 5 bước đầu (36.008 ký tự). Dừng ở tiền kiểm do vượt ngưỡng chuỗi.",
       "result": "RUNTIME_ERROR",
       "credit_before": 80195,
       "credit_after": 79684,
@@ -24,6 +27,9 @@
     },
     {
       "run_label": "Lượt 4 (Chạy lại từ text-strategy, JSON gọn 4.723 ký tự)",
+      "short_title": "Lượt 4 (JSON gọn 4.723 ký tự)",
+      "short_badge": "Chặn về duyệt tay",
+      "short_summary": "19/26 bước mới, sinh 16 tài sản. Tiền kiểm đạt; hậu kiểm chặn sang duyệt tay.",
       "result": "QC_FAIL_TO_HITL",
       "credit_before": 79684,
       "credit_after": 49958,
@@ -42,6 +48,9 @@
     },
     {
       "run_label": "Lượt 5 (Chạy lại chọn lọc sau 4 cụm sửa)",
+      "short_title": "Lượt 5 (Chạy lại chọn lọc)",
+      "short_badge": "Chặn về duyệt tay",
+      "short_summary": "Veo 3.1 Lite 9:16, siết prompt. Hậu kiểm đọc đủ 8/8 tệp trượt để duyệt tay.",
       "result": "QC_FAIL_TO_HITL",
       "credit_before": 49280.7,
       "credit_after": 28864.73,
@@ -65,37 +74,37 @@
       "id": "1_color_deltaE00",
       "label": "Màu sắc CIEDE2000 (ΔE00)",
       "status": "FAIL",
-      "detail": "body_dE00: 4,31 / 2,93 / 3,37; swatch_dE00: 8,38 / 3,28 / 5,95. Bộ 3 Shopee ra đỏ–đào–đỏ, thiếu hồng #03."
+      "detail": "Thân ΔE00: 4,31 / 2,93 / 3,37; swatch ΔE00: 8,38 / 3,28 / 5,95. Bộ 3 Shopee ra đỏ - đào - đỏ, thiếu hồng #03."
     },
     {
       "id": "2_ocr_romand",
       "label": "OCR chữ rom&nd",
       "status": "WARN",
-      "detail": "Chưa chạy OCR tự động; kiểm tra mắt trên crop giống anchor gốc (chỉ thấy 'rom' trên thân, không thấy '&')."
+      "detail": "Chưa chạy OCR tự động; soi mắt trên vùng cắt giống ảnh gốc (chỉ thấy 'rom', không thấy '&')."
     },
     {
       "id": "3_safezone_9x16",
       "label": "Safe-Zone dọc 9:16",
       "status": "FAIL",
-      "detail": "0 rò lưới overlay. 3/6 ảnh PASS; 3/6 ảnh chạm biên phải/đáy (x=75%, x=81%, y=69%)."
+      "detail": "0 rò lưới overlay. 3/6 ảnh đạt; 3/6 chạm biên phải/đáy (x=75%, x=81%, y=69%)."
     },
     {
       "id": "4_shopee_mall_1x1",
       "label": "Shopee Mall 1:1",
       "status": "FAIL",
-      "detail": "Nền mean RGB 252 PASS, dung lượng 1.531–1.725 KB PASS, 0 badge/text PASS; diện tích bbox 49,2%–51,5% (< 60%)."
+      "detail": "Nền trắng RGB 252, dung lượng 1.531-1.725 KB, 0 chữ khuyến mãi (đạt). Vùng bao sản phẩm 49,2%-51,5% (< 60%)."
     },
     {
       "id": "5_finish_shape",
       "label": "Hình dáng thỏi & finish",
       "status": "FAIL",
-      "detail": "Video 02 đổi nắp vòm thành cổ hở từ giây 1. Không phát hiện môi phồng kiểu filler."
+      "detail": "Video 02 đổi nắp vòm thành cổ hở từ giây 1. Không thấy môi phồng kiểu filler."
     },
     {
       "id": "6_video_format",
       "label": "Định dạng video 9:16",
       "status": "FAIL",
-      "detail": "Container đạt 1080x1920, 4,0s, 24 fps nhưng bị letterbox viền đen (nội dung cao 70,3% / 71,3%)."
+      "detail": "Khung đạt 1080x1920, 4,0s, 24 fps nhưng dính viền đen (nội dung cao 70,3% / 71,3%)."
     }
   ],
   "runtime_observations": [

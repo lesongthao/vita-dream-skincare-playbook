@@ -215,7 +215,7 @@ export function buildWorkflowStylesheet(isLight = true): StylesheetJsonBlock[] {
         "background-color": selectedBg,
       },
     },
-    { selector: "node.is-dimmed", style: { opacity: 0.22 } },
+    { selector: "node.is-dimmed", style: { opacity: 0.42 } },
     { selector: "node.is-highlighted", style: { "border-width": 2.2, opacity: 1 } },
     {
       selector: "edge",
@@ -268,7 +268,7 @@ export function buildWorkflowStylesheet(isLight = true): StylesheetJsonBlock[] {
         "text-rotation": "autorotate",
       },
     },
-    { selector: "edge.is-dimmed", style: { opacity: 0.15 } },
+    { selector: "edge.is-dimmed", style: { opacity: 0.28 } },
     { selector: "edge.is-highlighted", style: { width: 2.3, opacity: 1 } },
   ];
 }

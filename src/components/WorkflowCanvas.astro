@@ -22,9 +22,9 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
 
 <section class="space-y-4">
   <!-- Thanh điều khiển lọc theo 5 chặng & thu phóng -->
-  <div class="sc-monolith flex flex-col gap-3 p-3.5 xl:flex-row xl:items-center xl:justify-between">
+  <div class="sc-monolith flex flex-col gap-2.5 p-3 xl:flex-row xl:items-center xl:justify-between">
     <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo chặng quy trình">
-      <button type="button" data-wf-stage="all" aria-pressed="false" class="sc-btn sc-btn-sm">
+      <button type="button" data-wf-stage="all" aria-pressed="false" class="sc-btn sc-btn-sm px-2 text-xs sm:px-2.5">
         Toàn cảnh ({nodeCount})
       </button>
       {
@@ -33,7 +33,11 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
             type="button"
             data-wf-stage={stage.id}
             aria-pressed={stage.id === "stage-2" ? "true" : "false"}
-            class={stage.id === "stage-2" ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm"}
+            class={
+              stage.id === "stage-2"
+                ? "sc-btn sc-btn-sm sc-btn-primary px-2 text-xs sm:px-2.5"
+                : "sc-btn sc-btn-sm px-2 text-xs sm:px-2.5"
+            }
           >
             {stage.shortLabel}
           </button>
@@ -42,22 +46,22 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5">
-      <button type="button" data-wf-dir="LR" aria-pressed="true" class="sc-btn sc-btn-sm sc-btn-primary">
-        Ngang (LR)
+      <button type="button" data-wf-dir="LR" aria-pressed="true" class="sc-btn sc-btn-sm sc-btn-primary px-2 text-xs sm:px-2.5">
+        Ngang
       </button>
-      <button type="button" data-wf-dir="TB" aria-pressed="false" class="sc-btn sc-btn-sm">
-        Dọc (TB)
+      <button type="button" data-wf-dir="TB" aria-pressed="false" class="sc-btn sc-btn-sm px-2 text-xs sm:px-2.5">
+        Dọc
       </button>
-      <button type="button" id="wf-zoom-in" aria-label="Phóng to sơ đồ" class="sc-btn sc-btn-sm">
+      <button type="button" id="wf-zoom-in" aria-label="Phóng to sơ đồ" class="sc-btn sc-btn-sm px-2 text-xs">
         +
       </button>
-      <button type="button" id="wf-zoom-out" aria-label="Thu nhỏ sơ đồ" class="sc-btn sc-btn-sm">
+      <button type="button" id="wf-zoom-out" aria-label="Thu nhỏ sơ đồ" class="sc-btn sc-btn-sm px-2 text-xs">
         -
       </button>
-      <button type="button" id="wf-fit" class="sc-btn sc-btn-sm">
+      <button type="button" id="wf-fit" class="sc-btn sc-btn-sm px-2 text-xs sm:px-2.5">
         Vừa khung
       </button>
-      <button type="button" id="wf-reset" class="sc-btn sc-btn-sm">
+      <button type="button" id="wf-reset" class="sc-btn sc-btn-sm px-2 text-xs sm:px-2.5">
         Đặt lại
       </button>
     </div>

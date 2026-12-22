@@ -192,19 +192,19 @@ const chartMeta = getFileMeta(sku.chart_path);
                   <div>
                     <div class="text-muted-foreground text-[11px]">Niêm yết</div>
                     <div class="text-foreground font-semibold">
-                      {formatVnd(shade.price_vnd_range.list_price_min)} đến {formatVnd(shade.price_vnd_range.list_price_max)}
+                      {formatVnd(shade.price_vnd_range.list_price_min).replace("đ", "")}-{formatVnd(shade.price_vnd_range.list_price_max)}
                     </div>
                   </div>
                   <div>
                     <div class="text-muted-foreground text-[11px]">Bán lẻ</div>
                     <div class="text-foreground font-semibold">
-                      {formatVnd(shade.price_vnd_range.retail_min)} đến {formatVnd(shade.price_vnd_range.retail_max)}
+                      {formatVnd(shade.price_vnd_range.retail_min).replace("đ", "")}-{formatVnd(shade.price_vnd_range.retail_max)}
                     </div>
                   </div>
                   <div>
                     <div class="text-muted-foreground text-[11px]">Ưu đãi</div>
                     <div class="text-foreground font-semibold">
-                      {formatVnd(shade.price_vnd_range.promo_min)} đến {formatVnd(shade.price_vnd_range.promo_max)}
+                      {formatVnd(shade.price_vnd_range.promo_min).replace("đ", "")}-{formatVnd(shade.price_vnd_range.promo_max)}
                     </div>
                   </div>
                 </div>

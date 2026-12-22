@@ -17,24 +17,6 @@ const renewedMeta = sku.legacy_version_warning.comparison["renewed_3.5g"];
 const legacyMeta = sku.legacy_version_warning.comparison["legacy_5.5g"];
 const wfStats = qc.workflow_validation.stats;
 const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
-
-const runCardMeta = [
-  {
-    title: "Lượt 3 (Toàn luồng)",
-    badge: "Giới hạn 50k ký tự",
-    note: "Đạt 5 bước đầu (36.008 ký tự). Dừng ở tiền kiểm do vượt ngưỡng chuỗi.",
-  },
-  {
-    title: "Lượt 4 (JSON gọn 4.723 ký tự)",
-    badge: "Chặn về duyệt tay",
-    note: "19/26 bước mới, sinh 16 tài sản. Tiền kiểm đạt; hậu kiểm chặn sang duyệt tay.",
-  },
-  {
-    title: "Lượt 5 (Chạy lại chọn lọc)",
-    badge: "Chặn về duyệt tay",
-    note: "Veo 3.1 Lite 9:16, siết prompt. Hậu kiểm đọc đủ 8/8 tệp trượt để duyệt tay.",
-  },
-] as const;
 ---
 
 <Layout
@@ -61,16 +43,16 @@ const runCardMeta = [
             ΔE00 chuẩn D65 trước khi xuất bàn giao.
           </p>
 
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <a href={withBase("/workflow/")} class="sc-btn sc-btn-primary">
-              <BrandEmblems name="workflow" size={15} />
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a href={withBase("/workflow/")} class="sc-btn sc-btn-primary px-3 sm:px-3.5">
+              <BrandEmblems name="workflow" size={14} />
               <span>Sơ đồ 26 bước</span>
             </a>
-            <a href={withBase("/lab/")} class="sc-btn">
-              <BrandEmblems name="shield" size={15} />
+            <a href={withBase("/lab/")} class="sc-btn px-3 sm:px-3.5">
+              <BrandEmblems name="shield" size={14} />
               <span>Kiểm định</span>
             </a>
-            <a href={withBase("/shades/")} class="sc-btn">
+            <a href={withBase("/shades/")} class="sc-btn px-3 sm:px-3.5">
               <span>Bảng màu</span>
             </a>
           </div>
@@ -99,22 +81,22 @@ const runCardMeta = [
             />
           </button>
 
-          <div class="border-border grid gap-2.5 border-t pt-2.5 sm:grid-cols-3">
+          <div class="border-border grid grid-cols-3 gap-2 border-t pt-2.5 sm:gap-2.5">
             {
               sku.shades.map((s) => (
                 <a
                   href={withBase(`/shades/#${s.shade_key}`)}
-                  class="hover:text-foreground flex items-center gap-2 no-underline transition-colors"
+                  class="hover:text-foreground flex min-w-0 items-center gap-1.5 no-underline transition-colors sm:gap-2"
                 >
                   <span
-                    class="border-border-strong h-3.5 w-3.5 shrink-0 rounded-[2px] border"
+                    class="border-border-strong h-3 w-3 shrink-0 rounded-[2px] border sm:h-3.5 sm:w-3.5"
                     style={`background-color: ${s.hex_ref}`}
                   ></span>
                   <div class="min-w-0 leading-tight">
-                    <div class="sc-num text-foreground text-xs font-semibold">
+                    <div class="sc-num text-foreground truncate text-[11px] font-semibold sm:text-xs">
                       {s.shade_number_new} {s.shade_name}
                     </div>
-                    <div class="sc-num text-muted-foreground text-[11px]">
+                    <div class="sc-num text-muted-foreground text-[10.5px] sm:text-[11px]">
                       Cũ {s.shade_number_legacy}
                     </div>
                   </div>
@@ -185,36 +167,30 @@ const runCardMeta = [
 
       <div class="grid gap-4 lg:grid-cols-3">
         {
-          runLog.runs.map((run, idx) => {
-            const meta = runCardMeta[idx];
-            return (
-              <article class="sc-monolith flex flex-col justify-between gap-3.5 p-4 sm:p-5">
-                <div class="space-y-2">
-                  <div class="flex items-start justify-between gap-2">
-                    <h3 class="sc-display text-foreground m-0 text-[15px] font-semibold leading-snug">
-                      {meta?.title ?? run.run_label}
-                    </h3>
-                  </div>
-                  <StatusPill
-                    tone={run.result === "RUNTIME_ERROR" ? "fail" : "warn"}
-                    label={meta?.badge ?? run.result}
-                  />
-                  <p class="text-muted-foreground m-0 text-[13px] leading-relaxed">
-                    {meta?.note ?? run.summary}
-                  </p>
-                </div>
-
-                <div class="border-border flex items-center justify-between border-t pt-2.5 text-xs">
-                  <span class="sc-num text-muted-foreground">
-                    {run.credit_before.toLocaleString("vi-VN")} còn {run.credit_after.toLocaleString("vi-VN")}
-                  </span>
-                  <span class="sc-num text-foreground font-semibold">
-                    {run.credit_delta.toLocaleString("vi-VN")} credit
-                  </span>
-                </div>
-              </article>
-            );
-          })
+          runLog.runs.map((run) => (
+            <article class="sc-monolith flex flex-col justify-between gap-3.5 p-4 sm:p-5">
+              <div class="space-y-2">
+                <h3 class="sc-display text-foreground m-0 text-[15px] font-semibold leading-snug">
+                  {run.short_title ?? run.run_label}
+                </h3>
+                <StatusPill
+                  tone={run.result === "RUNTIME_ERROR" ? "fail" : "warn"}
+                  label={run.short_badge ?? run.result}
+                />
+                <p class="text-muted-foreground m-0 text-[13px] leading-relaxed">
+                  {run.short_summary ?? run.summary}
+                </p>
+              </div>
+              <div class="border-border flex items-center justify-between border-t pt-2.5 text-xs">
+                <span class="sc-num text-muted-foreground">
+                  {run.credit_before.toLocaleString("vi-VN")} còn {run.credit_after.toLocaleString("vi-VN")}
+                </span>
+                <span class="sc-num text-foreground font-semibold">
+                  {run.credit_delta.toLocaleString("vi-VN")} credit
+                </span>
+              </div>
+            </article>
+          ))
         }
       </div>
 
@@ -396,18 +372,15 @@ const runCardMeta = [
           NAV_ITEMS.slice(1).map((item, idx) => (
             <a
               href={withBase(item.href)}
-              class="sc-monolith hover:border-border-strong group flex flex-col justify-between gap-2.5 p-4 no-underline transition-colors"
+              class="sc-monolith hover:border-border-strong group block space-y-1 p-4 no-underline transition-colors"
             >
-              <div class="space-y-1">
-                <span class="sc-num text-muted-foreground text-xs">0{idx + 1}</span>
-                <div class="sc-display text-foreground text-[15px] font-semibold group-hover:underline">
-                  {item.label}
-                </div>
-                <p class="text-muted-foreground m-0 text-xs leading-snug">
-                  {item.summary}
-                </p>
+              <span class="sc-num text-muted-foreground text-xs">0{idx + 1}</span>
+              <div class="sc-display text-foreground text-[15px] font-semibold group-hover:underline">
+                {item.label}
               </div>
-              <span class="text-foreground text-xs font-medium">Mở</span>
+              <p class="text-muted-foreground m-0 text-xs leading-snug">
+                {item.summary}
+              </p>
             </a>
           ))
         }

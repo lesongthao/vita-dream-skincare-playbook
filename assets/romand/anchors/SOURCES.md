@@ -56,5 +56,5 @@
 ## 4. Bản quyền & Phạm vi sử dụng
 
 - Toàn bộ hình ảnh packshot, swatch, bảng màu và wordmark logo **`rom&nd`** thuộc bản quyền của **`rom&nd` / iFamilySC Co., Ltd.** (Hàn Quốc) và các đơn vị phân phối/nhiếp ảnh tương ứng.
-- Bộ tệp trong `anchors/` chỉ phục vụ **nghiên cứu, đào tạo nội bộ và minh họa học phần giáo dục** (*VinSmartFuture / AI Thực chiến — Playbook quản trị màu sắc & kiểm định quảng cáo mỹ phẩm*), **không dùng cho mục đích thương mại hay chạy quảng cáo trả phí**.
+- Bộ tệp trong `anchors/` chỉ phục vụ **nghiên cứu, đào tạo nội bộ và minh họa học phần giáo dục** (*VinSmartFuture / AI Thực chiến: Playbook quản trị màu sắc & kiểm định quảng cáo mỹ phẩm*), **không dùng cho mục đích thương mại hay chạy quảng cáo trả phí**.
 - Lưu ý kỹ thuật màu sắc: ảnh packshot/swatch tải từ e-commerce đã qua cân chỉnh ánh sáng studio thương mại (không kèm bảng ColorChecker gốc) nên chỉ dùng làm tham chiếu bố cục/nhận diện vỏ và minh họa kiểm tra; giá trị `L*a*b*` D65 chuẩn sản xuất vẫn giữ trạng thái `UNVERIFIED_ESTIMATE` cho đến khi đo máy trực tiếp trên mẫu vật lý.

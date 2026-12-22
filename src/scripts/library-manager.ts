@@ -41,6 +41,29 @@ interface SlotRecord {
   notes: string;
 }
 
+const ANGLE_LABELS: Record<string, string> = {
+  SWATCH: "Thử màu",
+  TEXTURE: "Chất son",
+  ROUTINE: "Ứng dụng",
+  DEAL: "Ưu đãi",
+};
+
+const CHANNEL_LABELS: Record<string, string> = {
+  TT: "TikTok",
+  META_FEED: "Meta Feed",
+  SHOPEE_MALL: "Shopee Mall",
+};
+
+const SKIN_TONE_LABELS: Record<string, string> = {
+  VN_FAIR: "Da sáng",
+  VN_MEDIUM: "Da trung bình",
+  VN_TAN: "Da ngăm",
+};
+
+function cleanDisplayDash(text: string): string {
+  return text.replace(/\s*\u2014\s*/g, ": ");
+}
+
 function normalizeText(value: string): string {
   return value
     .replace(/đ/g, "d")
@@ -109,7 +132,9 @@ function initLibraryManager() {
 
   function openDetail(slot: SlotRecord) {
     if (!dialog || !detailBody || !detailTitle || !detailSubtitle) return;
-    detailTitle.textContent = `${slot.shade_number_new} ${slot.shade_name} (${slot.creative_angle}, ${slot.channel})`;
+    const angleLabel = ANGLE_LABELS[slot.creative_angle] ?? slot.creative_angle;
+    const channelLabel = CHANNEL_LABELS[slot.channel] ?? slot.channel;
+    detailTitle.textContent = `${slot.shade_number_new} ${slot.shade_name} (${angleLabel}, ${channelLabel})`;
     detailSubtitle.textContent = slot.asset_id;
     detailBody.innerHTML = "";
 
@@ -175,7 +200,7 @@ function initLibraryManager() {
       if (channel && s.channel !== channel) return false;
       if (query) {
         const hay = normalizeText(
-          `${s.asset_id} ${s.shade_name} ${s.shade_number_new} ${s.shade_number_legacy} ${s.creative_angle} ${s.channel} ${s.hook_text} ${s.cta_text} ${s.utm_campaign}`,
+          `${s.asset_id} ${s.shade_name} ${s.shade_number_new} ${s.shade_number_legacy} ${s.creative_angle} ${ANGLE_LABELS[s.creative_angle] ?? ""} ${s.channel} ${CHANNEL_LABELS[s.channel] ?? ""} ${SKIN_TONE_LABELS[s.target_skin_tone] ?? ""} ${s.hook_text} ${s.cta_text} ${s.utm_campaign}`,
         );
         if (!hay.includes(query)) return false;
       }
@@ -224,7 +249,7 @@ function initLibraryManager() {
       idDiv.textContent = slot.asset_id;
       const hookDiv = document.createElement("div");
       hookDiv.className = "text-muted-foreground mt-0.5 line-clamp-1 text-xs";
-      hookDiv.textContent = slot.hook_text;
+      hookDiv.textContent = cleanDisplayDash(slot.hook_text);
       textWrap.append(idDiv, hookDiv);
       cellWrap.append(thumbWell, textWrap);
       tdId.append(cellWrap);
@@ -237,15 +262,15 @@ function initLibraryManager() {
       sTop.textContent = `${slot.shade_number_new} ${slot.shade_name}`;
       const sSub = document.createElement("div");
       sSub.className = "text-muted-foreground text-[11px]";
-      sSub.textContent = `Cũ ${slot.shade_number_legacy}, ${slot.target_skin_tone}`;
+      sSub.textContent = `Cũ ${slot.shade_number_legacy}, ${SKIN_TONE_LABELS[slot.target_skin_tone] ?? slot.target_skin_tone}`;
       tdShade.append(sTop, sSub);
 
       // 3. Góc tiếp cận
       const tdAngle = document.createElement("td");
       tdAngle.className = "whitespace-nowrap";
       const angleTag = document.createElement("span");
-      angleTag.className = "sc-tag-code";
-      angleTag.textContent = slot.creative_angle;
+      angleTag.className = "text-foreground text-xs font-medium";
+      angleTag.textContent = ANGLE_LABELS[slot.creative_angle] ?? slot.creative_angle;
       tdAngle.append(angleTag);
 
       // 4. Kênh & kích thước
@@ -253,7 +278,7 @@ function initLibraryManager() {
       tdCh.className = "whitespace-nowrap";
       const cTop = document.createElement("div");
       cTop.className = "text-foreground text-xs font-semibold";
-      cTop.textContent = slot.channel;
+      cTop.textContent = CHANNEL_LABELS[slot.channel] ?? slot.channel;
       const cSub = document.createElement("div");
       cSub.className = "sc-num text-muted-foreground text-[11px]";
       cSub.textContent = `${slot.aspect_ratio} (${slot.px_size})`;

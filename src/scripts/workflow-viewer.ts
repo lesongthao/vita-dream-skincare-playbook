@@ -49,7 +49,9 @@ function initWorkflowViewer() {
     document.querySelectorAll<HTMLButtonElement>("[data-wf-dir]").forEach((btn) => {
       const active = btn.dataset.wfDir === currentRankDir;
       btn.setAttribute("aria-pressed", String(active));
-      btn.className = active ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm";
+      btn.className = active
+        ? "sc-btn sc-btn-sm sc-btn-primary px-2 text-xs sm:px-2.5"
+        : "sc-btn sc-btn-sm px-2 text-xs sm:px-2.5";
     });
   }
 
@@ -117,7 +119,9 @@ function initWorkflowViewer() {
       document.querySelectorAll<HTMLButtonElement>("[data-wf-stage]").forEach((b) => {
         const active = b === btn;
         b.setAttribute("aria-pressed", String(active));
-        b.className = active ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm";
+        b.className = active
+          ? "sc-btn sc-btn-sm sc-btn-primary px-2 text-xs sm:px-2.5"
+          : "sc-btn sc-btn-sm px-2 text-xs sm:px-2.5";
       });
 
       if (stageId === "all") {

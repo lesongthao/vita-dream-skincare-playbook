@@ -182,7 +182,7 @@ function renderFindingCard(finding: LintFinding): HTMLElement {
   const card = document.createElement("article");
   const isBlock = finding.severity === "BLOCK";
   card.className =
-    "sc-scroll-item bg-surface rounded border p-3.5 " +
+    "sc-scroll-item bg-surface rounded border p-3 " +
     (isBlock ? "border-fail/40" : "border-warn/40");
 
   const top = document.createElement("div");
@@ -207,12 +207,12 @@ function renderFindingCard(finding: LintFinding): HTMLElement {
   top.append(badge, matched, mode);
 
   const guide = document.createElement("p");
-  guide.className = "text-foreground m-0 mt-2 text-xs leading-relaxed";
+  guide.className = "text-foreground m-0 mt-1.5 text-xs leading-snug";
   guide.textContent = finding.rewrite_guidance;
 
   const legal = document.createElement("p");
-  legal.className = "text-muted-foreground m-0 mt-1 text-[11px]";
-  legal.textContent = `Căn cứ: ${finding.legal_ref}`;
+  legal.className = "text-muted-foreground m-0 mt-1 text-[11px] leading-snug";
+  legal.textContent = finding.legal_ref;
 
   card.append(top, guide, legal);
   return card;
@@ -265,7 +265,7 @@ export function initComplianceLinter() {
           ? "sc-pill-warn"
           : "sc-pill-fail");
 
-    tokenEl.textContent = result.token;
+    tokenEl.textContent = result.token.replace(":", ": ").replace(/,/g, ", ");
     if (statsEl) {
       statsEl.textContent = `${blockCount} chặn, ${warnCount} cảnh báo`;
     }

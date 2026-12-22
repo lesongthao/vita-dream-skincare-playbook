@@ -22,6 +22,19 @@ interface SearchEntry {
   keywords: string;
 }
 
+const ANGLE_LABELS: Record<string, string> = {
+  SWATCH: "Thử màu",
+  TEXTURE: "Chất son",
+  ROUTINE: "Ứng dụng",
+  DEAL: "Ưu đãi",
+};
+
+const CHANNEL_LABELS: Record<string, string> = {
+  TT: "TikTok",
+  META_FEED: "Meta Feed",
+  SHOPEE_MALL: "Shopee Mall",
+};
+
 const sku = loadSkuTruthPack();
 const wf = loadWorkflowSpec();
 const rules = loadComplianceRules();
@@ -58,10 +71,10 @@ const entries: SearchEntry[] = [
   })),
   ...slots.slots.map((sl) => ({
     kind: "Kịch bản 36",
-    title: `${sl.shade_number_new} ${sl.shade_name} (${sl.creative_angle}, ${sl.channel})`,
-    subtitle: sl.hook_text,
+    title: `${sl.shade_number_new} ${sl.shade_name} (${ANGLE_LABELS[sl.creative_angle] ?? sl.creative_angle}, ${CHANNEL_LABELS[sl.channel] ?? sl.channel})`,
+    subtitle: sl.hook_text.replace(/\s*\u2014\s*/g, ": "),
     href: withBase(`/library/?q=${encodeURIComponent(sl.asset_id)}`),
-    keywords: `${sl.asset_id} ${sl.shade_name} ${sl.creative_angle} ${sl.channel} ${sl.hook_text}`,
+    keywords: `${sl.asset_id} ${sl.shade_name} ${sl.creative_angle} ${ANGLE_LABELS[sl.creative_angle] ?? ""} ${sl.channel} ${CHANNEL_LABELS[sl.channel] ?? ""} ${sl.hook_text}`,
   })),
 ];
 ---

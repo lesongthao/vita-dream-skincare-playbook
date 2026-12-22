@@ -109,14 +109,13 @@
 
     :not(pre) > code {
       font-family: var(--font-code);
-      font-size: 0.83em;
+      font-size: 0.85em;
       font-weight: 500;
       background-color: var(--bg-inset);
       color: var(--fg);
-      border: 1px solid var(--border-subtle);
       border-radius: 3px;
-      padding: 0.08rem 0.3rem;
-      word-break: break-word;
+      padding: 0.06rem 0.24rem;
+      overflow-wrap: break-word;
     }
 
     :not(pre) > code::before,

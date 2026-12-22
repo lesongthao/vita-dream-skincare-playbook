@@ -9,9 +9,9 @@ status: TESTED_ON_VITA_QC_FAIL_TO_HITL
 
 # rom&nd / Playbook Day 1 v2 — Fail-Closed Performance Ad Factory
 
-Trạng thái hiện tại: **`TESTED_ON_VITA_QC_FAIL_TO_HITL`** (lô sản xuất 36 slot chuẩn D65 vẫn giữ **`PENDING_VITA_RUN`**). Đặc tả luồng (`romand-tjlt-workflow.json`, `26 node / 36 cạnh`), bộ quy tắc tiền kiểm (`compliance_rules.json`), hồ sơ SKU (`sku_truth_pack.json`) và ma trận 36 slot (`creative_slots.json`) đã được kiểm chứng thực tế trên Vita Dream qua các lượt chạy **Run 3–5** (ngày 22/12/2026). Cổng Pre-Gen đã trả `PASS`; cổng QC tự động đã chặn `FAIL` và chuyển đúng sang `agent-hitl` kèm dữ liệu lỗi thực tế (xem Mục 7 và `data/romand/vita_run_log.json`).
-
-Giá trị `HEX` và `CIE L*a*b*` trong `sku_truth_pack.json` đang gắn cờ **`UNVERIFIED_ESTIMATE`** (ước lượng kỹ thuật). Số Phiếu công bố sản phẩm mỹ phẩm VN đang gắn **`PENDING_VN_COSMETIC_NOTIFICATION_NUMBER`**.
+- **Trạng thái kiểm chứng:** `TESTED_ON_VITA_QC_FAIL_TO_HITL` (Run 3–5 ngày 22/12/2026 trên Vita Dream, 26 bước / 36 cạnh). Tiền kiểm đạt; hậu kiểm chặn đúng và chuyển duyệt tay (Mục 7, `vita_run_log.json`).
+- **Lô sản xuất 36 mẫu:** `PENDING_VITA_RUN` (chờ ảnh RAW D65).
+- **Dữ liệu chờ xác minh:** `HEX / CIE L*a*b*` gắn `UNVERIFIED_ESTIMATE`; số Phiếu công bố VN gắn `PENDING_VN_COSMETIC_NOTIFICATION_NUMBER`.
 
 ---
 

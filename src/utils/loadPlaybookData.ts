@@ -95,7 +95,6 @@ export interface SkuTruthPack {
   legacy_version_warning: {
     summary: string;
     comparison: {
-      renewed_3_5g?: Record<string, string | number>;
       "renewed_3.5g": {
         net_weight_g: number;
         net_weight_oz: number;
@@ -335,6 +334,9 @@ export function loadQcReport(): QcReport {
 
 export interface VitaRunEntry {
   run_label: string;
+  short_title?: string;
+  short_badge?: string;
+  short_summary?: string;
   result: string;
   credit_before: number;
   credit_after: number;
