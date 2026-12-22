@@ -1,34 +1,69 @@
 ---
-import { SITE_CONFIG } from "@/config";
+/**
+ * Chân trang chuẩn SentinelCity AI: tinh gọn tối đa 2 hàng, căn thẳng mép trái và phải.
+ */
+import BrandEmblems from "@/components/BrandEmblems.astro";
+import StatusPill from "@/components/StatusPill.astro";
+import { NAV_ITEMS, SITE_CONFIG } from "@/config";
 import { withBase } from "@/utils/withBase";
 ---
 
-<footer class="border-border bg-background mt-20 border-t">
-  <div class="editorial-shell flex flex-col gap-6 py-10 md:flex-row md:items-end md:justify-between">
-    <div class="max-w-2xl space-y-2">
+<footer class="border-border bg-surface mt-20 border-t">
+  <div class="sc-shell space-y-4 py-7">
+    <!-- Hàng 1: Thương hiệu & Trạng thái (trái) | Nút tải nhanh & Giấy phép (phải) -->
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-wrap items-center gap-2.5">
-        <span class="font-display text-foreground text-lg font-semibold">
-          rom&amp;nd · The Juicy Lasting Tint (Renewed 3,5 g)
+        <BrandEmblems name="brand" size={24} />
+        <span class="sc-display text-foreground text-[15px] font-bold">
+          rom&amp;nd The Juicy Lasting Tint ({SITE_CONFIG.skuVersion})
         </span>
-        <span class="border-border-strong bg-surface-subtle text-muted-foreground rounded-sm border px-2 py-0.5 font-mono text-[10px]">
-          {SITE_CONFIG.status}
-        </span>
+        <StatusPill tone="pass" label="Đã chạy kiểm chứng trên Vita Dream" />
       </div>
-      <p class="text-muted-foreground text-xs leading-relaxed">
-        Tài liệu thực hành giáo dục nội bộ ({SITE_CONFIG.author}). Hình ảnh packshot, swatch và logo
-        thuộc bản quyền <strong class="text-foreground font-medium">rom&amp;nd / iFamilySC Co., Ltd.</strong>,
-        chỉ dùng đối chiếu kỹ thuật, không phục vụ mục đích thương mại.
-      </p>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href={withBase("assets/romand/romand-tjlt-workflow.json")}
+          download
+          class="sc-btn sc-btn-sm"
+        >
+          <BrandEmblems name="download" size={14} />
+          <span>Tải JSON quy trình</span>
+        </a>
+        <a
+          href={withBase("data/romand/manifest_template.csv")}
+          download
+          class="sc-btn sc-btn-sm"
+        >
+          <BrandEmblems name="grid" size={14} />
+          <span>Mẫu CSV 28 cột</span>
+        </a>
+        <a
+          href={withBase("/playbook/#ban-quyen-va-ghi-cong")}
+          class="sc-btn sc-btn-sm"
+        >
+          <span>Giấy phép MIT</span>
+        </a>
+      </div>
     </div>
 
-    <div class="text-muted-foreground flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-      <a href={withBase("/playbook/#ban-quyen-va-ghi-cong")} class="hover:text-accent underline underline-offset-4">
-        Giấy phép &amp; Ghi công MIT
-      </a>
-      <a href={withBase("/playbook/?doc=sources")} class="hover:text-accent underline underline-offset-4">
-        Nguồn ảnh (SOURCES.md)
-      </a>
-      <span class="whitespace-nowrap">Nền cấu trúc: AstroPaper (MIT)</span>
+    <!-- Hàng 2: Liên kết điều hướng mục lục (trái) | Ghi nhận tác giả & bản quyền (phải) -->
+    <div class="border-border flex flex-col gap-2.5 border-t pt-4 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <nav aria-label="Liên kết chân trang" class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+        {
+          NAV_ITEMS.map((item) => (
+            <a
+              href={withBase(item.href)}
+              class="text-muted-foreground hover:text-foreground font-medium no-underline transition-colors"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <p class="text-muted-foreground m-0">
+        {SITE_CONFIG.author}. Tư liệu ảnh thuộc rom&amp;nd (iFamilySC), dùng đối chiếu kỹ thuật nội bộ.
+      </p>
     </div>
   </div>
 </footer>

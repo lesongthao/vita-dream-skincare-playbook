@@ -1,32 +1,31 @@
 ---
 import Layout from "@/layouts/Layout.astro";
+import BrandEmblems from "@/components/BrandEmblems.astro";
 import { withBase } from "@/utils/withBase";
 ---
 
-<Layout title="Không tìm thấy trang · rom&nd Playbook Ngày 1">
-  <section class="editorial-shell flex min-h-[60vh] flex-col items-start justify-center space-y-5 py-16">
-    <p class="hairline-label">Lỗi 404</p>
-    <h1 class="font-display text-foreground text-5xl font-semibold">
-      Trang yêu cầu không tồn tại
-    </h1>
-    <p class="text-muted-foreground max-w-lg text-sm leading-relaxed">
-      Đường dẫn có thể đã thay đổi khi nâng cấp giao diện từ v1 (SOLA LAB) lên v2 (rom&amp;nd).
-      Vui lòng quay về trang chủ hoặc dùng phím tắt <kbd class="border-border bg-surface-subtle rounded border px-1.5 py-0.5 font-mono text-xs">⌘K</kbd>
-      để tìm nhanh.
-    </p>
-    <div class="flex gap-3">
-      <a
-        href={withBase("/")}
-        class="bg-accent hover:bg-accent-hover text-accent-foreground rounded-sm px-4 py-2 text-sm font-medium"
-      >
-        Về trang chủ
-      </a>
-      <a
-        href={withBase("/workflow/")}
-        class="border-border-strong bg-surface hover:border-accent rounded-sm border px-4 py-2 text-sm font-medium"
-      >
-        Xem sơ đồ Workflow
-      </a>
+<Layout title="Không tìm thấy trang (rom&nd Playbook ngày 1)">
+  <section class="sc-shell flex min-h-[62vh] items-center justify-center py-16">
+    <div class="sc-monolith max-w-lg space-y-5 p-7 sm:p-9">
+      <span class="sc-kicker">Mã lỗi 404</span>
+      <h1 class="sc-display text-foreground m-0 text-3xl font-extrabold sm:text-4xl">
+        Trang yêu cầu không tồn tại
+      </h1>
+      <p class="text-muted-foreground m-0 text-sm leading-relaxed">
+        Đường dẫn có thể đã thay đổi khi nâng cấp hệ thống lên bản v2 (rom&amp;nd). Bạn có thể quay
+        lại trang Tổng quan hoặc nhấn <kbd class="sc-panel-inset px-1.5 py-0.5 text-xs font-semibold">Ctrl K</kbd>{" "}
+        để tìm nhanh.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href={withBase("/")} class="sc-btn sc-btn-primary">
+          <BrandEmblems name="home" size={15} />
+          <span>Về trang Tổng quan</span>
+        </a>
+        <a href={withBase("/workflow/")} class="sc-btn">
+          <BrandEmblems name="workflow" size={15} />
+          <span>Mở sơ đồ 26 bước</span>
+        </a>
+      </div>
     </div>
   </section>
 </Layout>

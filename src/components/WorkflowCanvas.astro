@@ -1,9 +1,12 @@
 ---
 /**
- * Khung giao diện Sơ đồ Workflow tương tác (Cytoscape.js + cytoscape-dagre).
+ * Khung giao diện Sơ đồ Workflow tương tác (Cytoscape.js + cytoscape-dagre)
+ * kèm danh mục bấm chọn nhanh toàn bộ 26 bước theo 5 chặng để đọc rõ trên mọi màn hình.
  */
+import BrandEmblems from "@/components/BrandEmblems.astro";
 import { STAGE_DEFS } from "@/config";
 import type { WorkflowSpec } from "@/utils/loadPlaybookData";
+import { toSafeJsonScript } from "@/utils/safeJson";
 import { withBase } from "@/utils/withBase";
 
 interface Props {
@@ -11,29 +14,26 @@ interface Props {
 }
 
 const { spec } = Astro.props;
-const nodeCount = spec.workflow.graph.nodes.length;
+const nodes = spec.workflow.graph.nodes;
+const nodeCount = nodes.length;
 const edgeCount = spec.workflow.graph.edges.length;
+const nodeById = new Map(nodes.map((n) => [n.id, n]));
 ---
 
 <section class="space-y-4">
-  <!-- Thanh công cụ & lọc theo chặng (2 hàng cân đối dưới xl, 1 hàng trên 1280px+) -->
-  <div class="border-border bg-surface flex flex-col gap-3 rounded-sm border p-3.5 xl:flex-row xl:items-center xl:justify-between">
-    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo chặng workflow">
-      <button
-        type="button"
-        data-wf-stage="all"
-        aria-pressed="true"
-        class="border-accent bg-accent-soft text-accent rounded-sm border px-2.5 py-1 text-xs font-medium whitespace-nowrap"
-      >
-        Tất cả ({nodeCount})
+  <!-- Thanh điều khiển lọc theo 5 chặng & thu phóng -->
+  <div class="sc-monolith flex flex-col gap-3 p-3.5 xl:flex-row xl:items-center xl:justify-between">
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo chặng quy trình">
+      <button type="button" data-wf-stage="all" aria-pressed="false" class="sc-btn sc-btn-sm">
+        Toàn cảnh ({nodeCount})
       </button>
       {
         STAGE_DEFS.map((stage) => (
           <button
             type="button"
             data-wf-stage={stage.id}
-            aria-pressed="false"
-            class="border-border bg-surface text-muted-foreground hover:text-foreground rounded-sm border px-2.5 py-1 text-xs font-medium whitespace-nowrap"
+            aria-pressed={stage.id === "stage-2" ? "true" : "false"}
+            class={stage.id === "stage-2" ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm"}
           >
             {stage.shortLabel}
           </button>
@@ -42,132 +42,142 @@ const edgeCount = spec.workflow.graph.edges.length;
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5">
-      <button
-        type="button"
-        data-wf-dir="LR"
-        aria-pressed="true"
-        class="border-accent bg-accent text-accent-foreground rounded-sm border px-2.5 py-1.5 text-xs font-medium"
-      >
+      <button type="button" data-wf-dir="LR" aria-pressed="true" class="sc-btn sc-btn-sm sc-btn-primary">
         Ngang (LR)
       </button>
-      <button
-        type="button"
-        data-wf-dir="TB"
-        aria-pressed="false"
-        class="border-border bg-surface text-foreground hover:border-border-strong rounded-sm border px-2.5 py-1.5 text-xs font-medium"
-      >
+      <button type="button" data-wf-dir="TB" aria-pressed="false" class="sc-btn sc-btn-sm">
         Dọc (TB)
       </button>
-      <span class="bg-border mx-1 h-5 w-px" aria-hidden="true"></span>
-      <button
-        type="button"
-        id="wf-zoom-in"
-        aria-label="Phóng to"
-        class="border-border bg-surface hover:border-border-strong h-8 w-8 rounded-sm border text-sm font-medium"
-      >
+      <button type="button" id="wf-zoom-in" aria-label="Phóng to sơ đồ" class="sc-btn sc-btn-sm">
         +
       </button>
-      <button
-        type="button"
-        id="wf-zoom-out"
-        aria-label="Thu nhỏ"
-        class="border-border bg-surface hover:border-border-strong h-8 w-8 rounded-sm border text-sm font-medium"
-      >
-        −
+      <button type="button" id="wf-zoom-out" aria-label="Thu nhỏ sơ đồ" class="sc-btn sc-btn-sm">
+        -
       </button>
-      <button
-        type="button"
-        id="wf-fit"
-        class="border-border bg-surface hover:border-border-strong rounded-sm border px-2.5 py-1.5 text-xs font-medium"
-      >
+      <button type="button" id="wf-fit" class="sc-btn sc-btn-sm">
         Vừa khung
       </button>
-      <button
-        type="button"
-        id="wf-reset"
-        class="border-border bg-surface hover:border-border-strong rounded-sm border px-2.5 py-1.5 text-xs font-medium"
-      >
+      <button type="button" id="wf-reset" class="sc-btn sc-btn-sm">
         Đặt lại
       </button>
     </div>
   </div>
 
-  <!-- Khung đồ thị + Ngăn chi tiết node -->
-  <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
-    <div class="border-border bg-surface relative overflow-hidden rounded-sm border">
+  <!-- Khung đồ thị + Ngăn chi tiết bước -->
+  <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+    <div class="sc-monolith flex flex-col overflow-hidden">
       <div
         id="workflow-cy"
-        class="h-[580px] w-full bg-[#FAF8F5] lg:h-[660px]"
-        aria-label="Sơ đồ DAG tương tác rom&nd The Juicy Lasting Tint"
+        class="sc-dag-surface h-[540px] w-full lg:h-[640px]"
+        aria-label="Sơ đồ quy trình tương tác rom&nd The Juicy Lasting Tint"
       ></div>
-      <div class="border-border bg-surface/95 text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-4 py-2 text-[11px]">
+      <div class="border-border bg-surface text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-4 py-2.5 text-xs">
         <div class="flex flex-wrap items-center gap-4">
           <span class="inline-flex items-center gap-1.5">
-            <span class="bg-pass inline-block h-[2px] w-5"></span>
-            Nhánh <code class="font-mono text-pass">then</code> (đạt cổng)
+            <span class="bg-pass inline-block h-0.5 w-5"></span>
+            <span>Nhánh đạt cổng (<code class="sc-code">then</code>)</span>
           </span>
           <span class="inline-flex items-center gap-1.5">
             <span class="border-fail inline-block h-0 w-5 border-t-2 border-dashed"></span>
-            Nhánh <code class="font-mono text-fail">else</code> (chặn / retry)
+            <span>Nhánh chặn hoặc sửa (<code class="sc-code">else</code>)</span>
           </span>
           <span class="inline-flex items-center gap-1.5">
-            <span class="border-border-strong bg-surface-subtle inline-block h-3 w-4 rounded-[2px] border border-dashed"></span>
-            Nhóm lặp <code class="font-mono">foreach</code>
+            <span class="border-warn inline-block h-3 w-4 rounded border border-dashed"></span>
+            <span>Khung vòng lặp (<code class="sc-code">foreach</code>)</span>
           </span>
         </div>
-        <span class="font-mono tabular-nums">
-          {nodeCount} node · {edgeCount} cạnh · Cuộn chuột phóng to · Chọn chặng để xem rõ
+        <span class="sc-num font-semibold">
+          {nodeCount} bước, {edgeCount} liên kết (nhấp chọn bước để đọc câu lệnh)
         </span>
       </div>
     </div>
 
     <aside
-      aria-label="Chi tiết node đang chọn"
-      class="border-border bg-surface max-h-[660px] overflow-y-auto rounded-sm border p-5"
+      aria-label="Chi tiết bước đang chọn"
+      class="sc-monolith max-h-[690px] overflow-y-auto p-5"
     >
       <div id="workflow-inspector">
-        <p class="text-muted-foreground text-sm">
-          Chọn một node trên sơ đồ để xem cấu hình, <code>refs</code>, liên kết và prompt đầy đủ.
+        <p class="text-muted-foreground m-0 text-sm">
+          Chọn một bước trên sơ đồ hoặc trong danh sách 5 chặng bên dưới để xem toàn bộ thông số,
+          tham chiếu và câu lệnh chi tiết.
         </p>
       </div>
     </aside>
   </div>
 
-  <!-- Thanh tải JSON gốc và bản v1 đối chiếu -->
-  <div class="border-border bg-surface-subtle flex flex-col gap-3 rounded-sm border p-4 sm:flex-row sm:items-center sm:justify-between">
-    <div class="text-xs leading-relaxed">
-      <p class="text-foreground font-medium">Tải tệp đặc tả JSON gốc để import vào Vita Dream hoặc đối chiếu v1</p>
-      <p class="text-muted-foreground mt-0.5">
-        Hai tệp <code>sola-lab-*.json</code> được giữ nguyên để phục vụ kiểm thử hồi quy và so sánh kỹ thuật.
+  <!-- Danh mục chọn nhanh toàn bộ 26 bước theo 5 chặng -->
+  <div class="sc-monolith space-y-4 p-5">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+      <h2 class="sc-display text-foreground m-0 text-base font-bold">
+        Danh mục chọn nhanh 26 bước theo 5 chặng
+      </h2>
+      <span class="text-muted-foreground text-xs">
+        Nhấp vào tên bước bất kỳ để phóng cận cảnh và mở câu lệnh ở cột phải
+      </span>
+    </div>
+
+    <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+      {
+        STAGE_DEFS.map((stage) => (
+          <div class="sc-panel-inset space-y-2 p-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-accent text-xs font-bold">{stage.shortLabel}</span>
+              <span class="sc-num text-muted-foreground text-[11px] font-semibold">
+                {stage.nodeIds.length} bước
+              </span>
+            </div>
+            <div class="flex flex-col gap-1">
+              {stage.nodeIds.map((nid) => {
+                const item = nodeById.get(nid);
+                const cleanTitle = (item?.label ?? nid).replace(/\s*\u00b7\s*/g, ": ");
+                return (
+                  <button
+                    type="button"
+                    data-wf-pick-node={nid}
+                    aria-pressed="false"
+                    class="border-border hover:border-accent rounded-md border px-2 py-1.5 text-left text-xs font-medium transition-colors"
+                  >
+                    {cleanTitle}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Thanh tải tệp đặc tả JSON -->
+  <div class="sc-monolith flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="space-y-0.5 text-xs leading-relaxed">
+      <div class="text-foreground font-bold">
+        Tải tệp cấu hình JSON chuẩn hóa để nạp vào Vita Dream hoặc đối chiếu bản v1
+      </div>
+      <p class="text-muted-foreground m-0">
+        Hai tệp JSON thế hệ v1 được giữ nguyên phục vụ kiểm thử hồi quy âm tính tự động.
       </p>
     </div>
     <div class="flex flex-wrap gap-2">
       <a
         href={withBase("assets/romand/romand-tjlt-workflow.json")}
         download
-        class="bg-accent hover:bg-accent-hover text-accent-foreground rounded-sm px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors"
+        class="sc-btn sc-btn-sm sc-btn-primary"
       >
-        Tải v2 (romand-tjlt-workflow.json)
+        <BrandEmblems name="download" size={14} />
+        <span>Tải bản v2 (26 bước)</span>
       </a>
-      <a
-        href={withBase("assets/sola-lab-master-dag.json")}
-        download
-        class="border-border bg-surface hover:border-border-strong text-foreground rounded-sm border px-3 py-1.5 text-xs font-medium whitespace-nowrap"
-      >
-        v1 Master (18 node)
+      <a href={withBase("assets/sola-lab-master-dag.json")} download class="sc-btn sc-btn-sm">
+        <span>Bản v1 gốc (18 bước)</span>
       </a>
-      <a
-        href={withBase("assets/sola-lab-revised-draft.json")}
-        download
-        class="border-border bg-surface hover:border-border-strong text-foreground rounded-sm border px-3 py-1.5 text-xs font-medium whitespace-nowrap"
-      >
-        v1 Revised (23 node)
+      <a href={withBase("assets/sola-lab-revised-draft.json")} download class="sc-btn sc-btn-sm">
+        <span>Bản v1 nháp (23 bước)</span>
       </a>
     </div>
   </div>
 
-  <script type="application/json" id="workflow-spec-data" is:inline set:html={JSON.stringify(spec)} />
-  <script type="application/json" id="workflow-stages-data" is:inline set:html={JSON.stringify(STAGE_DEFS)} />
+  <script type="application/json" id="workflow-spec-data" is:inline set:html={toSafeJsonScript(spec)} />
+  <script type="application/json" id="workflow-stages-data" is:inline set:html={toSafeJsonScript(STAGE_DEFS)} />
 </section>
 
 <script>

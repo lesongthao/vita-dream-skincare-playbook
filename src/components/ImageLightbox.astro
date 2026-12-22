@@ -1,35 +1,42 @@
 ---
 /**
- * Lightbox gốc dùng thẻ <dialog> cho ảnh packshot, swatch và bảng màu độ phân giải cao.
+ * Hộp thoại phóng lớn ảnh chuẩn studio D65 (<dialog>) cho packshot, swatch và bảng màu.
  */
+import BrandEmblems from "@/components/BrandEmblems.astro";
 ---
 
 <dialog
   id="image-lightbox-dialog"
-  aria-label="Xem ảnh phóng to"
-  class="border-border bg-surface text-foreground m-auto w-[min(920px,94vw)] rounded-md border p-0 shadow-2xl"
+  aria-label="Xem ảnh phóng to độ phân giải gốc"
+  class="sc-monolith text-foreground m-auto w-[min(920px,95vw)] p-0"
 >
-  <div class="border-border flex items-center justify-between gap-4 border-b px-4 py-3">
+  <div class="border-border flex shrink-0 items-center justify-between gap-4 border-b px-5 py-3.5">
     <div class="min-w-0">
-      <p id="lightbox-title" class="truncate text-sm font-semibold"></p>
-      <p id="lightbox-subtitle" class="text-muted-foreground truncate text-xs"></p>
+      <p id="lightbox-title" class="sc-display m-0 text-base font-bold"></p>
+      <p id="lightbox-subtitle" class="text-muted-foreground m-0 mt-0.5 text-xs"></p>
     </div>
     <button
       type="button"
       id="lightbox-close"
-      class="border-border hover:border-border-strong text-muted-foreground hover:text-foreground shrink-0 rounded-sm border px-2.5 py-1 text-xs font-medium"
+      class="sc-btn sc-btn-sm shrink-0"
+      aria-label="Đóng khung xem ảnh"
     >
-      Đóng (Esc)
+      <BrandEmblems name="close" size={15} />
+      <span>Đóng</span>
     </button>
   </div>
-  <div class="bg-surface-subtle flex max-h-[74vh] items-center justify-center overflow-auto p-4">
-    <img
-      id="lightbox-image"
-      alt=""
-      class="hidden max-h-[68vh] w-auto rounded-sm border border-border bg-surface object-contain"
-    />
+
+  <div class="bg-surface-subtle flex min-h-0 flex-1 items-center justify-center overflow-auto p-4">
+    <div class="sc-studio-well flex items-center justify-center p-3">
+      <img
+        id="lightbox-image"
+        alt="Ảnh tham chiếu sản phẩm"
+        class="hidden max-h-[68vh] w-auto object-contain"
+      />
+    </div>
   </div>
-  <div class="border-border text-muted-foreground border-t px-4 py-2.5 text-xs leading-relaxed">
+
+  <div class="border-border text-muted-foreground shrink-0 border-t px-5 py-3 text-xs leading-relaxed">
     <span id="lightbox-note"></span>
   </div>
 </dialog>

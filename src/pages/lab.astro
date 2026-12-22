@@ -1,8 +1,9 @@
 ---
 /**
- * Trang `/lab/` — Phòng thí nghiệm Rà tuân thủ (Compliance Linter) & Mô phỏng Safe-Zone.
+ * Trang `/lab/` — Phòng kiểm định tiền kiểm 16 quy tắc và mô phỏng vùng an toàn 4 kênh.
  */
 import Layout from "@/layouts/Layout.astro";
+import StatusPill from "@/components/StatusPill.astro";
 import ComplianceLab from "@/components/ComplianceLab.astro";
 import SafeZoneSimulator from "@/components/SafeZoneSimulator.astro";
 import { loadComplianceRules, loadCreativeSlots, loadSkuTruthPack } from "@/utils/loadPlaybookData";
@@ -13,19 +14,21 @@ const sku = loadSkuTruthPack();
 ---
 
 <Layout
-  title="Rà tuân thủ & Safe-Zone Lab · rom&nd Playbook Ngày 1"
-  description="Kiểm thử câu chữ theo 16 rule compliance_rules.json (Luật QC 75/2025/QH15, NĐ 38/2021, TT 06/2011) và mô phỏng vùng an toàn trên ảnh thật 4 kênh."
+  title="Phòng kiểm định câu chữ và vùng an toàn (rom&nd Playbook)"
+  description="Công cụ tiền kiểm 16 quy tắc Luật Quảng cáo Việt Nam (75/2025/QH15) và mô phỏng khung vùng an toàn theo pixel thực tế trên 4 kênh."
 >
-  <div class="editorial-shell space-y-12 py-12 md:py-16">
-    <header class="border-border max-w-3xl space-y-3 border-b pb-8">
-      <p class="hairline-label">03 · Pre-Gen Lab &amp; Safe-Zone Simulator</p>
-      <h1 class="font-display text-foreground text-4xl font-semibold md:text-5xl">
-        Rà tuân thủ &amp; kiểm tra vùng an toàn
+  <div class="sc-shell space-y-8 py-10 md:py-14">
+    <header class="sc-monolith space-y-3 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="sc-kicker">Phân hệ 03: Kiểm soát rủi ro trước và sau khi tạo tài sản</span>
+        <StatusPill tone="pass" label="Chạy trực tiếp trên trình duyệt, 0 độ trễ mạng" />
+      </div>
+      <h1 class="sc-display text-foreground m-0 text-3xl font-extrabold md:text-4xl">
+        Phòng kiểm định tuân thủ và vùng an toàn hiển thị
       </h1>
-      <p class="text-muted-foreground text-sm leading-relaxed md:text-[15px]">
-        Hai công cụ chạy hoàn toàn cục bộ trên trình duyệt trước khi đưa kịch bản hoặc ảnh
-        lên Vita Dream — phát hiện sớm từ khóa cấm theo pháp luật Việt Nam và kiểm tra khung
-        hiển thị trên TikTok Shop, Meta Reels, Meta Feed và Shopee Mall.
+      <p class="text-muted-foreground m-0 max-w-3xl text-sm leading-relaxed">
+        Kiểm tra kịch bản tiếng Việt trước khi gọi mô hình sinh tài sản để tránh tốn credit vô ích,
+        đồng thời đối chiếu khoảng trống giao diện trên TikTok Shop, Meta Reels, Meta Feed và Shopee Mall.
       </p>
     </header>
 

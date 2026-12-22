@@ -1,6 +1,6 @@
 /**
- * Tìm nhanh phía trình duyệt (hỗ trợ tiếng Việt có dấu và không dấu đ→d)
- * cho hộp thoại ⌘K / Ctrl K.
+ * Tìm nhanh phía trình duyệt (hỗ trợ tiếng Việt có dấu và không dấu đ -> d).
+ * Mọi hàng kết quả đặt `flex: none` để không bị ép chiều cao trên màn hình nhỏ.
  */
 
 interface SearchEntry {
@@ -26,24 +26,23 @@ function createResultNode(entry: SearchEntry): HTMLAnchorElement {
   link.href = entry.href;
   link.setAttribute("role", "option");
   link.className =
-    "hover:bg-surface-subtle focus:bg-surface-subtle flex items-start justify-between gap-3 rounded-sm px-3 py-2.5 transition-colors";
+    "sc-scroll-item hover:bg-surface-subtle flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 no-underline transition-colors";
 
   const left = document.createElement("div");
-  left.className = "min-w-0";
+  left.className = "min-w-0 space-y-0.5";
 
   const title = document.createElement("div");
-  title.className = "text-foreground truncate text-sm font-medium";
+  title.className = "text-foreground text-sm font-semibold leading-snug";
   title.textContent = entry.title;
 
   const sub = document.createElement("div");
-  sub.className = "text-muted-foreground truncate text-xs";
+  sub.className = "text-muted-foreground text-xs leading-snug";
   sub.textContent = entry.subtitle;
 
   left.append(title, sub);
 
   const badge = document.createElement("span");
-  badge.className =
-    "border-border bg-background text-muted-foreground shrink-0 rounded-sm border px-1.5 py-0.5 font-mono text-[10px]";
+  badge.className = "sc-pill shrink-0";
   badge.textContent = entry.kind;
 
   link.append(left, badge);
@@ -82,7 +81,7 @@ function initQuickSearch() {
     if (matches.length === 0) {
       const empty = document.createElement("p");
       empty.className = "text-muted-foreground px-3 py-8 text-center text-sm";
-      empty.textContent = "Không tìm thấy mục phù hợp. Thử từ khóa khác như Nucadamia, CR01, speech-vo.";
+      empty.textContent = "Không tìm thấy mục phù hợp. Thử gõ Nucadamia, CR01 hoặc speech-vo.";
       resultsEl.append(empty);
       return;
     }

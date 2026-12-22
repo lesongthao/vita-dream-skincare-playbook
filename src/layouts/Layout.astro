@@ -1,7 +1,8 @@
 ---
 /**
- * Khung layout HTML chuẩn phỏng theo cấu trúc khả năng tiếp cận (accessibility) của
- * `satnaing/astro-paper` (MIT): skip-link, semantic landmarks, OG metadata và font tự host.
+ * Khung layout chuẩn SentinelCity AI v3.2:
+ * - Mặc định mở chế độ Tối (data-theme="dark") mỗi lần tải/reload (dọn sạch key lưu trữ cũ).
+ * - Nạp Plus Jakarta Sans, Inter và Be Vietnam Pro để hiển thị tiếng Việt sắc nét và số 0 mở.
  */
 import "@/styles/global.css";
 import { SITE_CONFIG } from "@/config";
@@ -15,12 +16,14 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  isPortalHome?: boolean;
 }
 
 const {
   title = SITE_CONFIG.title,
   description = SITE_CONFIG.description,
   ogImage = withBase("assets/romand/anchors/lineup_renewed_35g.jpg"),
+  isPortalHome = false,
 } = Astro.props;
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -28,7 +31,7 @@ const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
 ---
 
 <!doctype html>
-<html lang={SITE_CONFIG.lang}>
+<html lang={SITE_CONFIG.lang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,7 +40,14 @@ const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE_CONFIG.author} />
-    <meta name="theme-color" content="#FAF8F5" />
+    <meta name="theme-color" content="#120c2c" id="meta-theme-color" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap&subset=vietnamese"
+      rel="stylesheet"
+    />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_CONFIG.title} />
@@ -46,9 +56,19 @@ const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
     <meta property="og:image" content={ogImageUrl} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 
+    <script is:inline>
+      try {
+        localStorage.removeItem("theme");
+        localStorage.removeItem("sc-theme");
+        sessionStorage.removeItem("theme");
+        sessionStorage.removeItem("sc-theme");
+      } catch (_err) {}
+      document.documentElement.setAttribute("data-theme", "dark");
+    </script>
+
     <slot name="head" />
   </head>
-  <body class="bg-background text-foreground flex min-h-svh flex-col">
+  <body class:list={["flex min-h-svh flex-col", isPortalHome && "is-portal-home"]}>
     <Header />
     <main id="main-content" class="flex-1">
       <slot />

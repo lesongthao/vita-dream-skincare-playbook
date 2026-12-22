@@ -1,6 +1,6 @@
 /**
- * Ngăn hiển thị chi tiết node đang chọn trên trang `/workflow/`
- * (hiển thị loại node, cấu hình, sources/fields/over, refs, cạnh nối và prompt đầy đủ).
+ * Ngăn hiển thị chi tiết bước đang chọn trên trang `/workflow/`
+ * (loại bước, cấu hình, nguồn/trường/vòng lặp, tham chiếu, liên kết và câu lệnh đầy đủ).
  */
 
 import type { WorkflowEdge, WorkflowNode, WorkflowSpec } from "@/utils/loadPlaybookData";
@@ -8,17 +8,17 @@ import { findStageForNode, getTypeMeta, type StageDef } from "@/scripts/workflow
 
 function appendKvRow(dl: HTMLElement, key: string, value: string) {
   const dt = document.createElement("dt");
-  dt.className = "text-muted-foreground text-[11px] font-medium";
+  dt.className = "text-muted-foreground text-xs font-medium";
   dt.textContent = key;
   const dd = document.createElement("dd");
-  dd.className = "text-foreground font-mono text-xs break-all";
+  dd.className = "sc-code text-foreground text-xs font-semibold break-all";
   dd.textContent = value;
   dl.append(dt, dd);
 }
 
 function createSectionTitle(text: string): HTMLElement {
   const h = document.createElement("h4");
-  h.className = "hairline-label border-border mt-5 border-t pt-4 pb-2";
+  h.className = "border-border text-foreground mt-4 border-t pt-3.5 pb-2 text-xs font-bold";
   h.textContent = text;
   return h;
 }
@@ -26,25 +26,24 @@ function createSectionTitle(text: string): HTMLElement {
 function extractConfigRows(node: WorkflowNode): Array<[string, string]> {
   const cfg = node.config ?? {};
   const rows: Array<[string, string]> = [];
-  if (node.parentId) rows.push(["parentId", node.parentId]);
-  if (typeof cfg.aspectRatio === "string") rows.push(["aspectRatio", cfg.aspectRatio]);
-  if (typeof cfg.durationSeconds === "number") rows.push(["durationSeconds", `${cfg.durationSeconds}s`]);
-  if (typeof cfg.count === "number") rows.push(["count", String(cfg.count)]);
-  if (typeof cfg.op === "string") rows.push(["condition", `${cfg.op} == "${String(cfg.value ?? "")}"`]);
-  if (typeof cfg.ref === "string") rows.push(["ref", cfg.ref]);
-  if (typeof cfg.maxRetries === "number") rows.push(["maxRetries", String(cfg.maxRetries)]);
-  if (typeof cfg.max_auto_retries === "number") rows.push(["max_auto_retries", String(cfg.max_auto_retries)]);
+  if (node.parentId) rows.push(["Thuộc vòng lặp", node.parentId]);
+  if (typeof cfg.aspectRatio === "string") rows.push(["Tỷ lệ khung", cfg.aspectRatio]);
+  if (typeof cfg.durationSeconds === "number") rows.push(["Thời lượng", `${cfg.durationSeconds} giây`]);
+  if (typeof cfg.count === "number") rows.push(["Số lượng tạo", String(cfg.count)]);
+  if (typeof cfg.op === "string") rows.push(["Điều kiện", `${cfg.op} == "${String(cfg.value ?? "")}"`]);
+  if (typeof cfg.ref === "string") rows.push(["Biến đối chiếu", cfg.ref]);
+  if (typeof cfg.instructions === "string") rows.push(["Chỉ dẫn giọng", cfg.instructions]);
   return rows;
 }
 
 function appendConfigCollections(container: HTMLElement, cfg: Record<string, unknown>) {
   if (Array.isArray(cfg.sources) && cfg.sources.length > 0) {
-    container.append(createSectionTitle("Nguồn ảnh / tài liệu đầu vào"));
+    container.append(createSectionTitle("Nguồn tệp đầu vào"));
     const ul = document.createElement("ul");
     ul.className = "space-y-1.5 text-xs leading-relaxed";
     for (const src of cfg.sources) {
       const li = document.createElement("li");
-      li.className = "border-border bg-surface-subtle rounded-sm border px-2.5 py-1.5 font-mono text-[11px] break-words";
+      li.className = "sc-panel-inset sc-code px-2.5 py-1.5 text-[11px] break-words";
       li.textContent = String(src);
       ul.append(li);
     }
@@ -52,15 +51,15 @@ function appendConfigCollections(container: HTMLElement, cfg: Record<string, unk
   }
 
   if (Array.isArray(cfg.fields) && cfg.fields.length > 0) {
-    container.append(createSectionTitle("Trường dữ liệu brief"));
+    container.append(createSectionTitle("5 trường biểu mẫu đầu vào"));
     const ul = document.createElement("ul");
     ul.className = "space-y-2 text-xs";
     for (const item of cfg.fields as Array<{ key?: string; question?: string; required?: boolean }>) {
       const li = document.createElement("li");
-      li.className = "border-border bg-surface-subtle rounded-sm border p-2.5";
+      li.className = "sc-panel-inset p-2.5";
       const k = document.createElement("div");
-      k.className = "font-mono text-[11px] font-semibold";
-      k.textContent = `${item.key ?? ""}${item.required ? " *" : ""}`;
+      k.className = "sc-code text-foreground text-[11px] font-bold";
+      k.textContent = `${item.key ?? ""}${item.required ? " (bắt buộc)" : ""}`;
       const q = document.createElement("div");
       q.className = "text-muted-foreground mt-0.5 leading-relaxed";
       q.textContent = item.question ?? "";
@@ -71,12 +70,12 @@ function appendConfigCollections(container: HTMLElement, cfg: Record<string, unk
   }
 
   if (Array.isArray(cfg.over) && cfg.over.length > 0) {
-    container.append(createSectionTitle("Danh sách lặp (foreach.over)"));
+    container.append(createSectionTitle("Danh sách phần tử lặp"));
     const ul = document.createElement("ul");
     ul.className = "list-disc space-y-1 pl-4 text-xs leading-relaxed";
     for (const item of cfg.over) {
       const li = document.createElement("li");
-      li.textContent = String(item);
+      li.textContent = String(item).replace(/\s*\u00b7\s*/g, " - ");
       ul.append(li);
     }
     container.append(ul);
@@ -92,7 +91,7 @@ function appendEdgeList(
 ) {
   const incoming = edges.filter((e) => e.target === currentId);
   const outgoing = edges.filter((e) => e.source === currentId);
-  container.append(createSectionTitle(`Liên kết (vào ${incoming.length} · ra ${outgoing.length})`));
+  container.append(createSectionTitle(`Liên kết đồ thị (vào ${incoming.length}, ra ${outgoing.length})`));
 
   const wrap = document.createElement("div");
   wrap.className = "space-y-1.5";
@@ -103,22 +102,23 @@ function appendEdgeList(
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className =
-      "border-border hover:border-accent flex w-full items-center justify-between gap-2 rounded-sm border bg-surface px-2.5 py-1.5 text-left text-xs transition-colors";
+      "sc-panel-inset hover:border-accent flex w-full items-center justify-between gap-2 px-2.5 py-2 text-left text-xs transition-colors";
 
     const labelSpan = document.createElement("span");
-    labelSpan.className = "truncate";
-    labelSpan.textContent = `${isIn ? "←" : "→"} ${peer?.label ?? peerId}`;
+    labelSpan.className = "text-foreground font-medium";
+    const cleanPeer = (peer?.label ?? peerId).replace(/\s*\u00b7\s*/g, ": ");
+    labelSpan.textContent = `${isIn ? "Nhận từ: " : "Chuyển tới: "}${cleanPeer}`;
 
     const portBadge = document.createElement("span");
     if (e.port === "then") {
-      portBadge.className = "text-pass bg-pass-bg shrink-0 rounded-sm px-1.5 py-0.5 font-mono text-[10px] font-semibold";
-      portBadge.textContent = "then";
+      portBadge.className = "sc-pill sc-pill-pass shrink-0";
+      portBadge.textContent = "nhánh đạt";
     } else if (e.port === "else") {
-      portBadge.className = "text-fail bg-fail-bg shrink-0 rounded-sm px-1.5 py-0.5 font-mono text-[10px] font-semibold";
-      portBadge.textContent = "else";
+      portBadge.className = "sc-pill sc-pill-fail shrink-0";
+      portBadge.textContent = "nhánh chặn";
     } else {
-      portBadge.className = "text-muted-foreground shrink-0 font-mono text-[10px]";
-      portBadge.textContent = isIn ? "in" : "out";
+      portBadge.className = "text-muted-foreground sc-code shrink-0 text-[10.5px]";
+      portBadge.textContent = isIn ? "đầu vào" : "đầu ra";
     }
 
     btn.append(labelSpan, portBadge);
@@ -149,28 +149,24 @@ export function renderNodeInspector(
   badges.className = "flex flex-wrap items-center gap-2";
 
   const typeBadge = document.createElement("span");
-  typeBadge.className = "rounded-sm border px-2 py-0.5 font-mono text-[10px] font-semibold";
-  typeBadge.style.backgroundColor = meta.badgeBg;
-  typeBadge.style.color = meta.badgeText;
-  typeBadge.style.borderColor = `${meta.border}55`;
+  typeBadge.className = "sc-pill sc-pill-info";
   typeBadge.textContent = meta.short;
   badges.append(typeBadge);
 
   if (stage) {
     const stageBadge = document.createElement("span");
-    stageBadge.className =
-      "border-border bg-surface-subtle text-muted-foreground rounded-sm border px-2 py-0.5 text-[10px] font-medium";
+    stageBadge.className = "sc-pill";
     stageBadge.textContent = stage.shortLabel;
     badges.append(stageBadge);
   }
 
   const title = document.createElement("h3");
-  title.className = "font-display text-foreground text-2xl font-semibold leading-snug";
-  title.textContent = node.label;
+  title.className = "sc-display text-foreground m-0 text-lg font-extrabold leading-snug";
+  title.textContent = node.label.replace(/\s*\u00b7\s*/g, ": ");
 
   const idText = document.createElement("p");
-  idText.className = "text-muted-foreground font-mono text-xs";
-  idText.textContent = `id: ${node.id}`;
+  idText.className = "sc-code text-muted-foreground m-0 text-xs";
+  idText.textContent = `Mã bước: ${node.id}`;
 
   header.append(badges, title, idText);
   container.append(header);
@@ -179,7 +175,7 @@ export function renderNodeInspector(
   if (metaRows.length > 0) {
     container.append(createSectionTitle("Thông số cấu hình"));
     const dl = document.createElement("dl");
-    dl.className = "grid grid-cols-[120px_1fr] gap-x-3 gap-y-2";
+    dl.className = "grid grid-cols-[118px_1fr] gap-x-3 gap-y-2";
     for (const [k, v] of metaRows) appendKvRow(dl, k, v);
     container.append(dl);
   }
@@ -187,7 +183,7 @@ export function renderNodeInspector(
   appendConfigCollections(container, cfg);
 
   if (Array.isArray(cfg.refs) && cfg.refs.length > 0) {
-    container.append(createSectionTitle(`Tham chiếu refs (${cfg.refs.length})`));
+    container.append(createSectionTitle(`Tham chiếu đầu vào (${cfg.refs.length})`));
     const wrap = document.createElement("div");
     wrap.className = "flex flex-col gap-1.5";
     for (const r of cfg.refs as Array<{ ref?: string; role?: string; caption?: string }>) {
@@ -195,15 +191,17 @@ export function renderNodeInspector(
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className =
-        "border-border hover:border-accent hover:text-accent bg-surface rounded-sm border px-2.5 py-2 text-left text-xs transition-colors";
+        "sc-panel-inset hover:border-accent px-2.5 py-2 text-left text-xs transition-colors";
       const top = document.createElement("div");
-      top.className = "font-mono text-[11px] font-medium";
-      top.textContent = refId;
+      top.className = "sc-code text-foreground text-[11px] font-bold";
+      top.textContent = `${r.ref ?? ""} (${r.role ?? "Reference"})`;
       const cap = document.createElement("div");
-      cap.className = "text-muted-foreground mt-0.5 text-[11px]";
-      cap.textContent = r.caption ?? r.role ?? "";
+      cap.className = "text-muted-foreground mt-0.5 leading-snug";
+      cap.textContent = r.caption ?? "";
       btn.append(top, cap);
-      btn.addEventListener("click", () => onJumpToNode(refId));
+      if (nodesMap.has(refId)) {
+        btn.addEventListener("click", () => onJumpToNode(refId));
+      }
       wrap.append(btn);
     }
     container.append(wrap);
@@ -212,19 +210,11 @@ export function renderNodeInspector(
   appendEdgeList(container, spec.workflow.graph.edges, node.id, nodesMap, onJumpToNode);
 
   if (typeof cfg.prompt === "string" && cfg.prompt.trim().length > 0) {
-    container.append(createSectionTitle("Prompt đặc tả"));
-    const pre = document.createElement("div");
+    container.append(createSectionTitle("Câu lệnh chi tiết (prompt)"));
+    const pre = document.createElement("pre");
     pre.className =
-      "border-border bg-surface-subtle text-foreground rounded-sm border p-3 text-xs leading-relaxed whitespace-pre-wrap";
+      "sc-panel-inset text-foreground m-0 p-3 text-xs leading-relaxed whitespace-pre-wrap break-words";
     pre.textContent = cfg.prompt;
     container.append(pre);
-  }
-
-  if (typeof cfg.instructions === "string" && cfg.instructions.trim().length > 0) {
-    container.append(createSectionTitle("Chỉ dẫn giọng đọc"));
-    const p = document.createElement("p");
-    p.className = "text-muted-foreground text-xs leading-relaxed";
-    p.textContent = cfg.instructions;
-    container.append(p);
   }
 }

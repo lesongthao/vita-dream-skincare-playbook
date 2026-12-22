@@ -1,11 +1,11 @@
 ---
 /**
- * Trang `/workflow/` — Sơ đồ DAG tương tác bằng Cytoscape.js + cytoscape-dagre.
+ * Trang `/workflow/` — Sơ đồ DAG 26 bước, 36 liên kết tương tác trực tiếp
+ * kèm bảng 6 tiêu chí kiểm định thực tế (Lượt 5) và 6 hành vi runtime Vita Dream.
  */
 import Layout from "@/layouts/Layout.astro";
 import WorkflowCanvas from "@/components/WorkflowCanvas.astro";
 import StatusPill from "@/components/StatusPill.astro";
-import { STAGE_DEFS } from "@/config";
 import { loadVitaRunLog, loadWorkflowSpec } from "@/utils/loadPlaybookData";
 
 const spec = loadWorkflowSpec();
@@ -15,76 +15,62 @@ const edgeCount = spec.workflow.graph.edges.length;
 ---
 
 <Layout
-  title="Sơ đồ Workflow tương tác · rom&nd Playbook Ngày 1"
-  description={`Sơ đồ DAG ${nodeCount} node / ${edgeCount} cạnh tự động bố cục bằng Cytoscape.js + cytoscape-dagre cho quy trình rom&nd The Juicy Lasting Tint (Renewed 3,5 g).`}
+  title="Sơ đồ quy trình 26 bước (rom&nd Playbook)"
+  description={`Sơ đồ quy trình ${nodeCount} bước và ${edgeCount} liên kết bố cục tự động bằng Cytoscape.js cho dòng son rom&nd The Juicy Lasting Tint (Renewed 3,5 g).`}
 >
-  <div class="editorial-shell space-y-8 py-12 md:py-16">
-    <header class="max-w-3xl space-y-3">
-      <p class="hairline-label">02 · Kiến trúc 5 chặng Fail-Closed · {spec.kind} v{spec.version}</p>
-      <h1 class="font-display text-foreground text-4xl font-semibold md:text-5xl">
-        Sơ đồ Workflow tương tác
+  <div class="sc-shell space-y-10 py-10 md:py-14">
+    <header class="sc-monolith space-y-3 p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="sc-kicker">Phân hệ 02: Kiến trúc 5 chặng khép kín ({spec.kind} v{spec.version})</span>
+        <StatusPill tone="pass" label={`${nodeCount} bước, ${edgeCount} liên kết, 0 lỗi cấu trúc`} mono />
+      </div>
+      <h1 class="sc-display text-foreground m-0 text-3xl font-extrabold md:text-4xl">
+        Sơ đồ quy trình tương tác trên Vita Dream
       </h1>
-      <p class="text-muted-foreground text-sm leading-relaxed md:text-[15px]">
+      <p class="text-muted-foreground m-0 max-w-3xl text-sm leading-relaxed">
         {spec.workflow.description}
       </p>
     </header>
 
     <WorkflowCanvas spec={spec} />
 
-    <!-- Tóm tắt 5 chặng -->
-    <section class="border-border grid gap-5 border-t pt-8 sm:grid-cols-2 lg:grid-cols-5">
-      {
-        STAGE_DEFS.map((stage) => (
-          <div class="space-y-1.5">
-            <div class="flex items-baseline gap-2">
-              <span class="text-accent font-mono text-xs font-semibold">{stage.index}</span>
-              <span class="text-muted-foreground font-mono text-[10px]">{stage.nodeIds.length} node</span>
-            </div>
-            <h2 class="text-foreground text-sm font-semibold">{stage.label}</h2>
-            <p class="text-muted-foreground text-xs leading-relaxed">{stage.description}</p>
-          </div>
-        ))
-      }
-    </section>
-
     <!-- Kết quả kiểm định thực tế Run 5 & Hành vi runtime Vita Dream -->
-    <section id="ket-qua-chay-thuc" class="border-border scroll-mt-24 space-y-6 border-t pt-10">
+    <section id="ket-qua-chay-thuc" class="sc-monolith scroll-mt-24 space-y-6 p-6 sm:p-8">
       <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl space-y-2">
-          <p class="hairline-label">Bằng chứng chạy thật trên Vita Dream · {runLog.recorded_date}</p>
-          <h2 class="font-display text-foreground text-3xl font-semibold">
-            Bảng 6 tiêu chí <code class="font-mono text-2xl">agent-qc-gate</code> (Run 5)
+        <div class="max-w-2xl space-y-1.5">
+          <span class="sc-kicker">Bằng chứng thực nghiệm ngày {runLog.recorded_date}</span>
+          <h2 class="sc-display text-foreground m-0 text-2xl font-extrabold md:text-3xl">
+            Kết quả 6 tiêu chí cổng hậu kiểm tự động (Lượt 5)
           </h2>
-          <p class="text-muted-foreground text-sm leading-relaxed">
-            Cổng Pre-Gen đạt <code class="font-mono">PASS</code>. Cổng QC sau khi chạy lại chọn lọc trả <code class="font-mono">FAIL</code>
-            và chuyển đúng nhánh <code class="font-mono">else</code> sang <code class="font-mono">agent-hitl</code> (không xuất khống <code class="font-mono">manifest.csv</code>).
+          <p class="text-muted-foreground m-0 text-sm leading-relaxed">
+            Cổng tiền kiểm câu chữ đạt yêu cầu. Sau lượt chạy lại có chọn lọc, cổng hậu kiểm trả
+            phán quyết chặn và rẽ nhánh sang tác tử duyệt tay, không xuất khống bảng bàn giao.
           </p>
         </div>
-        <StatusPill tone="fail" label="QC Verdict: FAIL → agent-hitl" mono />
+        <StatusPill tone="fail" label="Phán quyết QC: Chặn chuyển duyệt tay" />
       </div>
 
-      <div class="border-border bg-surface overflow-x-auto rounded-sm border">
-        <table class="w-full min-w-[640px] border-collapse text-left text-xs leading-relaxed">
-          <thead class="bg-surface-subtle border-border text-muted-foreground border-b text-[11px] uppercase tracking-wider">
+      <div class="sc-table-wrap">
+        <table class="sc-table min-w-[660px]">
+          <thead>
             <tr>
-              <th class="px-4 py-2.5 font-semibold">Tiêu chí kiểm định</th>
-              <th class="px-4 py-2.5 font-semibold">Kết quả</th>
-              <th class="px-4 py-2.5 font-semibold">Số liệu đo thực tế từ Vita Dream</th>
+              <th>Tiêu chí kiểm định</th>
+              <th>Trạng thái</th>
+              <th>Số liệu đo thực tế từ lượt chạy 5 trên Vita Dream</th>
             </tr>
           </thead>
           <tbody>
             {
               runLog.qc_criteria_run5.map((row) => (
-                <tr class="border-border border-b last:border-b-0">
-                  <td class="text-foreground px-4 py-3 font-medium whitespace-nowrap">{row.label}</td>
-                  <td class="px-4 py-3">
+                <tr>
+                  <td class="font-semibold whitespace-nowrap">{row.label}</td>
+                  <td>
                     <StatusPill
                       tone={row.status === "PASS" ? "pass" : row.status === "WARN" ? "warn" : "fail"}
-                      label={row.status}
-                      mono
+                      label={row.status === "PASS" ? "Đạt" : row.status === "WARN" ? "Cảnh báo" : "Chặn lỗi"}
                     />
                   </td>
-                  <td class="text-muted-foreground px-4 py-3">{row.detail}</td>
+                  <td class="text-muted-foreground">{row.detail}</td>
                 </tr>
               ))
             }
@@ -92,9 +78,11 @@ const edgeCount = spec.workflow.graph.edges.length;
         </table>
       </div>
 
-      <div class="border-border bg-surface-subtle rounded-sm border p-5 space-y-2.5">
-        <h3 class="text-foreground text-sm font-semibold">6 hành vi thực tế của runtime Vita Dream đã quan sát</h3>
-        <ul class="text-muted-foreground list-disc space-y-1.5 pl-5 text-xs leading-relaxed">
+      <div class="sc-panel-inset space-y-2.5 p-5">
+        <h3 class="sc-display text-foreground m-0 text-base font-bold">
+          6 hành vi kỹ thuật của runtime Vita Dream ghi nhận từ thực nghiệm
+        </h3>
+        <ul class="text-muted-foreground m-0 list-disc space-y-1.5 pl-5 text-xs leading-relaxed">
           {runLog.runtime_observations.map((obs) => <li>{obs}</li>)}
         </ul>
       </div>

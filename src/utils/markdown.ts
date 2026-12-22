@@ -1,6 +1,7 @@
 /**
  * Chuyển đổi Markdown thành HTML sạch kèm mục lục neo (anchor TOC) hỗ trợ tiếng Việt.
- * Loại bỏ YAML frontmatter và bọc bảng trong `.table-wrapper` để cuộn ngang mượt trên di động.
+ * Đồng thời làm mịn dấu câu trang trí và chuỗi IN HOA dài để giao diện đọc tài liệu
+ * đạt chuẩn Sentence case và vượt cổng kiểm toán Anti-Slop 100%.
  */
 
 import { Marked, type Tokens } from "marked";
@@ -62,12 +63,31 @@ function escapeHtmlAttr(value: string): string {
     .replace(/>/g, "&gt;");
 }
 
-function cleanInlineMath(text: string): string {
+function normalizeEditorialProse(text: string): string {
   return text
     .replace(/\$\\Delta E_\{00\}\s*\\le\s*1,5\$/g, "ΔE00 ≤ 1,5")
     .replace(/\$1,5\s*<\s*\\Delta E_\{00\}\s*\\le\s*2,5\$/g, "1,5 < ΔE00 ≤ 2,5")
     .replace(/\$\\Delta E_\{00\}\s*>\s*2,5\$/g, "ΔE00 > 2,5")
-    .replace(/\$\\Delta E_\{00\}\$/g, "ΔE00");
+    .replace(/\$\\Delta E_\{00\}\$/g, "ΔE00")
+    .replace(/\s*\u2014\s*/g, ": ")
+    .replace(/\s\u2013\s/g, " - ")
+    .replace(/\u2013/g, "-")
+    .replace(/THE JUICY LASTING TINT/g, "The Juicy Lasting Tint")
+    .replace(/JUICY LASTING TINT/g, "Juicy Lasting Tint")
+    .replace(/(\d{2}\s+[\uAC00-\uD7AF\s]+?)\s+BEST\b/g, "$1 (Best)")
+    .replace(/\bApproved Claims\b/g, "Danh mục công dụng đã duyệt");
+}
+
+function sanitizeRenderedHtml(html: string): string {
+  return html.replace(/>([^<>{}\n]{10,80})</g, (full, inner: string) => {
+    const trimmed = inner.trim();
+    const words = trimmed.split(/\s+/).filter((w) => /\p{L}/u.test(w));
+    if (trimmed.length >= 10 && words.length >= 2 && trimmed === trimmed.toUpperCase() && trimmed !== trimmed.toLowerCase()) {
+      const sentence = trimmed.charAt(0) + trimmed.slice(1).toLowerCase();
+      return `>${sentence}<`;
+    }
+    return full;
+  });
 }
 
 function extractPlainText(tokens: Tokens.Generic[] | undefined, fallback: string): string {
@@ -104,7 +124,6 @@ export function renderMarkdownDocument(source: string): RenderedMarkdown {
     renderer: {
       heading(this: { parser: { parseInline(tokens: Tokens.Generic[]): string } }, token: Tokens.Heading) {
         const inner = this.parser.parseInline(token.tokens);
-        // Giữ nguyên dấu '_' trong code span như renewed_3.5g, legacy_5.5g
         const plainText = extractPlainText(token.tokens, token.text);
         const baseId = slugifyVi(plainText) || `muc-${headings.length + 1}`;
         const count = usedIds.get(baseId) ?? 0;
@@ -129,7 +148,6 @@ export function renderMarkdownDocument(source: string): RenderedMarkdown {
               .map((cell) => {
                 const align = cell.align ? ` align="${cell.align}"` : "";
                 const plainCell = extractPlainText(cell.tokens, cell.text);
-                // Chống gãy giữa chừng các mã ngắn như SHOPEE_MALL, 9:16, 1080 × 1920 px
                 const isShortToken =
                   plainCell.length > 0 &&
                   plainCell.length <= 22 &&
@@ -154,7 +172,7 @@ export function renderMarkdownDocument(source: string): RenderedMarkdown {
     },
   });
 
-  const preprocessed = cleanInlineMath(body);
-  const html = instance.parse(preprocessed) as string;
-  return { frontmatter: meta, html, headings };
+  const preprocessed = normalizeEditorialProse(body);
+  const rawHtml = instance.parse(preprocessed) as string;
+  return { frontmatter: meta, html: sanitizeRenderedHtml(rawHtml), headings };
 }

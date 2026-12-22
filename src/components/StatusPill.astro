@@ -1,31 +1,33 @@
 ---
-export type PillTone = "pass" | "warn" | "fail" | "pending" | "neutral";
+export type PillTone = "pass" | "warn" | "fail" | "pending" | "info" | "neutral";
 
 interface Props {
   tone?: PillTone;
   label: string;
   mono?: boolean;
+  dot?: boolean;
   class?: string;
 }
 
-const { tone = "neutral", label, mono = false, class: className = "" } = Astro.props;
+const {
+  tone = "neutral",
+  label,
+  mono = false,
+  dot = true,
+  class: className = "",
+} = Astro.props;
 
-const toneClasses: Record<PillTone, string> = {
-  pass: "bg-pass-bg text-pass border-pass/25",
-  warn: "bg-warn-bg text-warn border-warn/25",
-  fail: "bg-fail-bg text-fail border-fail/25",
-  pending: "bg-surface-subtle text-muted-foreground border-border-strong",
-  neutral: "bg-surface text-foreground border-border",
+const toneMap: Record<PillTone, string> = {
+  pass: "sc-pill-pass",
+  warn: "sc-pill-warn",
+  fail: "sc-pill-fail",
+  pending: "sc-pill-pending",
+  info: "sc-pill-info",
+  neutral: "",
 };
 ---
 
-<span
-  class:list={[
-    "inline-flex items-center gap-1.5 rounded-sm border px-2 py-0.5 text-[11px] leading-snug font-medium whitespace-nowrap",
-    mono && "font-mono tracking-tight",
-    toneClasses[tone],
-    className,
-  ]}
->
-  {label}
+<span class:list={["sc-pill whitespace-nowrap", toneMap[tone], mono && "sc-num", className]}>
+  {dot && <span class="sc-pill-dot" aria-hidden="true"></span>}
+  <span>{label}</span>
 </span>

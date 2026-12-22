@@ -1,9 +1,11 @@
 ---
 /**
  * Thành phần Rà tuân thủ (Compliance Linter) chạy trực tiếp trên trình duyệt
- * theo 16 quy tắc `compliance_rules.json`.
+ * theo 16 quy tắc `compliance_rules.json` (Luật Quảng cáo 75/2025/QH15).
  */
+import BrandEmblems from "@/components/BrandEmblems.astro";
 import type { ComplianceRulesPayload, VoScript } from "@/utils/loadPlaybookData";
+import { toSafeJsonScript } from "@/utils/safeJson";
 
 interface Props {
   rulesPayload: ComplianceRulesPayload;
@@ -12,131 +14,128 @@ interface Props {
 
 const { rulesPayload, voScripts } = Astro.props;
 const defaultVo = voScripts.find((v) => v.id === "VO_RISKY_DEMO") ?? voScripts[0];
+
+function friendlyVoLabel(vo: VoScript, idx: number): string {
+  if (vo.id.includes("RISKY")) return "Mẫu vi phạm để thử chặn";
+  return `Kịch bản giọng đọc chuẩn ${idx + 1}`;
+}
 ---
 
-<section id="compliance-linter" class="space-y-6">
-  <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-    <div>
-      <p class="hairline-label">Công cụ 01 · Pre-Gen Compliance Gate</p>
-      <h2 class="font-display text-foreground mt-1 text-3xl font-semibold">
-        Rà tuân thủ câu chữ &amp; kịch bản VO
+<section id="compliance-linter" class="sc-monolith space-y-6 p-5 sm:p-7">
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div class="space-y-1.5">
+      <span class="sc-kicker">Công cụ 01: Cổng tiền kiểm câu chữ và giọng đọc</span>
+      <h2 class="sc-display text-foreground m-0 text-2xl font-extrabold md:text-3xl">
+        Rà tự động {rulesPayload.rules.length} quy tắc pháp lý quảng cáo mỹ phẩm
       </h2>
-      <p class="text-muted-foreground mt-1 max-w-2xl text-sm leading-relaxed">
-        Đối chiếu song song mẫu regex tiếng Việt có dấu và không dấu (<code>đ→d</code>) theo{" "}
-        <strong>{rulesPayload.rules.length} quy tắc</strong> bám sát Luật QC{" "}
-        <code>75/2025/QH15</code>, NĐ <code>38/2021</code>, NĐ <code>181/2013</code>,
-        TT <code>06/2011/TT-BYT</code>.
+      <p class="text-muted-foreground m-0 max-w-2xl text-sm leading-relaxed">
+        Đối chiếu song song biểu thức tiếng Việt có dấu và không dấu (<code class="sc-code">đ sang d</code>)
+        bám sát Luật Quảng cáo <code class="sc-code">75/2025/QH15</code>, Nghị định{" "}
+        <code class="sc-code">38/2021/NĐ-CP</code>, Nghị định <code class="sc-code">181/2013/NĐ-CP</code>{" "}
+        và Thông tư <code class="sc-code">06/2011/TT-BYT</code>.
       </p>
     </div>
 
     <div class="flex flex-wrap gap-2">
       {
-        voScripts.map((vo) => (
+        voScripts.map((vo, idx) => (
           <button
             type="button"
             data-load-vo={vo.id}
             class:list={[
-              "rounded-sm border px-2.5 py-1.5 font-mono text-[11px] font-medium transition-colors",
-              vo.expected_status === "PASS"
-                ? "border-pass/30 bg-pass-bg/60 text-pass hover:bg-pass-bg"
-                : "border-fail/30 bg-fail-bg/60 text-fail hover:bg-fail-bg",
+              "sc-btn sc-btn-sm",
+              vo.expected_status !== "PASS" && "sc-btn-primary",
             ]}
           >
-            Nạp {vo.id}
+            <BrandEmblems name={vo.expected_status === "PASS" ? "check" : "shield"} size={14} />
+            <span>{friendlyVoLabel(vo, idx)}</span>
           </button>
         ))
       }
-      <button
-        type="button"
-        id="linter-clear-btn"
-        class="border-border bg-surface text-muted-foreground hover:text-foreground rounded-sm border px-2.5 py-1.5 text-xs"
-      >
-        Xóa trắng
+      <button type="button" id="linter-clear-btn" class="sc-btn sc-btn-sm">
+        <span>Xóa nội dung</span>
       </button>
     </div>
   </div>
 
   <div class="grid gap-5 lg:grid-cols-2">
-    <!-- Cột nhập liệu + xem trước tô sáng -->
+    <!-- Cột trái: Ô soạn thảo & Khung xem trước tô sáng -->
     <div class="space-y-4">
-      <div class="border-border bg-surface rounded-sm border p-4">
-        <label for="linter-input" class="hairline-label mb-2 block">
-          Nhập hook / caption / kịch bản VO cần tiền kiểm
+      <div class="sc-panel-inset space-y-2 p-4">
+        <label for="linter-input" class="text-foreground block text-xs font-bold">
+          Nhập tiêu đề, nội dung bài đăng hoặc lời thoại cần kiểm tra
         </label>
         <textarea
           id="linter-input"
           rows="6"
-          class="border-border bg-background text-foreground focus:border-accent w-full rounded-sm border p-3 text-sm leading-relaxed focus:outline-none"
+          class="sc-textarea leading-relaxed"
           placeholder="Nhập nội dung quảng cáo tiếng Việt (có dấu hoặc không dấu)..."
         >{defaultVo?.script ?? ""}</textarea>
       </div>
 
-      <div class="border-border bg-surface rounded-sm border p-4">
-        <div class="mb-2 flex items-center justify-between gap-2">
-          <span class="hairline-label">Bản xem trước tô sáng đoạn vi phạm</span>
-          <span class="text-muted-foreground text-[11px]">Đỏ: BLOCK · Hổ phách: WARN</span>
+      <div class="sc-panel-inset space-y-2 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-foreground font-bold">Bản xem trước vị trí cụm từ rủi ro</span>
+          <span class="text-muted-foreground">Đỏ: Chặn cứng, Vàng: Cảnh báo sửa</span>
         </div>
         <div
           id="linter-preview"
-          class="bg-surface-subtle/60 border-border min-h-[112px] rounded-sm border p-3 text-sm leading-7"
+          class="border-border bg-surface min-h-[116px] rounded-lg border p-3.5 text-sm leading-7"
         ></div>
       </div>
     </div>
 
-    <!-- Cột kết luận + danh sách phát hiện -->
-    <div class="border-border bg-surface flex flex-col rounded-sm border p-4">
+    <!-- Cột phải: Kết luận cổng & Danh sách thẻ hướng dẫn sửa -->
+    <div class="sc-panel-inset flex flex-col p-4">
       <div class="border-border flex flex-wrap items-center justify-between gap-2 border-b pb-3">
-        <div class="flex items-center gap-2.5">
-          <span id="linter-verdict-badge" class="inline-flex items-center rounded-sm border px-2.5 py-0.5 font-mono text-xs font-semibold">
-            —
-          </span>
-          <span id="linter-verdict-stats" class="text-muted-foreground font-mono text-xs tabular-nums"></span>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="linter-verdict-badge" class="sc-pill">Đang rà soát</span>
+          <span id="linter-verdict-stats" class="sc-num text-muted-foreground text-xs font-semibold"></span>
         </div>
-        <code id="linter-verdict-token" class="text-muted-foreground text-[11px] break-all"></code>
+        <code id="linter-verdict-token" class="sc-code text-muted-foreground text-[11px] break-all"></code>
       </div>
 
-      <div id="linter-findings" class="mt-3 max-h-[380px] space-y-2.5 overflow-y-auto pr-1"></div>
+      <div id="linter-findings" class="mt-3.5 flex max-h-[390px] flex-col gap-2.5 overflow-y-auto pr-1"></div>
     </div>
   </div>
 
   <!-- Bảng tra cứu 16 quy tắc -->
-  <details class="border-border bg-surface rounded-sm border">
-    <summary class="cursor-pointer px-4 py-3 text-sm font-medium">
-      Tra cứu đầy đủ {rulesPayload.rules.length} quy tắc tiền kiểm ({rulesPayload.version}) &amp; căn cứ pháp lý
+  <details class="sc-panel-inset overflow-hidden">
+    <summary class="text-foreground cursor-pointer px-4 py-3 text-sm font-bold">
+      Bảng tra cứu đầy đủ {rulesPayload.rules.length} quy tắc tiền kiểm ({rulesPayload.version}) và căn cứ pháp lý
     </summary>
-    <div class="border-border overflow-x-auto border-t">
-      <table class="w-full border-collapse text-left text-xs leading-relaxed">
-        <thead class="bg-surface-subtle text-muted-foreground border-border border-b">
+    <div class="border-border sc-table-wrap rounded-none border-0 border-t">
+      <table class="sc-table min-w-[700px]">
+        <thead>
           <tr>
-            <th class="px-3 py-2 font-semibold whitespace-nowrap">Mã</th>
-            <th class="px-3 py-2 font-semibold whitespace-nowrap">Mức</th>
-            <th class="px-3 py-2 font-semibold">Ví dụ bị chặn</th>
-            <th class="px-3 py-2 font-semibold">Gợi ý viết lại</th>
-            <th class="px-3 py-2 font-semibold">Căn cứ</th>
+            <th>Mã quy tắc</th>
+            <th>Mức xử lý</th>
+            <th>Cụm từ ví dụ bị bắt lỗi</th>
+            <th>Hướng viết lại đúng quy định</th>
+            <th>Căn cứ văn bản</th>
           </tr>
         </thead>
         <tbody>
           {
             rulesPayload.rules.map((rule) => (
-              <tr id={`rule-${rule.id}`} class="border-border border-b scroll-mt-24 last:border-b-0">
-                <td class="px-3 py-2.5 align-top font-mono font-semibold whitespace-nowrap">{rule.id}</td>
-                <td class="px-3 py-2.5 align-top whitespace-nowrap">
+              <tr id={`rule-${rule.id}`} class="scroll-mt-24">
+                <td class="sc-code font-bold whitespace-nowrap">{rule.id}</td>
+                <td class="whitespace-nowrap">
                   <span
                     class:list={[
-                      "rounded-sm border px-1.5 py-0.5 font-mono text-[10px] font-semibold",
-                      rule.severity === "BLOCK"
-                        ? "border-fail/30 bg-fail-bg text-fail"
-                        : "border-warn/30 bg-warn-bg text-warn",
+                      "sc-pill",
+                      rule.severity === "BLOCK" ? "sc-pill-fail" : "sc-pill-warn",
                     ]}
                   >
-                    {rule.severity}
+                    <span class="sc-pill-dot" aria-hidden="true"></span>
+                    <span>{rule.severity === "BLOCK" ? "Chặn cứng" : "Cảnh báo"}</span>
                   </span>
                 </td>
-                <td class="text-muted-foreground px-3 py-2.5 align-top">
-                  “{rule.examples_bad[0] ?? "—"}”
+                <td class="text-muted-foreground">
+                  “{rule.examples_bad[0] ?? "Không có ví dụ"}”
                 </td>
-                <td class="px-3 py-2.5 align-top">{rule.rewrite_guidance}</td>
-                <td class="text-muted-foreground px-3 py-2.5 align-top text-[11px]">{rule.legal_ref}</td>
+                <td>{rule.rewrite_guidance}</td>
+                <td class="text-muted-foreground text-xs">{rule.legal_ref}</td>
               </tr>
             ))
           }
@@ -145,8 +144,8 @@ const defaultVo = voScripts.find((v) => v.id === "VO_RISKY_DEMO") ?? voScripts[0
     </div>
   </details>
 
-  <script type="application/json" id="compliance-rules-data" is:inline set:html={JSON.stringify(rulesPayload.rules)} />
-  <script type="application/json" id="compliance-vos-data" is:inline set:html={JSON.stringify(voScripts)} />
+  <script type="application/json" id="compliance-rules-data" is:inline set:html={toSafeJsonScript(rulesPayload.rules)} />
+  <script type="application/json" id="compliance-vos-data" is:inline set:html={toSafeJsonScript(voScripts)} />
 </section>
 
 <script>

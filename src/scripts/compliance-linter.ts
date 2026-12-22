@@ -1,7 +1,6 @@
 /**
  * Bộ rà soát tuân thủ quảng cáo mỹ phẩm chạy trực tiếp trên trình duyệt.
- * Phỏng theo đúng logic của `scripts/romand_qc/compliance_linter.py`: quét song song
- * mẫu có dấu (`pattern_vi`) và không dấu (`pattern_ascii`) với NFD + `đ/Đ -> d/D`.
+ * Quét song song mẫu có dấu (`pattern_vi`) và không dấu (`pattern_ascii`) với NFD + `đ/Đ -> d/D`.
  */
 
 import type { ComplianceRule, VoScript } from "@/utils/loadPlaybookData";
@@ -150,7 +149,6 @@ function renderHighlightedPreview(container: HTMLElement, text: string, findings
     return;
   }
 
-  // Hợp nhất đoạn chồng lấn, ưu tiên BLOCK hơn WARN
   const nonOverlapping: LintFinding[] = [];
   const sorted = [...findings].sort((a, b) => {
     if (a.severity !== b.severity) return a.severity === "BLOCK" ? -1 : 1;
@@ -170,7 +168,7 @@ function renderHighlightedPreview(container: HTMLElement, text: string, findings
     }
     const mark = document.createElement("mark");
     mark.className = f.severity === "BLOCK" ? "lint-mark-block" : "lint-mark-warn";
-    mark.title = `${f.rule_id} (${f.severity}): ${f.rewrite_guidance}`;
+    mark.title = `${f.rule_id}: ${f.rewrite_guidance}`;
     mark.textContent = text.slice(f.span[0], f.span[1]);
     container.append(mark);
     cursor = f.span[1];
@@ -183,35 +181,33 @@ function renderHighlightedPreview(container: HTMLElement, text: string, findings
 function renderFindingCard(finding: LintFinding): HTMLElement {
   const card = document.createElement("article");
   const isBlock = finding.severity === "BLOCK";
-  card.className = `rounded-sm border p-3.5 ${
-    isBlock ? "border-fail/25 bg-fail-bg/45" : "border-warn/25 bg-warn-bg/45"
-  }`;
+  card.className =
+    "sc-scroll-item bg-surface rounded-lg border p-3.5 " +
+    (isBlock ? "border-fail/45" : "border-warn/45");
 
   const top = document.createElement("div");
   top.className = "flex flex-wrap items-center gap-2";
 
   const badge = document.createElement("span");
-  badge.className = `rounded-sm border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
-    isBlock ? "border-fail/30 bg-fail-bg text-fail" : "border-warn/30 bg-warn-bg text-warn"
-  }`;
-  badge.textContent = `${finding.rule_id} · ${finding.severity}`;
+  badge.className = `sc-pill ${isBlock ? "sc-pill-fail" : "sc-pill-warn"}`;
+  badge.textContent = `${finding.rule_id} (${isBlock ? "Chặn cứng" : "Cảnh báo"})`;
 
   const matched = document.createElement("span");
-  matched.className = "text-foreground text-xs font-semibold";
+  matched.className = "text-foreground text-xs font-bold";
   matched.textContent = `“${finding.matched_text}”`;
 
   const mode = document.createElement("span");
-  mode.className = "text-muted-foreground ml-auto font-mono text-[10px]";
+  mode.className = "text-muted-foreground ml-auto text-[11px] font-medium";
   mode.textContent = finding.match_mode === "ascii" ? "khớp không dấu" : "khớp có dấu";
 
   top.append(badge, matched, mode);
 
   const guide = document.createElement("p");
-  guide.className = "text-foreground/90 mt-2 text-xs leading-relaxed";
+  guide.className = "text-foreground m-0 mt-2 text-xs leading-relaxed";
   guide.textContent = finding.rewrite_guidance;
 
   const legal = document.createElement("p");
-  legal.className = "text-muted-foreground mt-1 text-[11px]";
+  legal.className = "text-muted-foreground m-0 mt-1 text-[11px]";
   legal.textContent = `Căn cứ: ${finding.legal_ref}`;
 
   card.append(top, guide, legal);
@@ -244,18 +240,25 @@ export function initComplianceLinter() {
     const blockCount = result.findings.filter((f) => f.severity === "BLOCK").length;
     const warnCount = result.findings.filter((f) => f.severity !== "BLOCK").length;
 
-    verdictBadge.textContent = result.status;
-    verdictBadge.className =
-      "inline-flex items-center rounded-sm border px-2.5 py-0.5 font-mono text-xs font-semibold " +
-      (result.status === "PASS"
-        ? "border-pass/30 bg-pass-bg text-pass"
+    const labelText =
+      result.status === "PASS"
+        ? "Không phát hiện cụm trong danh sách"
         : result.status === "WARN"
-          ? "border-warn/30 bg-warn-bg text-warn"
-          : "border-fail/30 bg-fail-bg text-fail");
+          ? "Có cảnh báo cần chỉnh"
+          : "Chặn trước khi tạo tài sản";
+
+    verdictBadge.textContent = labelText;
+    verdictBadge.className =
+      "sc-pill " +
+      (result.status === "PASS"
+        ? "sc-pill-pass"
+        : result.status === "WARN"
+          ? "sc-pill-warn"
+          : "sc-pill-fail");
 
     tokenEl.textContent = result.token;
     if (statsEl) {
-      statsEl.textContent = `${blockCount} BLOCK · ${warnCount} WARN`;
+      statsEl.textContent = `${blockCount} lỗi chặn, ${warnCount} cảnh báo`;
     }
 
     renderHighlightedPreview(previewEl, text, result.findings);
@@ -263,9 +266,9 @@ export function initComplianceLinter() {
     findingsEl.innerHTML = "";
     if (result.findings.length === 0) {
       const ok = document.createElement("p");
-      ok.className = "border-pass/25 bg-pass-bg/50 text-pass rounded-sm border px-3.5 py-3 text-xs leading-relaxed";
+      ok.className = "sc-pill-pass m-0 rounded-lg border px-3.5 py-3 text-xs leading-relaxed";
       ok.textContent =
-        "Không phát hiện từ khóa rủi ro trong 16 quy tắc tự động. Vẫn cần đối chiếu Phiếu công bố sản phẩm mỹ phẩm VN và gắn nhãn quảng cáo/AI trước khi phát hành.";
+        "Không phát hiện cụm từ rủi ro trong 16 quy tắc tự động. Vẫn cần nhân sự đối chiếu Phiếu công bố sản phẩm mỹ phẩm VN và gắn nhãn quảng cáo hỗ trợ AI trước khi phát hành.";
       findingsEl.append(ok);
       return;
     }

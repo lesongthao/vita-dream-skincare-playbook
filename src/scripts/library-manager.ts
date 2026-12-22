@@ -1,6 +1,6 @@
 /**
- * Quản lý bảng Thư viện 36 slot sáng tạo: lọc theo màu, góc nội dung, kênh, tìm kiếm
- * tiếng Việt có dấu/không dấu, xem chi tiết <dialog> và xuất CSV 28 cột UTF-8-SIG.
+ * Quản lý bảng Thư viện 36 kịch bản sáng tạo: lọc theo màu, góc tiếp cận, kênh, tìm kiếm
+ * tiếng Việt có dấu/không dấu, xem hộp thoại chi tiết và xuất CSV 28 cột UTF-8-SIG.
  */
 
 interface SlotRecord {
@@ -102,7 +102,6 @@ function initLibraryManager() {
   const columns = JSON.parse(colsEl.textContent ?? "[]") as string[];
   let filteredSlots: SlotRecord[] = [...allSlots];
 
-  // Đọc ?q= từ Quick Search
   const initialQuery = new URLSearchParams(window.location.search).get("q");
   if (initialQuery && searchInput) {
     searchInput.value = initialQuery;
@@ -110,48 +109,52 @@ function initLibraryManager() {
 
   function openDetail(slot: SlotRecord) {
     if (!dialog || !detailBody || !detailTitle || !detailSubtitle) return;
-    detailTitle.textContent = `${slot.shade_number_new} ${slot.shade_name} · ${slot.creative_angle} · ${slot.channel}`;
+    detailTitle.textContent = `${slot.shade_number_new} ${slot.shade_name} (${slot.creative_angle}, ${slot.channel})`;
     detailSubtitle.textContent = slot.asset_id;
     detailBody.innerHTML = "";
 
     const grid = document.createElement("div");
-    grid.className = "grid gap-5 md:grid-cols-[180px_1fr]";
+    grid.className = "grid gap-5 md:grid-cols-[200px_1fr]";
 
     const mediaCol = document.createElement("div");
     mediaCol.className = "space-y-3";
+    const well = document.createElement("div");
+    well.className = "sc-studio-well p-2.5";
     const img = document.createElement("img");
     img.src = slot.anchor_packshot_url;
     img.alt = `${slot.shade_name} ${slot.shade_number_new}`;
-    img.className = "border-border aspect-square w-full rounded-sm border bg-surface object-cover";
+    img.className = "aspect-square w-full object-contain";
+    well.append(img);
+
     const imgCap = document.createElement("p");
-    imgCap.className = "text-muted-foreground text-[11px] leading-snug";
-    imgCap.textContent = `Anchor tham chiếu (${slot.sku_version}). Chưa có ảnh render thực tế.`;
-    mediaCol.append(img, imgCap);
+    imgCap.className = "text-muted-foreground m-0 text-xs leading-snug";
+    imgCap.textContent = `Ảnh mẫu tham chiếu (${slot.sku_version}). Lô 36 kịch bản đang chờ ảnh chụp RAW chuẩn D65.`;
+    mediaCol.append(well, imgCap);
 
     const infoCol = document.createElement("div");
-    infoCol.className = "space-y-4";
+    infoCol.className = "space-y-3.5";
 
-    const addTextBlock = (label: string, text: string, mono = false) => {
+    const addTextBlock = (label: string, text: string, isCode = false) => {
       const wrap = document.createElement("div");
       const h = document.createElement("div");
-      h.className = "hairline-label mb-1";
+      h.className = "text-muted-foreground mb-1 text-xs font-bold";
       h.textContent = label;
       const p = document.createElement("p");
-      p.className = mono
-        ? "bg-surface-subtle border-border rounded-sm border px-2.5 py-1.5 font-mono text-[11px] break-all"
-        : "text-foreground text-sm leading-relaxed";
+      p.className = isCode
+        ? "sc-panel-inset sc-code text-foreground m-0 px-3 py-2 text-xs break-all"
+        : "text-foreground m-0 text-sm leading-relaxed";
       p.textContent = text;
       wrap.append(h, p);
       infoCol.append(wrap);
     };
 
-    addTextBlock("Hook text", slot.hook_text);
-    addTextBlock("Primary copy", slot.primary_copy);
-    addTextBlock("CTA", slot.cta_text);
-    addTextBlock("Disclaimer", slot.disclaimer_text);
-    addTextBlock("UTM Campaign", slot.utm_campaign, true);
-    addTextBlock("Asset path dự kiến", slot.asset_path, true);
-    addTextBlock("Số phiếu công bố VN", slot.legal_doc_ref, true);
+    addTextBlock("Câu mở đầu (hook)", slot.hook_text);
+    addTextBlock("Nội dung chính", slot.primary_copy);
+    addTextBlock("Nút kêu gọi hành động", slot.cta_text);
+    addTextBlock("Khuyến cáo minh bạch", slot.disclaimer_text);
+    addTextBlock("Chuỗi theo dõi UTM", slot.utm_campaign, true);
+    addTextBlock("Đường dẫn tệp dự kiến", slot.asset_path, true);
+    addTextBlock("Hồ sơ công bố mỹ phẩm VN", slot.legal_doc_ref, true);
     addTextBlock("Ghi chú vận hành", slot.notes);
 
     grid.append(mediaCol, infoCol);
@@ -181,7 +184,7 @@ function initLibraryManager() {
 
     tbody.innerHTML = "";
     if (countEl) {
-      countEl.textContent = `Hiển thị ${filteredSlots.length} / ${allSlots.length} slot`;
+      countEl.textContent = `Đang hiển thị ${filteredSlots.length} trên ${allSlots.length} kịch bản`;
     }
 
     if (filteredSlots.length === 0) {
@@ -189,7 +192,7 @@ function initLibraryManager() {
       const td = document.createElement("td");
       td.colSpan = 7;
       td.className = "text-muted-foreground py-10 text-center text-sm";
-      td.textContent = "Không có slot nào khớp bộ lọc hiện tại.";
+      td.textContent = "Không có kịch bản nào khớp điều kiện lọc hiện tại.";
       tr.append(td);
       tbody.append(tr);
       return;
@@ -198,68 +201,86 @@ function initLibraryManager() {
     const frag = document.createDocumentFragment();
     for (const slot of filteredSlots) {
       const tr = document.createElement("tr");
-      tr.className = "hover:bg-surface-subtle/60 border-border border-b transition-colors last:border-b-0";
 
-      // 1. Thumbnail + Asset ID
+      // 1. Ảnh thu nhỏ + Mã định danh
       const tdId = document.createElement("td");
-      tdId.className = "px-3 py-2.5 align-top";
       const cellWrap = document.createElement("div");
-      cellWrap.className = "flex items-center gap-2.5";
+      cellWrap.className = "flex items-center gap-3";
+      const thumbWell = document.createElement("div");
+      thumbWell.className = "sc-studio-well h-10 w-10 shrink-0 p-0.5";
       const thumb = document.createElement("img");
       thumb.src = slot.anchor_packshot_url;
       thumb.alt = "";
-      thumb.loading = "lazy";
-      thumb.className = "border-border h-9 w-9 shrink-0 rounded-sm border bg-surface object-cover";
+      thumb.loading = "eager";
+      thumb.decoding = "async";
+      thumb.className = "h-full w-full object-contain";
+      thumbWell.append(thumb);
+
       const textWrap = document.createElement("div");
       textWrap.className = "min-w-0";
       const idDiv = document.createElement("div");
-      idDiv.className = "text-foreground font-mono text-[11px] font-medium break-all";
+      idDiv.className = "sc-code text-foreground text-[11.5px] font-bold break-all";
       idDiv.textContent = slot.asset_id;
       const hookDiv = document.createElement("div");
-      hookDiv.className = "text-muted-foreground mt-0.5 line-clamp-1 max-w-[320px] text-xs";
+      hookDiv.className = "text-muted-foreground mt-0.5 line-clamp-1 max-w-[330px] text-xs";
       hookDiv.textContent = slot.hook_text;
       textWrap.append(idDiv, hookDiv);
-      cellWrap.append(thumb, textWrap);
+      cellWrap.append(thumbWell, textWrap);
       tdId.append(cellWrap);
 
-      // 2. Shade
+      // 2. Màu son & tông da
       const tdShade = document.createElement("td");
-      tdShade.className = "px-3 py-2.5 align-top text-xs whitespace-nowrap";
-      tdShade.innerHTML = `<div class="font-medium text-foreground">${slot.shade_number_new} ${slot.shade_name}</div><div class="text-muted-foreground font-mono text-[10px]">cũ ${slot.shade_number_legacy} · ${slot.target_skin_tone}</div>`;
+      tdShade.className = "whitespace-nowrap";
+      const sTop = document.createElement("div");
+      sTop.className = "sc-num text-foreground text-xs font-bold";
+      sTop.textContent = `${slot.shade_number_new} ${slot.shade_name}`;
+      const sSub = document.createElement("div");
+      sSub.className = "text-muted-foreground text-[11px]";
+      sSub.textContent = `Mã cũ ${slot.shade_number_legacy}, ${slot.target_skin_tone}`;
+      tdShade.append(sTop, sSub);
 
-      // 3. Angle
+      // 3. Góc tiếp cận
       const tdAngle = document.createElement("td");
-      tdAngle.className = "px-3 py-2.5 align-top font-mono text-[11px] whitespace-nowrap";
-      tdAngle.textContent = slot.creative_angle;
+      tdAngle.className = "whitespace-nowrap";
+      const anglePill = document.createElement("span");
+      anglePill.className = "sc-pill sc-pill-info";
+      anglePill.textContent = slot.creative_angle;
+      tdAngle.append(anglePill);
 
-      // 4. Channel
+      // 4. Kênh & kích thước
       const tdCh = document.createElement("td");
-      tdCh.className = "px-3 py-2.5 align-top text-xs whitespace-nowrap";
-      tdCh.innerHTML = `<div class="font-medium">${slot.channel}</div><div class="text-muted-foreground font-mono text-[10px]">${slot.aspect_ratio} · ${slot.px_size}</div>`;
+      tdCh.className = "whitespace-nowrap";
+      const cTop = document.createElement("div");
+      cTop.className = "text-foreground text-xs font-bold";
+      cTop.textContent = slot.channel;
+      const cSub = document.createElement("div");
+      cSub.className = "sc-num text-muted-foreground text-[11px]";
+      cSub.textContent = `${slot.aspect_ratio} (${slot.px_size})`;
+      tdCh.append(cTop, cSub);
 
-      // 5. Pregen
+      // 5. Tiền kiểm
       const tdPre = document.createElement("td");
-      tdPre.className = "px-3 py-2.5 align-top whitespace-nowrap";
+      tdPre.className = "whitespace-nowrap";
       const badge = document.createElement("span");
       badge.className =
-        slot.pregen_policy_status === "PASS"
-          ? "bg-pass-bg text-pass border-pass/25 inline-block rounded-sm border px-2 py-0.5 font-mono text-[10px] font-semibold"
-          : "bg-warn-bg text-warn border-warn/25 inline-block rounded-sm border px-2 py-0.5 font-mono text-[10px] font-semibold";
-      badge.textContent = slot.pregen_policy_status;
+        slot.pregen_policy_status === "PASS" ? "sc-pill sc-pill-pass" : "sc-pill sc-pill-warn";
+      badge.textContent = slot.pregen_policy_status === "PASS" ? "Đạt" : slot.pregen_policy_status;
       tdPre.append(badge);
 
       // 6. Delta E00
       const tdDe = document.createElement("td");
-      tdDe.className = "text-muted-foreground px-3 py-2.5 align-top font-mono text-[11px] whitespace-nowrap";
-      tdDe.textContent = slot.delta_e00 === null ? "PENDING" : String(slot.delta_e00);
+      tdDe.className = "whitespace-nowrap";
+      const dePill = document.createElement("span");
+      dePill.className = "sc-pill sc-pill-pending";
+      dePill.textContent = slot.delta_e00 === null ? "Chờ đo D65" : String(slot.delta_e00);
+      tdDe.append(dePill);
 
-      // 7. Action
+      // 7. Thao tác
       const tdAct = document.createElement("td");
-      tdAct.className = "px-3 py-2.5 align-top text-right whitespace-nowrap";
+      tdAct.className = "text-right whitespace-nowrap";
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className =
-        "border-border hover:border-accent hover:text-accent rounded-sm border bg-surface px-2.5 py-1 text-xs font-medium transition-colors";
+      btn.className = "sc-btn sc-btn-sm";
       btn.textContent = "Chi tiết";
       btn.addEventListener("click", () => openDetail(slot));
       tdAct.append(btn);

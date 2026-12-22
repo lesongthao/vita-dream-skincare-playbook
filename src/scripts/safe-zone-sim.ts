@@ -87,15 +87,13 @@ function initSafeZoneSim() {
     const { w, h } = parsePxSize(channel.px_size);
     const sz = channel.safe_zone;
 
-    // Tỉ lệ khung xem trước chuẩn trên màn hình
     frame.style.aspectRatio = `${w} / ${h}`;
-    frame.style.maxWidth = w < h ? "340px" : w === h ? "420px" : "390px";
-    frame.style.backgroundColor = channel.code === "SHOPEE_MALL" ? "#FFFFFF" : "#F3EEE8";
+    frame.style.maxWidth = w < h ? "320px" : w === h ? "400px" : "380px";
+    frame.style.backgroundColor = "#FFFFFF";
 
     img.src = activeImageKind === "packshot" ? shade.packshot : shade.swatch;
-    img.alt = `${shade.label} (${activeImageKind === "packshot" ? "Packshot" : "Swatch"})`;
+    img.alt = `${shade.label} (${activeImageKind === "packshot" ? "Thỏi son" : "Thử màu môi"})`;
 
-    // Quy đổi pixel -> phần trăm chính xác
     const topPct = (sz.top_px / h) * 100;
     const bottomPct = (sz.bottom_px / h) * 100;
     const leftPct = (sz.left_px / w) * 100;
@@ -146,7 +144,6 @@ function initSafeZoneSim() {
       zoneRight.classList.toggle("sz-narrow", rightPct < 14);
     }
 
-    // Cột nút tương tác TikTok bên phải (300px từ y=840px)
     if (sz.right_ui_stack_px && sz.right_ui_start_y_px) {
       const uiW = (sz.right_ui_stack_px / w) * 100;
       const uiTop = (sz.right_ui_start_y_px / h) * 100;
@@ -159,13 +156,12 @@ function initSafeZoneSim() {
         display: "flex",
       });
       if (zoneRightUi) {
-        zoneRightUi.dataset.label = `UI phải ${sz.right_ui_stack_px}px (y≥${sz.right_ui_start_y_px})`;
+        zoneRightUi.dataset.label = `Cột nút phải ${sz.right_ui_stack_px}px (từ y=${sz.right_ui_start_y_px})`;
       }
     } else {
       setOverlayRect(zoneRightUi, { top: "0", left: "0", width: "0", height: "0", display: "none" });
     }
 
-    // Khung an toàn trung tâm
     setOverlayRect(zoneSafeBox, {
       top: `${topPct}%`,
       left: `${leftPct}%`,
@@ -174,7 +170,6 @@ function initSafeZoneSim() {
       display: "block",
     });
 
-    // Khung sản phẩm 60–70% diện tích cho Shopee Mall (cạnh ≈ √0.65 ≈ 80.6%)
     if (channel.code === "SHOPEE_MALL") {
       const sidePct = Math.sqrt(0.65) * 100;
       const offset = (100 - sidePct) / 2;
@@ -186,9 +181,8 @@ function initSafeZoneSim() {
         display: "flex",
       });
       if (zoneProductBox) {
-        zoneProductBox.dataset.label = "Khung sản phẩm 60–70% diện tích";
+        zoneProductBox.dataset.label = "Khung sản phẩm 60% đến 70% diện tích";
       }
-      // Thu nhỏ ảnh trong khung để nhìn rõ nền trắng thuần #FFFFFF
       img.className = "h-[78%] w-[78%] object-contain";
     } else {
       setOverlayRect(zoneProductBox, { top: "0", left: "0", width: "0", height: "0", display: "none" });
@@ -196,30 +190,27 @@ function initSafeZoneSim() {
     }
 
     if (metaTitle) metaTitle.textContent = channel.label;
-    if (metaSize) metaSize.textContent = `${channel.aspect_ratio} · ${channel.px_size} px · ≤ ${channel.max_file_kb} KB`;
+    if (metaSize) {
+      metaSize.textContent = `Tỷ lệ ${channel.aspect_ratio}, ${channel.px_size} px, tối đa ${channel.max_file_kb} KB`;
+    }
     if (metaInsets) {
       metaInsets.textContent = sz.right_ui_stack_px
-        ? `Trên ${sz.top_px} / Dưới ${sz.bottom_px} / Trái-Phải ${sz.left_px} / Cột nút phải ${sz.right_ui_stack_px}px (từ y=${sz.right_ui_start_y_px}px)`
-        : `Trên ${sz.top_px} / Dưới ${sz.bottom_px} / Trái ${sz.left_px} / Phải ${sz.right_px} px`;
+        ? `Trên ${sz.top_px}px, Dưới ${sz.bottom_px}px, Trái và phải ${sz.left_px}px, Cột nút phải ${sz.right_ui_stack_px}px (từ y=${sz.right_ui_start_y_px}px)`
+        : `Trên ${sz.top_px}px, Dưới ${sz.bottom_px}px, Trái ${sz.left_px}px, Phải ${sz.right_px}px`;
     }
     if (metaNote) metaNote.textContent = sz.note;
     if (metaPolicy) metaPolicy.textContent = channel.policy_notes;
 
-    // Cập nhật trạng thái nút chọn kênh
     document.querySelectorAll<HTMLButtonElement>("[data-sz-channel]").forEach((btn) => {
       const active = btn.dataset.szChannel === activeChannelCode;
       btn.setAttribute("aria-pressed", String(active));
-      btn.className = active
-        ? "border-accent bg-accent text-accent-foreground rounded-sm border px-3 py-1.5 text-xs font-medium whitespace-nowrap"
-        : "border-border bg-surface text-foreground hover:border-border-strong rounded-sm border px-3 py-1.5 text-xs font-medium whitespace-nowrap";
+      btn.className = active ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm";
     });
 
     document.querySelectorAll<HTMLButtonElement>("[data-sz-kind]").forEach((btn) => {
       const active = btn.dataset.szKind === activeImageKind;
       btn.setAttribute("aria-pressed", String(active));
-      btn.className = active
-        ? "border-accent bg-accent-soft text-accent rounded-sm border px-2.5 py-1 text-xs font-medium"
-        : "border-border bg-surface text-muted-foreground hover:text-foreground rounded-sm border px-2.5 py-1 text-xs font-medium";
+      btn.className = active ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm";
     });
   }
 
