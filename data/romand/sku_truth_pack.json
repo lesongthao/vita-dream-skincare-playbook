@@ -1,0 +1,331 @@
+{
+  "brand": "rom&nd",
+  "line": "The Juicy Lasting Tint",
+  "sku_version": "renewed_3.5g",
+  "short_code": "R35",
+  "updated_at": "2026-12-22",
+  "naming_pattern": "RMND_{LINE}_{VER}_{SHADE_KEY}_{SKINTONE}_{ANGLE}_{CH}_{RATIO}_{YYYYMMDD}_{RUNID}_v{NN}.{ext}",
+  "naming_tokens": {
+    "LINE": "TJLT",
+    "VER": "R35",
+    "SHADE_KEY": ["NUCADAMIA", "BARE_GRAPE", "EAT_DOTORI"],
+    "SKINTONE": ["VNFAIR", "VNMED", "VNTAN"],
+    "ANGLE": ["SWATCH", "TEXTURE", "ROUTINE", "DEAL"],
+    "CH": ["TT", "META_REELS", "META_FEED", "SHOPEE_MALL"],
+    "RATIO": ["9x16", "4x5", "1x1"]
+  },
+  "logo_anchor_path": "assets/romand/anchors/logo_romand.png",
+  "logo_path": "assets/romand/anchors/logo_romand.png",
+  "chart_path": "assets/romand/anchors/chart_renewed_shades.jpg",
+  "lineup_path": "assets/romand/anchors/lineup_renewed_35g.jpg",
+  "color_qc_thresholds": {
+    "standard": "CIEDE2000 (Delta E00) / Illuminant D65",
+    "pass_max": 1.5,
+    "warn_max": 2.5,
+    "fail_gt": 2.5,
+    "reference_note": "Ngưỡng tham chiếu kỹ thuật ngành mỹ phẩm dựa trên thang Konica Minolta (<1,0 khó phân biệt bằng mắt thường; 1,0–2,0 chấp nhận khi kiểm soát chặt; >3,0 lệch rõ). Pipeline áp dụng fail-closed ở mức >2,5."
+  },
+  "legacy_version_warning": {
+    "summary": "rom&nd đã tái cấu trúc bao bì và đánh số lại nhiều mã màu khi chuyển từ bản cũ (Legacy 5,5 g) sang bản Renewed 3,5 g. Mọi quy trình sản xuất ảnh, copy, SKU mapping và quảng cáo bắt buộc định danh đồng thời bằng shade_name + sku_version + shade_number_new, không chỉ ghi số màu.",
+    "comparison": {
+      "renewed_3.5g": {
+        "net_weight_g": 3.5,
+        "net_weight_oz": 0.12,
+        "packaging": "Thân trụ tròn ngắn hơn, vỏ ngoài trong suốt bóng 2 lớp (double-layered) kèm nắp trong bóng cùng tông màu (không phải nắp trắng đục); logo rom&nd viền mảnh khắc quanh nắp, chữ dọc thân: THE JUICY LASTING TINT",
+        "finish": "Bóng trong kiểu kẹo đường (tanghulu), lớp stain giữ màu, bản renewed giảm dính",
+        "shade_indexing": "Đánh số lại: Nucadamia #02 (GS1 8800258080050), Bare Grape #03 (GS1 8800258080074), Eat Dotori #13 (GS1 8800258080173)"
+      },
+      "legacy_5.5g": {
+        "net_weight_g": 5.5,
+        "net_weight_oz": 0.19,
+        "packaging": "Thân trụ nhựa đục mờ (matte frosted) đồng tông màu son, chữ dọc thân: JUICY LASTING TINT (không có từ THE)",
+        "finish": "Tint bóng cổ điển (glossy fruity stain)",
+        "shade_indexing": "Hệ số cũ: Nucadamia #23, Bare Grape #25, Eat Dotori #13"
+      }
+    },
+    "operational_risks": [
+      "Ghép nhầm ảnh packshot vỏ đục 5,5 g vào landing page/SKU bán bản vỏ bóng 3,5 g gây khiếu nại và hoàn hàng.",
+      "Ghi số #23 hoặc #25 cho bản Renewed 3,5 g khiến khách đặt nhầm hoặc nghi ngờ hàng giả.",
+      "Dùng ảnh AI không khóa cấu trúc thân son dễ làm mất lớp vỏ trong suốt 2 lớp hoặc mất ký tự '&' trong logo rom&nd."
+    ],
+    "verification_sources": [
+      "oliveyoung.com",
+      "romandbeauty.com",
+      "yesstyle.com",
+      "sonauth.com",
+      "skin365.vn",
+      "boniik.com.au"
+    ]
+  },
+  "shades": [
+    {
+      "shade_key": "NUCADAMIA",
+      "shade_name": "Nucadamia",
+      "shade_number_new": "#02",
+      "shade_number_legacy": "#23",
+      "shade_number_note": "Bản Renewed 3,5 g đổi từ #23 sang #02 (xác minh chéo GS1 8800258080050 trên BONIIK, chart_renewed_shades.jpg ô '02 누카다미아 BEST', W Cosmetics AU, sonauth.com).",
+      "gs1_barcode": "8800258080050",
+      "undertone": "Warm-Neutral",
+      "finish": "Bóng trong (tanghulu gloss), để lại lớp stain đỏ nâu nhẹ",
+      "color_description_vi": "Đỏ nâu nude MLBB trầm ấm trung tính, dễ phối trang điểm hằng ngày.",
+      "default_skin_tone": "VN_MEDIUM",
+      "hex_ref": "#A85E54",
+      "lab_ref": {
+        "L": 48.23,
+        "a": 29.01,
+        "b": 18.97,
+        "illuminant": "D65",
+        "observer": "2deg"
+      },
+      "color_ref_status": "UNVERIFIED_ESTIMATE",
+      "color_ref_note": "Giá trị HEX và CIE L*a*b* hiện là ước lượng kỹ thuật chưa đo bằng máy quang phổ/ColorChecker trên mẫu thật dưới ánh sáng D65. Bắt buộc hiệu chuẩn lại sau khi nạp ảnh chuẩn D65.",
+      "price_vnd_range": {
+        "currency": "VND",
+        "list_price_min": 350000,
+        "list_price_max": 370000,
+        "retail_min": 170000,
+        "retail_max": 230000,
+        "promo_min": 150000,
+        "promo_max": 180000,
+        "status": "MARKET_ESTIMATE",
+        "note": "Khoảng giá tham khảo thị trường VN (The Gioi SkinFood, Guardian, SonAuth, Shopee Mall), thay đổi theo lô nhập và chiến dịch khuyến mãi; không ghi cứng giá nếu chưa khóa deal."
+      },
+      "anchor_packshot_path": "assets/romand/anchors/packshot_nucadamia_02.jpg",
+      "anchor_swatch_path": "assets/romand/anchors/swatch_nucadamia_02.jpg",
+      "legacy_packshot_path": "assets/romand/anchors/legacy_packshot_nucadamia_23.jpg"
+    },
+    {
+      "shade_key": "BARE_GRAPE",
+      "shade_name": "Bare Grape",
+      "shade_number_new": "#03",
+      "shade_number_legacy": "#25",
+      "shade_number_note": "Bản Renewed 3,5 g đổi từ #25 sang #03 (xác minh chéo GS1 8800258080074 trên BONIIK, chart_renewed_shades.jpg ô '03 베어 그레이프 BEST', W Cosmetics AU, sonauth.com).",
+      "gs1_barcode": "8800258080074",
+      "undertone": "Cool-Neutral",
+      "finish": "Bóng trong (tanghulu gloss), để lại lớp stain hồng lạnh nhẹ",
+      "color_description_vi": "Hồng nho pha be lạnh trong trẻo, hợp phong cách trang điểm nhẹ tự nhiên.",
+      "default_skin_tone": "VN_FAIR",
+      "hex_ref": "#C2808A",
+      "lab_ref": {
+        "L": 60.56,
+        "a": 26.88,
+        "b": 5.16,
+        "illuminant": "D65",
+        "observer": "2deg"
+      },
+      "color_ref_status": "UNVERIFIED_ESTIMATE",
+      "color_ref_note": "Giá trị HEX và CIE L*a*b* hiện là ước lượng kỹ thuật chưa đo bằng máy quang phổ/ColorChecker trên mẫu thật dưới ánh sáng D65. Bắt buộc hiệu chuẩn lại sau khi nạp ảnh chuẩn D65.",
+      "price_vnd_range": {
+        "currency": "VND",
+        "list_price_min": 350000,
+        "list_price_max": 370000,
+        "retail_min": 170000,
+        "retail_max": 230000,
+        "promo_min": 150000,
+        "promo_max": 180000,
+        "status": "MARKET_ESTIMATE",
+        "note": "Khoảng giá tham khảo thị trường VN (The Gioi SkinFood, Guardian, SonAuth, Shopee Mall), thay đổi theo lô nhập và chiến dịch khuyến mãi; không ghi cứng giá nếu chưa khóa deal."
+      },
+      "anchor_packshot_path": "assets/romand/anchors/packshot_bare_grape_03.jpg",
+      "anchor_swatch_path": "assets/romand/anchors/swatch_bare_grape_03.jpg",
+      "legacy_packshot_path": "assets/romand/anchors/legacy_packshot_bare_grape_25.jpg"
+    },
+    {
+      "shade_key": "EAT_DOTORI",
+      "shade_name": "Eat Dotori",
+      "shade_number_new": "#13",
+      "shade_number_legacy": "#13",
+      "shade_number_note": "Xác minh chéo 3 nguồn độc lập: GS1 8800258080173 (BONIIK Juicy Lasting Tint 2.0), variant 13 Eat Dotori (TokTokBeauty), và ô '13 잇 도토리' trên chart_renewed_shades.jpg — giữ nguyên số #13 ở bản Renewed 3,5 g.",
+      "gs1_barcode": "8800258080173",
+      "undertone": "Deep Warm",
+      "finish": "Bóng trong (tanghulu gloss), để lại lớp stain đỏ gạch ấm",
+      "color_description_vi": "Đỏ nâu gạch ấm đậm nét, tạo điểm nhấn rõ ràng trên nền môi và da trung bình đến ngăm.",
+      "default_skin_tone": "VN_TAN",
+      "hex_ref": "#9C3F33",
+      "lab_ref": {
+        "L": 39.35,
+        "a": 38.0,
+        "b": 26.9,
+        "illuminant": "D65",
+        "observer": "2deg"
+      },
+      "color_ref_status": "UNVERIFIED_ESTIMATE",
+      "color_ref_note": "Giá trị HEX và CIE L*a*b* hiện là ước lượng kỹ thuật chưa đo bằng máy quang phổ/ColorChecker trên mẫu thật dưới ánh sáng D65. Bắt buộc hiệu chuẩn lại sau khi nạp ảnh chuẩn D65.",
+      "price_vnd_range": {
+        "currency": "VND",
+        "list_price_min": 350000,
+        "list_price_max": 370000,
+        "retail_min": 170000,
+        "retail_max": 230000,
+        "promo_min": 150000,
+        "promo_max": 180000,
+        "status": "MARKET_ESTIMATE",
+        "note": "Khoảng giá tham khảo thị trường VN (The Gioi SkinFood, Guardian, SonAuth, Shopee Mall), thay đổi theo lô nhập và chiến dịch khuyến mãi; không ghi cứng giá nếu chưa khóa deal."
+      },
+      "anchor_packshot_path": "assets/romand/anchors/packshot_eat_dotori_13.jpg",
+      "anchor_swatch_path": "assets/romand/anchors/swatch_eat_dotori_13.jpg",
+      "legacy_packshot_path": "assets/romand/anchors/legacy_packshot_eat_dotori_13.jpg"
+    }
+  ],
+  "skin_tones": [
+    {
+      "code": "VN_FAIR",
+      "short_code": "VNFAIR",
+      "label": "Da sáng Việt Nam",
+      "undertone_notes": "Thường nghiêng cool/neutral; hiển thị sắc hồng nho của Bare Grape rõ và trong.",
+      "lighting_note": "Chụp cân bằng trắng D65, tránh ám xanh khiến da tái hoặc lệch hồng."
+    },
+    {
+      "code": "VN_MEDIUM",
+      "short_code": "VNMED",
+      "label": "Da trung bình Việt Nam",
+      "undertone_notes": "Sắc vàng ấm đến trung tính phổ biến tại VN; phù hợp kiểm chứng sắc MLBB của Nucadamia.",
+      "lighting_note": "Tránh ánh đèn vàng nóng làm xỉn tông nude hoặc trôi về cam gạch."
+    },
+    {
+      "code": "VN_TAN",
+      "short_code": "VNTAN",
+      "label": "Da ngăm Việt Nam",
+      "undertone_notes": "Sắc ấm sâu; ưu tiên kiểm chứng độ nổi của Eat Dotori #13 và độ hài hòa của Nucadamia #02.",
+      "lighting_note": "Không nâng sáng quá tay (overexpose) làm sai tông da thật của người mẫu."
+    }
+  ],
+  "channels": [
+    {
+      "code": "TT",
+      "label": "TikTok / TikTok Shop VN",
+      "primary_in_matrix": true,
+      "aspect_ratio": "9:16",
+      "ratio_token": "9x16",
+      "px_size": "1080x1920",
+      "max_file_kb": 15360,
+      "formats": ["mp4", "png", "jpg"],
+      "safe_zone": {
+        "top_px": 240,
+        "bottom_px": 660,
+        "left_px": 120,
+        "right_px": 120,
+        "right_ui_stack_px": 300,
+        "right_ui_start_y_px": 840,
+        "top_pct": 12.5,
+        "bottom_pct": 34.4,
+        "right_pct": 27.8,
+        "note": "Chừa vùng nút tương tác (thích, bình luận, chia sẻ) bên phải bắt đầu từ y=840px và vùng caption/giỏ hàng phía dưới."
+      },
+      "policy_notes": "Cấm claim điều trị/tuyệt đối, cấm Before/After biến dạng, phải gắn nhãn nội dung QC/tài trợ và AI-generated scene khi có ảnh dựng AI."
+    },
+    {
+      "code": "META_REELS",
+      "label": "Meta Reels & Stories (IG/FB)",
+      "primary_in_matrix": false,
+      "aspect_ratio": "9:16",
+      "ratio_token": "9x16",
+      "px_size": "1080x1920",
+      "max_file_kb": 15360,
+      "formats": ["mp4", "png", "jpg"],
+      "safe_zone": {
+        "top_px": 270,
+        "bottom_px": 672,
+        "left_px": 65,
+        "right_px": 65,
+        "top_pct": 14.1,
+        "bottom_pct": 35.0,
+        "right_pct": 6.0,
+        "note": "Dành 40% đáy nếu chèn dòng disclaimer pháp lý dài trên khung dọc."
+      },
+      "policy_notes": "Tuân thủ Meta Advertising Standards: không nhắm vào khuyết điểm cá nhân (Personal Attributes), không phóng đại hiệu ứng filler."
+    },
+    {
+      "code": "META_FEED",
+      "label": "Meta Feed (FB/IG Portrait)",
+      "primary_in_matrix": true,
+      "aspect_ratio": "4:5",
+      "ratio_token": "4x5",
+      "px_size": "1080x1350",
+      "max_file_kb": 5120,
+      "formats": ["png", "jpg"],
+      "safe_zone": {
+        "top_px": 60,
+        "bottom_px": 60,
+        "left_px": 60,
+        "right_px": 60,
+        "top_pct": 4.4,
+        "bottom_pct": 4.4,
+        "right_pct": 5.6,
+        "note": "Feed không chồng UI trực tiếp lên ảnh, nhưng giữ lề an toàn tối thiểu 40–60 px cho chữ và logo."
+      },
+      "policy_notes": "Rà mật độ chữ vừa phải, hiển thị disclaimer màu sắc phụ thuộc ánh sáng/sắc tố môi nền."
+    },
+    {
+      "code": "SHOPEE_MALL",
+      "label": "Shopee Mall Cover",
+      "primary_in_matrix": true,
+      "aspect_ratio": "1:1",
+      "ratio_token": "1x1",
+      "px_size": "1024x1024",
+      "max_file_kb": 2048,
+      "formats": ["png", "jpg", "jpeg"],
+      "safe_zone": {
+        "top_px": 64,
+        "bottom_px": 64,
+        "left_px": 64,
+        "right_px": 64,
+        "top_pct": 6.25,
+        "bottom_pct": 6.25,
+        "right_pct": 6.25,
+        "product_min_coverage_pct": 60,
+        "background_hex": "#FFFFFF",
+        "note": "Ảnh bìa Shopee Mall bắt buộc nền trắng thuần, sản phẩm chiếm tối thiểu 60% khung, không text khuyến mãi/viền/watermark."
+      },
+      "policy_notes": "Không đặt giá, sticker flash sale hoặc chữ quảng cáo lên ảnh bìa chính; logo nếu đặt góc phải dưới 10% khung."
+    }
+  ],
+  "angles": [
+    {
+      "code": "SWATCH",
+      "funnel_stage": "TOFU",
+      "label": "Swatch theo tông da",
+      "objective": "Giúp người xem nhận biết undertone Warm-Neutral / Cool-Neutral / Deep Warm trên 3 tông da VN mà không phóng đại màu.",
+      "allowed_visuals": ["Swatch trên tay/môi ánh sáng D65", "So sánh 3 sắc nền nội bộ rom&nd"],
+      "forbidden_visuals": ["Before/After biến dạng", "So sánh trực tiếp thương hiệu đối thủ", "Áp filter làm sai màu son"]
+    },
+    {
+      "code": "TEXTURE",
+      "funnel_stage": "MOFU",
+      "label": "Cận cảnh chất son & vỏ 3,5 g",
+      "objective": "Cho thấy độ bóng kẹo đường (tanghulu) và lớp vỏ bóng trong suốt 2 lớp của bản Renewed 3,5 g.",
+      "allowed_visuals": ["Macro đầu cọ/giọt son từ anchor thật", "Packshot vỏ 2 lớp giữ nguyên pixel gốc"],
+      "forbidden_visuals": ["Dùng nhầm packshot vỏ đục 5,5 g", "Phóng đại môi phồng kiểu tiêm filler"]
+    },
+    {
+      "code": "ROUTINE",
+      "funnel_stage": "MOFU",
+      "label": "Ứng dụng hằng ngày",
+      "objective": "Minh họa cách phối 1–2 lớp son trong bối cảnh đi học/đi làm ánh sáng trung tính.",
+      "allowed_visuals": ["Góc quay đời thường trung thực", "Hướng dẫn chọn màu theo phong cách nhẹ/đậm"],
+      "forbidden_visuals": ["Khẳng định không bao giờ trôi", "Gợi ý điều trị nứt nẻ hay thâm môi"]
+    },
+    {
+      "code": "DEAL",
+      "funnel_stage": "BOFU",
+      "label": "Xác thực phiên bản & ưu đãi kênh chính hãng",
+      "objective": "Dẫn người mua về gian hàng chính hãng, nêu rõ bản Renewed 3,5 g và số màu mới/cũ tránh đặt nhầm.",
+      "allowed_visuals": ["Packshot 3,5 g đối chiếu mã #02/#03/#13", "CTA điều hướng xem ưu đãi chính hãng"],
+      "forbidden_visuals": ["Ghi cứng giá sale chưa khóa điều kiện", "Tạo khan hiếm giả mạo", "Overlay chữ/badge lên ảnh bìa Shopee Mall"]
+    }
+  ],
+  "approved_claims": [
+    "Chất son tint bóng trong kiểu kẹo đường (tanghulu), để lại lớp stain màu nhẹ.",
+    "Phiên bản Renewed 3,5 g thiết kế thân trụ ngắn gọn, vỏ bóng trong suốt 2 lớp.",
+    "Ba sắc màu đại diện các nhóm undertone Warm-Neutral (#02 Nucadamia), Cool-Neutral (#03 Bare Grape) và Deep Warm (#13 Eat Dotori).",
+    "Có thể chồng 1 đến 2 lớp để điều chỉnh độ đậm nhạt theo sở thích.",
+    "Màu sắc hiển thị phụ thuộc ánh sáng, màn hình và sắc tố môi nền."
+  ],
+  "legal_basis": [
+    "Luật số 75/2025/QH15 sửa đổi, bổ sung Luật Quảng cáo (hiệu lực 01/01/2026): Khoản 8 Điều 2, Điều 15a, Điều 19, Điều 20, Điều 23.",
+    "Nghị định 38/2021/NĐ-CP (sửa đổi bởi NĐ 129/2021/NĐ-CP): Điều 34, Điều 51.",
+    "Nghị định 181/2013/NĐ-CP: Điều 4 (quảng cáo mỹ phẩm).",
+    "Thông tư 06/2011/TT-BYT (Bộ Y tế — Quản lý mỹ phẩm)."
+  ],
+  "legal_doc_ref_status": "PENDING_VN_COSMETIC_NOTIFICATION_NUMBER"
+}

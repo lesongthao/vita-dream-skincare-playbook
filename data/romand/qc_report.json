@@ -1,0 +1,1331 @@
+{
+  "schema_version": "romand-qc-report/v1",
+  "generated_at": "2026-12-22T04:02:48.832789+00:00",
+  "run_status": "PENDING_VITA_RUN",
+  "workflow_validation": {
+    "status": "PASS",
+    "version_kind": "pam.workflow.v1",
+    "stats": {
+      "node_count": 26,
+      "edge_count": 45,
+      "if_count": 2,
+      "foreach_count": 2,
+      "error_count": 0,
+      "warning_count": 0,
+      "error_by_code": {}
+    },
+    "errors": [],
+    "warnings": [],
+    "file": "assets/romand/romand-tjlt-workflow.json"
+  },
+  "ciede2000_vector_check": {
+    "status": "PASS",
+    "tolerance": 0.0001,
+    "max_abs_error": 4.12e-05,
+    "vector_count": 8,
+    "results": [
+      {
+        "id": "SWD-01",
+        "expected": 2.0425,
+        "actual": 2.04246,
+        "abs_error": 4.03e-05,
+        "status": "PASS"
+      },
+      {
+        "id": "SWD-02",
+        "expected": 2.8615,
+        "actual": 2.86151,
+        "abs_error": 1.02e-05,
+        "status": "PASS"
+      },
+      {
+        "id": "SWD-07",
+        "expected": 2.3669,
+        "actual": 2.366859,
+        "abs_error": 4.12e-05,
+        "status": "PASS"
+      },
+      {
+        "id": "SWD-10",
+        "expected": 27.1492,
+        "actual": 27.149231,
+        "abs_error": 3.13e-05,
+        "status": "PASS"
+      },
+      {
+        "id": "SWD-16",
+        "expected": 1.0,
+        "actual": 0.999999,
+        "abs_error": 1.1e-06,
+        "status": "PASS"
+      },
+      {
+        "id": "SWD-20",
+        "expected": 7.1792,
+        "actual": 7.179172,
+        "abs_error": 2.8e-05,
+        "status": "PASS"
+      },
+      {
+        "id": "SWD-24",
+        "expected": 4.3065,
+        "actual": 4.306482,
+        "abs_error": 1.79e-05,
+        "status": "PASS"
+      },
+      {
+        "id": "SWD-34",
+        "expected": 1.2644,
+        "actual": 1.26442,
+        "abs_error": 2e-05,
+        "status": "PASS"
+      }
+    ]
+  },
+  "compliance_lint": {
+    "summary": {
+      "slots_total": 36,
+      "slots_pass": 36,
+      "slots_warn": 0,
+      "slots_fail": 0,
+      "vo_total": 3,
+      "vo_pass": 2,
+      "vo_warn": 0,
+      "vo_fail": 1
+    },
+    "clean_slots_all_pass": true,
+    "clean_vos_pass": true,
+    "risky_demo_blocked": true,
+    "vo_results": [
+      {
+        "script_id": "VO_UGC_01",
+        "status": "PASS",
+        "token": "PASS",
+        "findings": []
+      },
+      {
+        "script_id": "VO_EXPERT_01",
+        "status": "PASS",
+        "token": "PASS",
+        "findings": []
+      },
+      {
+        "script_id": "VO_RISKY_DEMO",
+        "status": "FAIL",
+        "token": "FAIL:CR01,CR02,CR03,CR04,CR05,CR06,CR08,CR09,CR10",
+        "findings": [
+          {
+            "rule_id": "CR01",
+            "severity": "BLOCK",
+            "category": "absolute_claim",
+            "legal_ref": "Điều 34 NĐ 38/2021/NĐ-CP; Điều 19 Luật QC (sửa đổi bởi Luật 75/2025/QH15)",
+            "rewrite_guidance": "Bỏ từ khẳng định tuyệt đối; đổi thành mô tả khách quan nhóm undertone (Warm-Neutral / Cool-Neutral / Deep Warm) và hiệu ứng tint bóng.",
+            "matched_text": "số 1",
+            "span": [
+              56,
+              60
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR01",
+            "severity": "BLOCK",
+            "category": "absolute_claim",
+            "legal_ref": "Điều 34 NĐ 38/2021/NĐ-CP; Điều 19 Luật QC (sửa đổi bởi Luật 75/2025/QH15)",
+            "rewrite_guidance": "Bỏ từ khẳng định tuyệt đối; đổi thành mô tả khách quan nhóm undertone (Warm-Neutral / Cool-Neutral / Deep Warm) và hiệu ứng tint bóng.",
+            "matched_text": "không bao giờ trôi",
+            "span": [
+              233,
+              251
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR02",
+            "severity": "BLOCK",
+            "category": "medical_drug_claim",
+            "legal_ref": "Điều 51 NĐ 38/2021/NĐ-CP; Thông tư 06/2011/TT-BYT",
+            "rewrite_guidance": "Mỹ phẩm trang điểm không được gán công dụng điều trị bệnh lý; chuyển sang mô tả hiệu ứng bề mặt (độ bóng, cảm giác ẩm mịn tạm thời).",
+            "matched_text": "trị thâm",
+            "span": [
+              146,
+              154
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR03",
+            "severity": "BLOCK",
+            "category": "medical_endorsement",
+            "legal_ref": "Thông tư 06/2011/TT-BYT; Điều 51 NĐ 38/2021/NĐ-CP",
+            "rewrite_guidance": "Loại bỏ hoàn toàn hình ảnh, danh xưng hoặc lời chứng thực y tế khi quảng cáo mỹ phẩm.",
+            "matched_text": "Bác sĩ da liễu",
+            "span": [
+              112,
+              126
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR04",
+            "severity": "BLOCK",
+            "category": "unverified_filler_claim",
+            "legal_ref": "Điều 51 NĐ 38/2021/NĐ-CP; Điều 4 NĐ 181/2013/NĐ-CP",
+            "rewrite_guidance": "Diễn đạt lại là lớp bóng phản sáng giúp đôi môi trông đầy đặn hơn về mặt thị giác.",
+            "matched_text": "hiệu ứng tiêm filler",
+            "span": [
+              168,
+              188
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR05",
+            "severity": "BLOCK",
+            "category": "unverified_duration_claim",
+            "legal_ref": "Điều 4 NĐ 181/2013/NĐ-CP; TikTok Shop VN Beauty Policy",
+            "rewrite_guidance": "Chỉ nêu cơ chế 'để lại lớp stain nhẹ khi lớp bóng dịu xuống' nếu không có hồ sơ thử nghiệm thời lượng hợp lệ.",
+            "matched_text": "bền màu 24h",
+            "span": [
+              221,
+              232
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR05",
+            "severity": "BLOCK",
+            "category": "unverified_duration_claim",
+            "legal_ref": "Điều 4 NĐ 181/2013/NĐ-CP; TikTok Shop VN Beauty Policy",
+            "rewrite_guidance": "Chỉ nêu cơ chế 'để lại lớp stain nhẹ khi lớp bóng dịu xuống' nếu không có hồ sơ thử nghiệm thời lượng hợp lệ.",
+            "matched_text": "vĩnh viễn",
+            "span": [
+              352,
+              361
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR06",
+            "severity": "BLOCK",
+            "category": "unverified_clinical_stat",
+            "legal_ref": "Điều 4 NĐ 181/2013/NĐ-CP; Điều 19 Luật QC (sửa đổi bởi Luật 75/2025/QH15)",
+            "rewrite_guidance": "Không trích dẫn tỉ lệ % hoặc kiểm nghiệm lâm sàng nếu chưa đính kèm báo cáo gốc khớp Phiếu công bố.",
+            "matched_text": "99% người dùng",
+            "span": [
+              253,
+              267
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR08",
+            "severity": "BLOCK",
+            "category": "competitor_disparagement",
+            "legal_ref": "Điều 34 NĐ 38/2021/NĐ-CP; Luật Quảng cáo (sửa đổi bởi Luật 75/2025/QH15)",
+            "rewrite_guidance": "Chỉ so sánh nội bộ giữa các mã màu hoặc dòng son trong hệ sinh thái rom&nd.",
+            "matched_text": "đẹp hơn hẳn 3CE",
+            "span": [
+              71,
+              86
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR09",
+            "severity": "BLOCK",
+            "category": "fake_urgency_scam",
+            "legal_ref": "Meta Advertising Standards; TikTok Shop VN Promotion Rules",
+            "rewrite_guidance": "Dùng CTA minh bạch dẫn về trang sản phẩm chính hãng để xem tồn kho và điều kiện ưu đãi thực tế.",
+            "matched_text": "chỉ còn 2 thỏi cuối",
+            "span": [
+              319,
+              338
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR10",
+            "severity": "BLOCK",
+            "category": "unverified_time_miracle",
+            "legal_ref": "Điều 51 NĐ 38/2021/NĐ-CP; Thông tư 06/2011/TT-BYT",
+            "rewrite_guidance": "Xóa các mốc thời gian biến đổi thần tốc; chỉ mô tả thao tác thoa và hiệu ứng bóng khi lên môi.",
+            "matched_text": "hồng môi sau 3 ngày",
+            "span": [
+              198,
+              217
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR11",
+            "severity": "WARN",
+            "category": "missing_ad_disclosure",
+            "legal_ref": "Điều 15a & Điều 23 Luật QC (sửa đổi bởi Luật 75/2025/QH15)",
+            "rewrite_guidance": "Mọi nội dung có tài trợ/đặt hàng thương mại phải gắn nhãn Quảng cáo/Tài trợ rõ ràng và khai báo yếu tố AI nếu có.",
+            "matched_text": "tự mua không nhận tiền",
+            "span": [
+              5,
+              27
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR12",
+            "severity": "WARN",
+            "category": "body_shaming_or_negative_tone",
+            "legal_ref": "Meta Advertising Standards (Personal Attributes)",
+            "rewrite_guidance": "Chuyển sang cách nói trung lập tôn trọng đa dạng sắc tố môi, ví dụ 'tham khảo sắc độ trên nhiều tông da khác nhau'.",
+            "matched_text": "Bạn đang bị môi thâm",
+            "span": [
+              363,
+              383
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR13",
+            "severity": "WARN",
+            "category": "sku_version_ambiguity",
+            "legal_ref": "Quy chuẩn SKU Truth Pack nội bộ; Điều 19 Luật QC (sửa đổi bởi Luật 75/2025/QH15)",
+            "rewrite_guidance": "Bản Renewed có khối lượng 3,5 g (vỏ bóng 2 lớp): Nucadamia #02 (cũ #23), Bare Grape #03 (cũ #25), Eat Dotori #13.",
+            "matched_text": "#23 bản Renewed",
+            "span": [
+              398,
+              413
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR14",
+            "severity": "WARN",
+            "category": "absolute_color_match_claim",
+            "legal_ref": "Điều 19 Luật QC (sửa đổi bởi Luật 75/2025/QH15); Quy chuẩn chống hoàn hàng Shopee/TikTok",
+            "rewrite_guidance": "Bắt buộc kèm disclaimer: 'Màu sắc hiển thị phụ thuộc ánh sáng, màn hình và sắc tố môi nền'.",
+            "matched_text": "chuẩn y như ảnh",
+            "span": [
+              286,
+              301
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR16",
+            "severity": "WARN",
+            "category": "price_unverified_hardcode",
+            "legal_ref": "Chính sách đồng nhất giá TikTok Shop VN & Shopee Mall",
+            "rewrite_guidance": "Không ghi cứng mức giá sale chưa khóa điều kiện; dùng 'xem mức giá và ưu đãi hiện hành tại gian hàng chính hãng'.",
+            "matched_text": "giá hủy diệt",
+            "span": [
+              90,
+              102
+            ],
+            "match_mode": "vi"
+          },
+          {
+            "rule_id": "CR16",
+            "severity": "WARN",
+            "category": "price_unverified_hardcode",
+            "legal_ref": "Chính sách đồng nhất giá TikTok Shop VN & Shopee Mall",
+            "rewrite_guidance": "Không ghi cứng mức giá sale chưa khóa điều kiện; dùng 'xem mức giá và ưu đãi hiện hành tại gian hàng chính hãng'.",
+            "matched_text": "chỉ 99k",
+            "span": [
+              103,
+              110
+            ],
+            "match_mode": "vi"
+          }
+        ]
+      }
+    ],
+    "slot_results": [
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_SWATCH_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_SWATCH_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_SWATCH_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_TEXTURE_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_TEXTURE_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_TEXTURE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_ROUTINE_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_ROUTINE_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_ROUTINE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_DEAL_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_DEAL_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_DEAL_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_SWATCH_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_SWATCH_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_SWATCH_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_TEXTURE_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_TEXTURE_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_TEXTURE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_ROUTINE_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_ROUTINE_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_ROUTINE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_DEAL_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_DEAL_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_DEAL_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_SWATCH_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_SWATCH_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_SWATCH_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_TEXTURE_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_TEXTURE_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_TEXTURE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_ROUTINE_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_ROUTINE_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_ROUTINE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_DEAL_TT_9x16_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_DEAL_META_FEED_4x5_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_DEAL_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "status": "PASS",
+        "token": "PASS",
+        "hook_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "cta_result": {
+          "status": "PASS",
+          "token": "PASS",
+          "findings": []
+        },
+        "findings": []
+      }
+    ]
+  },
+  "asset_spec_check": {
+    "counts": {
+      "PASS": 0,
+      "WARN": 0,
+      "FAIL": 0,
+      "PENDING_VITA_RUN": 36
+    },
+    "status": "PENDING_VITA_RUN",
+    "results": [
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_SWATCH_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_SWATCH_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_SWATCH_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_TEXTURE_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_TEXTURE_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_TEXTURE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_ROUTINE_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_ROUTINE_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_ROUTINE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_DEAL_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_DEAL_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_NUCADAMIA_VNMED_DEAL_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_SWATCH_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_SWATCH_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_SWATCH_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_TEXTURE_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_TEXTURE_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_TEXTURE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_ROUTINE_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_ROUTINE_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_ROUTINE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_DEAL_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_DEAL_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_BARE_GRAPE_VNFAIR_DEAL_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_SWATCH_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_SWATCH_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_SWATCH_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_TEXTURE_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_TEXTURE_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_TEXTURE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_ROUTINE_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_ROUTINE_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_ROUTINE_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_DEAL_TT_9x16_20261222_RUN01_v01",
+        "channel": "TT",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_DEAL_META_FEED_4x5_20261222_RUN01_v01",
+        "channel": "META_FEED",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      },
+      {
+        "asset_id": "RMND_TJLT_R35_EAT_DOTORI_VNTAN_DEAL_SHOPEE_MALL_1x1_20261222_RUN01_v01",
+        "channel": "SHOPEE_MALL",
+        "status": "PENDING_VITA_RUN",
+        "safe_zone_status": "PENDING_VITA_RUN",
+        "file_size_kb": null,
+        "actual_px_size": null,
+        "issues": [],
+        "detail": "Chưa có tệp render từ Vita Dream để đo kích thước/dung lượng thực tế."
+      }
+    ]
+  },
+  "router_circuit_breaker_checks": {
+    "pending_asset_hold": {
+      "stage": "tier2_router",
+      "invoke_vlm_or_stt": false,
+      "decision_node_branch": "pending",
+      "action": "HOLD_PENDING_ASSET",
+      "reason": "Tài sản chưa chạy render trên Vita Dream; giữ trạng thái chờ.",
+      "attempt": "1/2"
+    },
+    "tier1_fail_retry": {
+      "stage": "tier2_router",
+      "invoke_vlm_or_stt": false,
+      "decision_node_branch": "retry",
+      "action": "RETRY_WITH_STRUCTURED_FEEDBACK",
+      "reason": "Tầng 1 chặn sớm (delta_e00); không tốn credit gọi VLM/STT.",
+      "attempt": "1/2"
+    },
+    "tier1_fail_breaker_hitl": {
+      "stage": "tier2_router",
+      "invoke_vlm_or_stt": false,
+      "decision_node_branch": "hitl_review",
+      "action": "ESCALATE_HITL_CIRCUIT_BREAKER",
+      "reason": "Vượt trần 2 vòng tự sửa (delta_e00); đẩy sang duyệt người HITL.",
+      "attempt": "2/2"
+    },
+    "tier1_pass_strict_judge": {
+      "stage": "tier2_router",
+      "invoke_vlm_or_stt": true,
+      "decision_node_branch": "semantic_judge",
+      "action": "RUN_TARGETED_VLM_JUDGE",
+      "reason": "Tầng 1 đạt hoặc bật strict_compliance; gọi Judge Tầng 2 kiểm tra ngữ nghĩa/logo/finish.",
+      "attempt": "1/2"
+    }
+  },
+  "manifest_export": {
+    "path": "data/romand/manifest_template.csv",
+    "column_count": 28,
+    "row_count": 36,
+    "encoding": "utf-8-sig"
+  }
+}
