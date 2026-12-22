@@ -128,7 +128,7 @@ function initLibraryManager() {
 
     const imgCap = document.createElement("p");
     imgCap.className = "text-muted-foreground m-0 text-xs leading-snug";
-    imgCap.textContent = `Ảnh mẫu tham chiếu (${slot.sku_version}). Lô 36 kịch bản đang chờ ảnh chụp RAW chuẩn D65.`;
+    imgCap.textContent = `Ảnh mẫu (${slot.sku_version}). Chờ ảnh chụp RAW D65.`;
     mediaCol.append(well, imgCap);
 
     const infoCol = document.createElement("div");
@@ -184,7 +184,7 @@ function initLibraryManager() {
 
     tbody.innerHTML = "";
     if (countEl) {
-      countEl.textContent = `Đang hiển thị ${filteredSlots.length} trên ${allSlots.length} kịch bản`;
+      countEl.textContent = `${filteredSlots.length} / ${allSlots.length} mẫu`;
     }
 
     if (filteredSlots.length === 0) {
@@ -192,7 +192,7 @@ function initLibraryManager() {
       const td = document.createElement("td");
       td.colSpan = 7;
       td.className = "text-muted-foreground py-10 text-center text-sm";
-      td.textContent = "Không có kịch bản nào khớp điều kiện lọc hiện tại.";
+      td.textContent = "Không có mẫu khớp bộ lọc.";
       tr.append(td);
       tbody.append(tr);
       return;
@@ -217,12 +217,13 @@ function initLibraryManager() {
       thumbWell.append(thumb);
 
       const textWrap = document.createElement("div");
-      textWrap.className = "min-w-0";
+      textWrap.className = "min-w-0 max-w-[340px]";
       const idDiv = document.createElement("div");
-      idDiv.className = "sc-code text-foreground text-[11.5px] font-bold break-all";
+      idDiv.className = "sc-code text-foreground truncate text-[11.5px] font-semibold";
+      idDiv.title = slot.asset_id;
       idDiv.textContent = slot.asset_id;
       const hookDiv = document.createElement("div");
-      hookDiv.className = "text-muted-foreground mt-0.5 line-clamp-1 max-w-[330px] text-xs";
+      hookDiv.className = "text-muted-foreground mt-0.5 line-clamp-1 text-xs";
       hookDiv.textContent = slot.hook_text;
       textWrap.append(idDiv, hookDiv);
       cellWrap.append(thumbWell, textWrap);
@@ -236,7 +237,7 @@ function initLibraryManager() {
       sTop.textContent = `${slot.shade_number_new} ${slot.shade_name}`;
       const sSub = document.createElement("div");
       sSub.className = "text-muted-foreground text-[11px]";
-      sSub.textContent = `Mã cũ ${slot.shade_number_legacy}, ${slot.target_skin_tone}`;
+      sSub.textContent = `Cũ ${slot.shade_number_legacy}, ${slot.target_skin_tone}`;
       tdShade.append(sTop, sSub);
 
       // 3. Góc tiếp cận
@@ -281,7 +282,7 @@ function initLibraryManager() {
       const deDot = document.createElement("span");
       deDot.className = "sc-pill-dot";
       const deTxt = document.createElement("span");
-      deTxt.textContent = slot.delta_e00 === null ? "Chờ đo D65" : String(slot.delta_e00);
+      deTxt.textContent = slot.delta_e00 === null ? "Chờ D65" : String(slot.delta_e00);
       deStatus.append(deDot, deTxt);
       tdDe.append(deStatus);
 

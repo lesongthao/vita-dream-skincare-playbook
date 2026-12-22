@@ -246,10 +246,10 @@ export function initComplianceLinter() {
 
     const labelText =
       result.status === "PASS"
-        ? "Không phát hiện cụm trong danh sách"
+        ? "Đạt tiền kiểm"
         : result.status === "WARN"
-          ? "Có cảnh báo cần chỉnh"
-          : "Chặn trước khi tạo tài sản";
+          ? "Cần chỉnh sửa"
+          : "Chặn tạo tài sản";
 
     verdictBadge.innerHTML = "";
     const vDot = document.createElement("span");
@@ -267,7 +267,7 @@ export function initComplianceLinter() {
 
     tokenEl.textContent = result.token;
     if (statsEl) {
-      statsEl.textContent = `${blockCount} lỗi chặn, ${warnCount} cảnh báo`;
+      statsEl.textContent = `${blockCount} chặn, ${warnCount} cảnh báo`;
     }
 
     renderHighlightedPreview(previewEl, text, result.findings);
@@ -277,7 +277,7 @@ export function initComplianceLinter() {
       const ok = document.createElement("p");
       ok.className = "text-pass border-border bg-surface m-0 rounded border px-3.5 py-3 text-xs leading-relaxed";
       ok.textContent =
-        "Không phát hiện cụm từ rủi ro trong 16 quy tắc tự động. Vẫn cần nhân sự đối chiếu Phiếu công bố sản phẩm mỹ phẩm VN và gắn nhãn quảng cáo hỗ trợ AI trước khi phát hành.";
+        "Không có cụm vi phạm trong 16 quy tắc. Vẫn cần đối chiếu Phiếu công bố mỹ phẩm và gắn nhãn AI trước khi đăng.";
       findingsEl.append(ok);
       return;
     }

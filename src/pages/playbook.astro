@@ -1,7 +1,6 @@
 ---
 /**
- * Trang `/playbook/` — Cổng đọc tài liệu kỹ thuật gốc (PLAYBOOK.md, INPUT_GUIDE.md, SOURCES.md)
- * kèm mục lục neo dính bên trái và mục Bản quyền & Ghi công mã nguồn mở MIT.
+ * Trang `/playbook/` — Cổng đọc 3 tài liệu gốc và ghi công giấy phép MIT.
  */
 import Layout from "@/layouts/Layout.astro";
 import { loadPlaybookDocs } from "@/utils/loadPlaybookData";
@@ -11,19 +10,19 @@ const rawDocs = loadPlaybookDocs();
 const docs = [
   {
     key: "playbook",
-    label: "Playbook kỹ thuật v2",
+    label: "Playbook v2",
     file: "assets/romand/PLAYBOOK.md",
     rendered: renderMarkdownDocument(rawDocs.playbook),
   },
   {
     key: "input",
-    label: "Quy chuẩn đầu vào D65",
+    label: "Chuẩn chụp D65",
     file: "assets/romand/INPUT_GUIDE.md",
     rendered: renderMarkdownDocument(rawDocs.inputGuide),
   },
   {
     key: "sources",
-    label: "Kiểm kê nguồn ảnh SHA-256",
+    label: "Nguồn ảnh SHA-256",
     file: "assets/romand/anchors/SOURCES.md",
     rendered: renderMarkdownDocument(rawDocs.sources),
   },
@@ -31,23 +30,19 @@ const docs = [
 ---
 
 <Layout
-  title="Tài liệu gốc và Giấy phép MIT (rom&nd Playbook)"
-  description="Toàn văn PLAYBOOK.md, INPUT_GUIDE.md và SOURCES.md bản v2 cho dòng son rom&nd The Juicy Lasting Tint (Renewed 3,5 g) kèm ghi công giấy phép MIT."
+  title="Tài liệu gốc (rom&nd Playbook)"
+  description="Toàn văn PLAYBOOK.md, INPUT_GUIDE.md, SOURCES.md và ghi công giấy phép MIT."
 >
-  <div class="sc-shell space-y-8 py-9 md:py-12">
-    <header class="border-border space-y-4 border-b pb-6">
-      <div class="space-y-1.5">
-        <span class="sc-kicker">Phân hệ 05 / Hồ sơ đặc tả kỹ thuật và kiểm kê nguồn</span>
+  <div class="sc-shell space-y-6 py-7 md:py-10">
+    <header class="border-border space-y-3 border-b pb-5">
+      <div class="space-y-1">
+        <span class="sc-kicker">Phân hệ 05 / Đặc tả gốc</span>
         <h1 class="sc-display text-foreground m-0 text-3xl font-semibold md:text-4xl">
-          Tài liệu gốc Playbook, chuẩn chụp D65 và giấy phép
+          Tài liệu gốc và giấy phép
         </h1>
-        <p class="text-muted-foreground m-0 max-w-3xl text-sm leading-relaxed">
-          Nội dung được kết xuất trực tiếp lúc đóng gói từ 3 tệp Markdown gốc trong thư mục{" "}
-          <code class="sc-tag-code">assets/romand/</code>. Chọn thẻ bên dưới để chuyển tài liệu.
-        </p>
       </div>
 
-      <div class="flex flex-wrap gap-2 pt-1" role="tablist" aria-label="Chọn tài liệu Markdown">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Chọn tài liệu Markdown">
         {
           docs.map((doc, idx) => (
             <button
@@ -64,9 +59,9 @@ const docs = [
       </div>
     </header>
 
-    <div class="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+    <div class="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
       <aside class="lg:sticky lg:top-20 lg:self-start">
-        <div class="text-foreground mb-2.5 text-xs font-semibold">Mục lục tài liệu đang mở</div>
+        <div class="text-foreground mb-2 text-xs font-semibold">Mục lục</div>
         {
           docs.map((doc, idx) => (
             <nav
@@ -87,28 +82,26 @@ const docs = [
               ))}
               <a
                 href="#ban-quyen-va-ghi-cong"
-                class="border-border text-foreground mt-3 block border-t pt-2.5 font-medium no-underline hover:underline"
+                class="border-border text-foreground mt-3 block border-t pt-2 font-medium no-underline hover:underline"
               >
-                Bản quyền và Ghi công MIT
+                Ghi công MIT
               </a>
             </nav>
           ))
         }
       </aside>
 
-      <div class="min-w-0 space-y-6">
+      <div class="min-w-0 space-y-5">
         {
           docs.map((doc, idx) => (
             <article
               data-doc-panel={doc.key}
-              class:list={["sc-monolith p-6 sm:p-8", idx !== 0 && "hidden"]}
+              class:list={["sc-monolith p-5 sm:p-7", idx !== 0 && "hidden"]}
             >
-              <div class="border-border text-muted-foreground mb-6 flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-xs">
+              <div class="border-border text-muted-foreground mb-5 flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 text-xs">
                 <span class="sc-code font-medium">{doc.file}</span>
                 {doc.rendered.frontmatter.version && (
-                  <span class="sc-num">
-                    Phiên bản {doc.rendered.frontmatter.version}
-                  </span>
+                  <span class="sc-num">v{doc.rendered.frontmatter.version}</span>
                 )}
               </div>
               <div class="app-prose" set:html={doc.rendered.html} />
@@ -118,36 +111,17 @@ const docs = [
 
         <section
           id="ban-quyen-va-ghi-cong"
-          class="sc-monolith scroll-mt-24 space-y-3.5 p-6 sm:p-8"
+          class="sc-monolith scroll-mt-24 space-y-2.5 p-5 sm:p-6"
         >
-          <span class="sc-kicker">Minh bạch bản quyền phần mềm và hình ảnh</span>
-          <h2 class="sc-display text-foreground m-0 text-xl font-semibold">
-            Bản quyền và Ghi công mã nguồn mở
+          <h2 class="sc-display text-foreground m-0 text-lg font-semibold">
+            Bản quyền và ghi công
           </h2>
-          <ul class="text-muted-foreground m-0 list-disc space-y-2 pl-5 text-sm leading-relaxed">
-            <li>
-              <strong class="text-foreground font-semibold">satnaing/astro-paper (MIT License):</strong> cấu trúc
-              điều hướng ngữ nghĩa, liên kết bỏ qua đầu trang và tiện ích đường dẫn cơ sở.
-            </li>
-            <li>
-              <strong class="text-foreground font-semibold">Cytoscape.js và cytoscape-dagre (MIT License):</strong>{" "}
-              thư viện dựng và tự động xếp bố cục đồ thị quy trình trên trang{" "}
-              <code class="sc-tag-code">/workflow/</code>.
-            </li>
-            <li>
-              <strong class="text-foreground font-semibold">Astro, Tailwind CSS và marked (MIT License):</strong>{" "}
-              công cụ đóng gói trang tĩnh, hệ thống biến giao diện và bộ chuyển đổi Markdown.
-            </li>
-            <li>
-              <strong class="text-foreground font-semibold">IBM Plex Sans và IBM Plex Mono (SIL OFL 1.1):</strong>{" "}
-              họ phông chữ kỹ thuật và biên tập hỗ trợ đầy đủ dấu tiếng Việt cùng chữ số thẳng cột.
-            </li>
-            <li>
-              <strong class="text-foreground font-semibold">Tư liệu hình ảnh sản phẩm rom&amp;nd:</strong> toàn bộ
-              ảnh thỏi son, thử màu môi, bảng màu Hàn và logo thuộc bản quyền{" "}
-              <em>rom&amp;nd / iFamilySC Co., Ltd.</em>, chỉ sử dụng cho mục đích nghiên cứu kỹ thuật
-              và bài tập học phần nội bộ, không sử dụng thương mại.
-            </li>
+          <ul class="text-muted-foreground m-0 list-disc space-y-1.5 pl-5 text-sm">
+            <li><strong class="text-foreground font-semibold">astro-paper (MIT):</strong> khung điều hướng và tiện ích đường dẫn.</li>
+            <li><strong class="text-foreground font-semibold">Cytoscape.js &amp; dagre (MIT):</strong> dựng và xếp bố cục sơ đồ.</li>
+            <li><strong class="text-foreground font-semibold">Astro, Tailwind CSS, marked (MIT):</strong> đóng gói tĩnh và chuyển đổi Markdown.</li>
+            <li><strong class="text-foreground font-semibold">IBM Plex Sans &amp; Mono (OFL 1.1):</strong> phông chữ chính.</li>
+            <li><strong class="text-foreground font-semibold">Ảnh sản phẩm rom&amp;nd:</strong> bản quyền iFamilySC, dùng đối chiếu học thuật nội bộ.</li>
           </ul>
         </section>
       </div>

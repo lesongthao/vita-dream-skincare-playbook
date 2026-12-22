@@ -78,7 +78,7 @@ const entries: SearchEntry[] = [
       type="text"
       role="searchbox"
       enterkeyhint="search"
-      placeholder="Tìm màu son, bước quy trình, mã quy tắc CR01 đến CR16 hoặc kịch bản..."
+      placeholder="Tìm màu, bước luồng, CR01 đến CR16..."
       class="sc-input border-0 bg-transparent px-1"
       autocomplete="off"
     />
@@ -100,8 +100,8 @@ const entries: SearchEntry[] = [
   ></div>
 
   <div class="border-border bg-surface-subtle text-muted-foreground flex shrink-0 items-center justify-between border-t px-4 py-2 text-xs">
-    <span>Hỗ trợ gõ tiếng Việt có dấu hoặc không dấu</span>
-    <span class="sc-num font-semibold">{entries.length} mục tra cứu</span>
+    <span>Hỗ trợ có dấu / không dấu</span>
+    <span class="sc-num font-semibold">{entries.length} mục</span>
   </div>
 
   <script type="application/json" id="quick-search-index" is:inline set:html={toSafeJsonScript(entries)} />

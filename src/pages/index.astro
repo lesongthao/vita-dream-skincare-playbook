@@ -1,7 +1,6 @@
 ---
 /**
- * Trang chủ `/` — Cổng giới thiệu & hồ sơ thực nghiệm phong cách Biên tập Kỹ thuật (Swiss Editorial).
- * Phông chữ IBM Plex Sans sắc gọn, nền giấy ấm tự nhiên, không sao vũ trụ, không khung viên thuốc AI.
+ * Trang chủ `/` — Tổng quan gọn, ít chữ, ưu tiên số liệu thực chứng và ảnh mẫu chuẩn D65.
  */
 import Layout from "@/layouts/Layout.astro";
 import BrandEmblems from "@/components/BrandEmblems.astro";
@@ -18,57 +17,68 @@ const renewedMeta = sku.legacy_version_warning.comparison["renewed_3.5g"];
 const legacyMeta = sku.legacy_version_warning.comparison["legacy_5.5g"];
 const wfStats = qc.workflow_validation.stats;
 const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
+
+const runCardMeta = [
+  {
+    title: "Lượt 3 (Toàn luồng)",
+    badge: "Giới hạn 50k ký tự",
+    note: "Đạt 5 bước đầu (36.008 ký tự). Dừng ở tiền kiểm do vượt ngưỡng chuỗi.",
+  },
+  {
+    title: "Lượt 4 (JSON gọn 4.723 ký tự)",
+    badge: "Chặn về duyệt tay",
+    note: "19/26 bước mới, sinh 16 tài sản. Tiền kiểm đạt; hậu kiểm chặn sang duyệt tay.",
+  },
+  {
+    title: "Lượt 5 (Chạy lại chọn lọc)",
+    badge: "Chặn về duyệt tay",
+    note: "Veo 3.1 Lite 9:16, siết prompt. Hậu kiểm đọc đủ 8/8 tệp trượt để duyệt tay.",
+  },
+] as const;
 ---
 
 <Layout
   title="rom&nd The Juicy Lasting Tint (Playbook ngày 1)"
-  description="Hệ thống đặc tả kỹ thuật và bằng chứng chạy thực tế quy trình quảng cáo chặn lỗi cho dòng son rom&nd The Juicy Lasting Tint bản Renewed 3,5 g trên Vita Dream."
+  description="Đặc tả kỹ thuật và bằng chứng chạy thực tế quy trình quảng cáo chặn lỗi cho dòng son rom&nd The Juicy Lasting Tint bản Renewed 3,5 g trên Vita Dream."
 >
-  <!-- Khối 1: Hero biên tập phẳng + Buồng ảnh studio D65 -->
-  <section class="pt-9 pb-10 md:pt-12 md:pb-14">
-    <div class="sc-shell space-y-10">
-      <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12">
-        <div class="space-y-5 pt-1">
-          <div class="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium">
-            <StatusPill tone="pass" label="Đã chạy thực nghiệm 3 lượt trên Vita Dream" />
+  <!-- Khối 1: Hero biên tập gọn + Ảnh studio D65 -->
+  <section class="pt-7 pb-8 md:pt-10 md:pb-12">
+    <div class="sc-shell space-y-8">
+      <div class="grid items-center gap-7 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+        <div class="space-y-4">
+          <div class="text-muted-foreground flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium">
+            <StatusPill tone="pass" label="Đã kiểm chứng Run 3 đến Run 5" />
             <span class="text-border-strong hidden select-none sm:inline" aria-hidden="true">/</span>
-            <span>Phiên bản mục tiêu: Renewed 3,5 g</span>
+            <span>Renewed 3,5 g</span>
           </div>
 
-          <h1 class="sc-display text-foreground m-0 text-[clamp(1.95rem,3.6vw,2.95rem)] font-semibold">
-            Quy trình sản xuất quảng cáo chặn lỗi cho dòng son The Juicy Lasting Tint
+          <h1 class="sc-display text-foreground m-0 text-[clamp(1.85rem,3.4vw,2.75rem)] font-semibold">
+            Quy trình quảng cáo chặn lỗi cho The Juicy Lasting Tint
           </h1>
 
-          <p class="text-muted-foreground m-0 max-w-xl text-[15px] leading-relaxed">
-            Đặc tả kỹ thuật 5 chặng khép kín trên Vita Dream cho bản{" "}
-            <strong class="text-foreground font-semibold">Renewed 3,5 g</strong>{" "}
-            với 3 sắc màu chủ lực (<span class="text-foreground font-medium">#02 Nucadamia</span>,{" "}
-            <span class="text-foreground font-medium">#03 Bare Grape</span>,{" "}
-            <span class="text-foreground font-medium">#13 Eat Dotori</span>). Tiền kiểm 16 quy tắc
-            Luật Quảng cáo Việt Nam trước khi gọi mô hình sinh tài sản và đo sai lệch màu{" "}
-            <code class="sc-tag-code">ΔE00</code> theo chuẩn{" "}
-            <code class="sc-tag-code">CIEDE2000</code> trước khi xuất bảng bàn giao.
+          <p class="text-muted-foreground m-0 max-w-lg text-[15px] leading-relaxed">
+            5 chặng trên Vita Dream: tiền kiểm 16 quy tắc trước khi tạo ảnh/video, đo sai lệch màu
+            ΔE00 chuẩn D65 trước khi xuất bàn giao.
           </p>
 
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
             <a href={withBase("/workflow/")} class="sc-btn sc-btn-primary">
               <BrandEmblems name="workflow" size={15} />
-              <span>Mở sơ đồ 26 bước</span>
+              <span>Sơ đồ 26 bước</span>
             </a>
             <a href={withBase("/lab/")} class="sc-btn">
               <BrandEmblems name="shield" size={15} />
-              <span>Phòng kiểm định</span>
+              <span>Kiểm định</span>
             </a>
             <a href={withBase("/shades/")} class="sc-btn">
-              <span>Hồ sơ 3 màu son</span>
+              <span>Bảng màu</span>
             </a>
           </div>
         </div>
 
-        <!-- Khung ảnh tham chiếu trên giấy trắng chuẩn D65 -->
-        <div class="sc-monolith space-y-3 p-4">
+        <div class="sc-monolith space-y-3 p-3.5">
           <div class="flex items-baseline justify-between gap-2 text-xs">
-            <span class="text-foreground font-medium">Ảnh mẫu tham chiếu bản Renewed 3,5 g</span>
+            <span class="text-foreground font-medium">Dàn thỏi Renewed 3,5 g</span>
             <span class="sc-num text-muted-foreground">1500 x 1500 px</span>
           </div>
 
@@ -76,8 +86,8 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
             type="button"
             data-lightbox-src={withBase(sku.lineup_path)}
             data-lightbox-title="Dàn thỏi rom&nd The Juicy Lasting Tint (Renewed 3,5 g)"
-            data-lightbox-subtitle="Ảnh tham chiếu studio 1500 x 1500 px đã kiểm tra mã băm SHA-256"
-            data-lightbox-note="Vỏ nhựa ngoài trong suốt bóng 2 lớp, nắp trong bóng cùng tông màu có logo rom&nd dập viền mảnh và chữ in dọc trên thân."
+            data-lightbox-subtitle="1500 x 1500 px (đã kiểm SHA-256)"
+            data-lightbox-note="Vỏ trong suốt bóng 2 lớp, nắp trong đồng màu, logo rom&nd khắc viền mảnh."
             class="sc-studio-well group relative block w-full text-left"
           >
             <img
@@ -85,16 +95,16 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
               alt="Dàn thỏi son rom&nd The Juicy Lasting Tint bản Renewed 3,5 g vỏ bóng 2 lớp"
               width="1500"
               height="1500"
-              class="aspect-[16/10.5] w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+              class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
             />
           </button>
 
-          <div class="border-border grid gap-3 border-t pt-3 sm:grid-cols-3">
+          <div class="border-border grid gap-2.5 border-t pt-2.5 sm:grid-cols-3">
             {
               sku.shades.map((s) => (
                 <a
                   href={withBase(`/shades/#${s.shade_key}`)}
-                  class="hover:text-foreground flex items-center gap-2.5 no-underline transition-colors"
+                  class="hover:text-foreground flex items-center gap-2 no-underline transition-colors"
                 >
                   <span
                     class="border-border-strong h-3.5 w-3.5 shrink-0 rounded-[2px] border"
@@ -105,7 +115,7 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
                       {s.shade_number_new} {s.shade_name}
                     </div>
                     <div class="sc-num text-muted-foreground text-[11px]">
-                      Mã cũ {s.shade_number_legacy}
+                      Cũ {s.shade_number_legacy}
                     </div>
                   </div>
                 </a>
@@ -115,143 +125,139 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
         </div>
       </div>
 
-      <!-- Dải 4 chỉ số kẻ vạch mảnh (Hairline KPI Strip) -->
+      <!-- Dải 4 chỉ số ngắn gọn -->
       <div class="sc-metrics-dock">
         <div class="sc-metric-cell">
-          <div class="text-muted-foreground text-xs font-medium">Kiểm chứng trên Vita Dream</div>
+          <div class="text-muted-foreground text-xs font-medium">Chạy thật Vita Dream</div>
           <div class="sc-display sc-num text-foreground mt-1 text-xl font-semibold">
-            Run 3 đến Run 5
+            Run 3 đến 5
           </div>
-          <p class="text-muted-foreground m-0 mt-1 text-xs leading-snug">
-            Tiền kiểm đạt, cổng QC chặn đúng lỗi và chuyển sang bước duyệt tay.
+          <p class="text-muted-foreground m-0 mt-0.5 text-xs">
+            QC chặn lỗi, chuyển duyệt tay.
           </p>
         </div>
 
         <div class="sc-metric-cell">
-          <div class="text-muted-foreground text-xs font-medium">Bộ kiểm thử tự động</div>
+          <div class="text-muted-foreground text-xs font-medium">Kiểm thử tự động</div>
           <div class="sc-display sc-num text-pass mt-1 text-xl font-semibold">
-            47 / 47 bài đạt
+            47 / 47 đạt
           </div>
-          <p class="text-muted-foreground m-0 mt-1 text-xs leading-snug">
-            Kiểm định cấu trúc đồ thị, công thức đo màu và bộ lọc 16 quy tắc.
+          <p class="text-muted-foreground m-0 mt-0.5 text-xs">
+            Đồ thị, ΔE00 và 16 quy tắc.
           </p>
         </div>
 
         <div class="sc-metric-cell">
-          <div class="text-muted-foreground text-xs font-medium">Cấu trúc sơ đồ v2</div>
+          <div class="text-muted-foreground text-xs font-medium">Sơ đồ bản v2</div>
           <div class="sc-display sc-num text-foreground mt-1 text-xl font-semibold">
-            {wfStats.node_count} bước, {wfStats.edge_count} liên kết
+            {wfStats.node_count} bước / {wfStats.edge_count} cạnh
           </div>
-          <p class="text-muted-foreground m-0 mt-1 text-xs leading-snug">
-            {wfStats.if_count} cổng điều kiện, {wfStats.foreach_count} nhóm vòng lặp, {wfStats.error_count} lỗi cấu trúc.
+          <p class="text-muted-foreground m-0 mt-0.5 text-xs">
+            {wfStats.if_count} cổng điều kiện, {wfStats.foreach_count} vòng lặp, {wfStats.error_count} lỗi.
           </p>
         </div>
 
         <div class="sc-metric-cell">
-          <div class="text-muted-foreground text-xs font-medium">Độ chính xác đo màu</div>
+          <div class="text-muted-foreground text-xs font-medium">Sai số CIEDE2000</div>
           <div class="sc-display sc-num text-foreground mt-1 text-xl font-semibold">
-            Sai số {maxErr}
+            {maxErr}
           </div>
-          <p class="text-muted-foreground m-0 mt-1 text-xs leading-snug">
-            Đối chiếu trên 8 vector chuẩn CIEDE2000 của Sharma và cộng sự.
+          <p class="text-muted-foreground m-0 mt-0.5 text-xs">
+            So trên 8 vector chuẩn Sharma.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Khối 2: Bằng chứng chạy thực tế trên Vita Dream -->
-  <section class="sc-shell py-8 md:py-12">
-    <div class="space-y-6">
-      <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl space-y-1">
-          <span class="sc-kicker">01 / Nhật ký thực nghiệm ngày {runLog.recorded_date}</span>
+  <!-- Khối 2: Nhật ký chạy thật -->
+  <section class="sc-shell py-6 md:py-9">
+    <div class="space-y-4">
+      <div class="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
+        <div class="space-y-0.5">
+          <span class="sc-kicker">01 / Thực nghiệm ngày {runLog.recorded_date}</span>
           <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
-            Kết quả chạy thật từ đầu tới cuối trên Vita Dream
+            Kết quả chạy thật trên Vita Dream
           </h2>
-          <p class="text-muted-foreground m-0 text-sm leading-relaxed">
-            Quy trình được vận hành thực tế để kiểm chứng cơ chế chặn an toàn. Cổng tiền kiểm câu chữ
-            cho qua, trong khi cổng hậu kiểm phát hiện sai lệch tỷ lệ và màu sắc nên tự động ngắt
-            trước bước xuất bảng bàn giao.
-          </p>
         </div>
-        <StatusPill tone="pending" label="Lô 36 kịch bản chờ ảnh RAW chuẩn D65" />
+        <StatusPill tone="pending" label="36 mẫu chờ ảnh RAW D65" />
       </div>
 
       <div class="grid gap-4 lg:grid-cols-3">
         {
-          runLog.runs.map((run) => (
-            <article class="sc-monolith flex flex-col justify-between gap-4 p-5">
-              <div class="space-y-2.5">
-                <div class="border-border space-y-1.5 border-b pb-2.5">
+          runLog.runs.map((run, idx) => {
+            const meta = runCardMeta[idx];
+            return (
+              <article class="sc-monolith flex flex-col justify-between gap-3.5 p-4 sm:p-5">
+                <div class="space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="sc-display text-foreground m-0 text-[15px] font-semibold leading-snug">
+                      {meta?.title ?? run.run_label}
+                    </h3>
+                  </div>
                   <StatusPill
                     tone={run.result === "RUNTIME_ERROR" ? "fail" : "warn"}
-                    label={run.result === "RUNTIME_ERROR" ? "Giới hạn 50k ký tự" : "Chặn về duyệt tay"}
+                    label={meta?.badge ?? run.result}
                   />
-                  <h3 class="sc-display text-foreground m-0 text-[15px] font-semibold leading-snug">
-                    {run.run_label}
-                  </h3>
+                  <p class="text-muted-foreground m-0 text-[13px] leading-relaxed">
+                    {meta?.note ?? run.summary}
+                  </p>
                 </div>
-                <p class="text-muted-foreground m-0 text-[13px] leading-relaxed">{run.summary}</p>
-              </div>
 
-              <div class="border-border flex items-center justify-between border-t pt-3 text-xs">
-                <span class="sc-num text-muted-foreground">
-                  Số dư: {run.credit_before.toLocaleString("vi-VN")} còn {run.credit_after.toLocaleString("vi-VN")}
-                </span>
-                <span class="sc-num text-foreground font-semibold">
-                  {run.credit_delta.toLocaleString("vi-VN")} credit
-                </span>
-              </div>
-            </article>
-          ))
+                <div class="border-border flex items-center justify-between border-t pt-2.5 text-xs">
+                  <span class="sc-num text-muted-foreground">
+                    {run.credit_before.toLocaleString("vi-VN")} còn {run.credit_after.toLocaleString("vi-VN")}
+                  </span>
+                  <span class="sc-num text-foreground font-semibold">
+                    {run.credit_delta.toLocaleString("vi-VN")} credit
+                  </span>
+                </div>
+              </article>
+            );
+          })
         }
       </div>
 
-      <div class="border-border flex flex-col gap-2 border-t pt-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <span class="text-muted-foreground">
-          Đã ẩn toàn bộ mã định danh nội bộ, đường dẫn có chữ ký và email trước khi xuất bản. Số
-          credit đối soát theo số dư quỹ chung do API thống kê từng bước trả mã HTTP 406.
+          Đã ẩn toàn bộ mã định danh nội bộ và đường dẫn ký trước khi xuất bản.
         </span>
         <a
           href={withBase("/workflow/#ket-qua-chay-thuc")}
           class="text-foreground shrink-0 font-medium underline underline-offset-4"
         >
-          Xem bảng 6 tiêu chí hậu kiểm Lượt 5
+          6 tiêu chí hậu kiểm Lượt 5
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Khối 3: Đối chiếu bao bì Renewed 3,5 g và Legacy 5,5 g -->
-  <section class="sc-shell py-8 md:py-12">
-    <div class="sc-monolith space-y-7 p-5 sm:p-7">
-      <div class="border-border flex flex-col gap-2 border-b pb-5 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl space-y-1">
-          <span class="sc-kicker">02 / Kiểm soát nhầm lẫn phiên bản bao bì</span>
+  <!-- Khối 3: Phân biệt vỏ Renewed 3,5 g và Legacy 5,5 g -->
+  <section class="sc-shell py-6 md:py-9">
+    <div class="sc-monolith space-y-5 p-5 sm:p-6">
+      <div class="border-border flex flex-col gap-1.5 border-b pb-4 md:flex-row md:items-end md:justify-between">
+        <div class="space-y-0.5">
+          <span class="sc-kicker">02 / Chống nhầm phiên bản bao bì</span>
           <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
-            Phân biệt vỏ mới Renewed 3,5 g và vỏ cũ Legacy 5,5 g
+            Vỏ mới 3,5 g và vỏ cũ 5,5 g
           </h2>
-          <p class="text-muted-foreground m-0 text-sm leading-relaxed">
-            {sku.legacy_version_warning.summary}
-          </p>
         </div>
         <span class="text-muted-foreground text-xs font-medium">
-          Quy tắc bắt buộc: ghi đủ tên màu, bản 3,5 g và mã số mới
+          Luôn ghi kèm tên màu, bản 3,5 g và mã số mới
         </span>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="grid gap-5 md:grid-cols-2">
         <figure class="m-0 flex flex-col">
-          <div class="mb-2.5 flex items-center justify-between gap-2 text-xs">
-            <StatusPill tone="pass" label="Mục tiêu sản xuất: Renewed 3,5 g" />
+          <div class="mb-2 flex items-center justify-between gap-2 text-xs">
+            <StatusPill tone="pass" label="Mục tiêu: Renewed 3,5 g" />
             <span class="sc-num text-foreground font-semibold">#02 Nucadamia</span>
           </div>
           <button
             type="button"
             data-lightbox-src={withBase(nucadamia.anchor_packshot_path)}
-            data-lightbox-title="Renewed 3,5 g: #02 Nucadamia (mục tiêu sản xuất)"
-            data-lightbox-subtitle={`Mã vạch GS1 ${nucadamia.gs1_barcode} (1000 x 1000 px)`}
+            data-lightbox-title="Renewed 3,5 g: #02 Nucadamia"
+            data-lightbox-subtitle={`GS1 ${nucadamia.gs1_barcode} (1000 x 1000 px)`}
             data-lightbox-note={renewedMeta.packaging}
             class="sc-studio-well block w-full"
           >
@@ -260,26 +266,24 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
               alt="Thỏi son rom&nd Renewed 3,5 g #02 Nucadamia vỏ bóng trong suốt 2 lớp"
               width="1000"
               height="1000"
-              class="aspect-square max-h-[300px] w-full object-contain p-4"
+              class="aspect-square max-h-[260px] w-full object-contain p-3"
             />
           </button>
-          <figcaption class="text-muted-foreground mt-2.5 text-xs leading-relaxed">
-            <strong class="text-foreground font-semibold">Vỏ ngoài trong suốt bóng 2 lớp</strong>, nắp trong bóng
-            đồng màu, logo <code class="sc-tag-code">rom&amp;nd</code> khắc viền mảnh quanh nắp, thân in
-            dọc cụm từ có chữ <em>The</em> đứng đầu.
+          <figcaption class="text-muted-foreground mt-2 text-xs">
+            <strong class="text-foreground font-semibold">Vỏ bóng trong 2 lớp</strong>, logo rom&amp;nd mảnh, chữ thân có từ <em>The</em>.
           </figcaption>
         </figure>
 
         <figure class="m-0 flex flex-col">
-          <div class="mb-2.5 flex items-center justify-between gap-2 text-xs">
-            <StatusPill tone="warn" label="Bản cũ đối chiếu: Legacy 5,5 g (không trộn)" />
+          <div class="mb-2 flex items-center justify-between gap-2 text-xs">
+            <StatusPill tone="warn" label="Đối chiếu: Legacy 5,5 g (không trộn)" />
             <span class="sc-num text-muted-foreground font-semibold">#23 Nucadamia</span>
           </div>
           <button
             type="button"
             data-lightbox-src={withBase(nucadamia.legacy_packshot_path)}
-            data-lightbox-title="Legacy 5,5 g: #23 Nucadamia (chỉ dùng đối chiếu tránh nhầm)"
-            data-lightbox-subtitle="Phiên bản cũ 5,5 g (800 x 800 px)"
+            data-lightbox-title="Legacy 5,5 g: #23 Nucadamia (chỉ đối chiếu)"
+            data-lightbox-subtitle="800 x 800 px"
             data-lightbox-note={legacyMeta.packaging}
             class="sc-studio-well block w-full"
           >
@@ -288,26 +292,25 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
               alt="Thỏi son đối chiếu bản cũ Legacy 5,5 g #23 Nucadamia vỏ nhựa đục mờ"
               width="800"
               height="800"
-              class="aspect-square max-h-[300px] w-full object-contain p-4 opacity-95"
+              class="aspect-square max-h-[260px] w-full object-contain p-3 opacity-95"
             />
           </button>
-          <figcaption class="text-muted-foreground mt-2.5 text-xs leading-relaxed">
-            <strong class="text-foreground font-semibold">Vỏ trụ nhựa đục mờ</strong> đồng màu son, không có lớp
-            nhựa trong bọc ngoài, dòng chữ in dọc trên thân không có từ <em>The</em> ở đầu.
+          <figcaption class="text-muted-foreground mt-2 text-xs">
+            <strong class="text-foreground font-semibold">Vỏ nhựa đục mờ</strong>, chữ dọc không có từ <em>The</em> ở đầu.
           </figcaption>
         </figure>
       </div>
 
       <div class="sc-table-wrap">
-        <table class="sc-table min-w-[640px]">
+        <table class="sc-table min-w-[600px]">
           <thead>
             <tr>
-              <th>Tên màu son</th>
-              <th>Mã mới (3,5 g)</th>
-              <th>Mã cũ (5,5 g)</th>
-              <th>Mã vạch GS1</th>
-              <th>Nhóm sắc độ</th>
-              <th>Tông da ưu tiên</th>
+              <th>Màu son</th>
+              <th>Mã 3,5 g</th>
+              <th>Mã cũ 5,5 g</th>
+              <th>Mã GS1</th>
+              <th>Sắc độ</th>
+              <th>Tông da</th>
             </tr>
           </thead>
           <tbody>
@@ -317,7 +320,7 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
                   <td class="font-medium">
                     <a
                       href={withBase(`/shades/#${s.shade_key}`)}
-                      class="text-foreground inline-flex items-center gap-2.5 no-underline hover:underline"
+                      class="text-foreground inline-flex items-center gap-2 no-underline hover:underline"
                     >
                       <span
                         class="border-border-strong h-3 w-3 shrink-0 rounded-[2px] border"
@@ -340,29 +343,29 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
     </div>
   </section>
 
-  <!-- Khối 4: Bảng 8 cải tiến kỹ thuật từ v1 sang v2 -->
-  <section class="sc-shell py-8 md:py-12">
-    <div class="space-y-5">
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div class="space-y-1">
-          <span class="sc-kicker">03 / Đối chiếu kiến trúc hai thế hệ</span>
+  <!-- Khối 4: So sánh v1 -> v2 -->
+  <section class="sc-shell py-6 md:py-9">
+    <div class="space-y-4">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div class="space-y-0.5">
+          <span class="sc-kicker">03 / Nâng cấp kiến trúc</span>
           <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
-            8 điểm nâng cấp từ bản v1 (SOLA LAB) lên bản v2 (rom&amp;nd)
+            8 điểm sửa từ v1 lên v2
           </h2>
         </div>
         <a href={withBase("/workflow/")} class="sc-btn sc-btn-sm">
-          <span>Kiểm tra trên sơ đồ tương tác</span>
+          <span>Mở sơ đồ</span>
         </a>
       </div>
 
       <div class="sc-table-wrap">
-        <table class="sc-table min-w-[720px]">
+        <table class="sc-table min-w-[640px]">
           <thead>
             <tr>
-              <th>STT</th>
-              <th>Hạng mục kỹ thuật</th>
-              <th>Bản v1 (SOLA LAB trước đây)</th>
-              <th>Bản v2 (rom&amp;nd đã hoàn thiện)</th>
+              <th>#</th>
+              <th>Hạng mục</th>
+              <th>Bản v1 (SOLA LAB)</th>
+              <th>Bản v2 (rom&amp;nd)</th>
             </tr>
           </thead>
           <tbody>
@@ -372,7 +375,7 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
                   <td class="sc-num text-muted-foreground font-medium">
                     {String(index + 1).padStart(2, "0")}
                   </td>
-                  <td class="font-semibold">{row.topic}</td>
+                  <td class="font-semibold whitespace-nowrap">{row.topic}</td>
                   <td class="text-muted-foreground">{row.v1}</td>
                   <td>{row.v2}</td>
                 </tr>
@@ -384,29 +387,27 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
     </div>
   </section>
 
-  <!-- Khối 5: Danh mục 5 phân hệ chuyên sâu -->
-  <section class="sc-shell pt-4 pb-8">
-    <div class="border-border space-y-4 border-t pt-8">
-      <span class="sc-kicker">04 / Mục lục 5 phân hệ kỹ thuật</span>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+  <!-- Khối 5: 5 phân hệ -->
+  <section class="sc-shell pt-3 pb-6">
+    <div class="border-border space-y-3.5 border-t pt-6">
+      <span class="sc-kicker">04 / Phân hệ chi tiết</span>
+      <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
         {
           NAV_ITEMS.slice(1).map((item, idx) => (
             <a
               href={withBase(item.href)}
-              class="sc-monolith hover:border-border-strong group flex flex-col justify-between gap-3 p-4 no-underline transition-colors"
+              class="sc-monolith hover:border-border-strong group flex flex-col justify-between gap-2.5 p-4 no-underline transition-colors"
             >
-              <div class="space-y-1.5">
-                <span class="sc-num text-muted-foreground text-xs font-medium">
-                  0{idx + 1}
-                </span>
+              <div class="space-y-1">
+                <span class="sc-num text-muted-foreground text-xs">0{idx + 1}</span>
                 <div class="sc-display text-foreground text-[15px] font-semibold group-hover:underline">
                   {item.label}
                 </div>
-                <p class="text-muted-foreground m-0 text-xs leading-relaxed">
+                <p class="text-muted-foreground m-0 text-xs leading-snug">
                   {item.summary}
                 </p>
               </div>
-              <span class="text-foreground text-xs font-medium">Xem chi tiết</span>
+              <span class="text-foreground text-xs font-medium">Mở</span>
             </a>
           ))
         }

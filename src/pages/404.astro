@@ -8,18 +8,17 @@ import { withBase } from "@/utils/withBase";
     <div class="sc-monolith max-w-lg space-y-4 p-7 sm:p-8">
       <span class="sc-kicker">Mã lỗi 404</span>
       <h1 class="sc-display text-foreground m-0 text-2xl font-semibold sm:text-3xl">
-        Trang yêu cầu không tồn tại
+        Không tìm thấy trang
       </h1>
       <p class="text-muted-foreground m-0 text-sm leading-relaxed">
-        Đường dẫn có thể đã thay đổi khi nâng cấp hệ thống lên bản v2 (rom&amp;nd). Bạn có thể quay
-        lại trang Tổng quan hoặc nhấn <span class="sc-tag-code">Ctrl+K</span> để tìm nhanh.
+        Đường dẫn không tồn tại. Quay về Tổng quan hoặc nhấn <span class="sc-tag-code">Ctrl+K</span> để tìm nhanh.
       </p>
       <div class="flex flex-wrap gap-2.5 pt-1">
         <a href={withBase("/")} class="sc-btn sc-btn-primary">
-          <span>Về trang Tổng quan</span>
+          <span>Tổng quan</span>
         </a>
         <a href={withBase("/workflow/")} class="sc-btn">
-          <span>Mở sơ đồ 26 bước</span>
+          <span>Sơ đồ 26 bước</span>
         </a>
       </div>
     </div>

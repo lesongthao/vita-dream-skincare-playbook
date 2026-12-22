@@ -30,7 +30,7 @@ const currentPath = Astro.url.pathname;
       </span>
       <span class="text-border-strong text-xs select-none" aria-hidden="true">/</span>
       <span class="sc-num text-muted-foreground text-xs font-medium">
-        3,5 g {SITE_CONFIG.shortTitle}
+        {SITE_CONFIG.shortTitle}
       </span>
     </a>
 
@@ -61,7 +61,7 @@ const currentPath = Astro.url.pathname;
         aria-label="Mở hộp thoại tìm nhanh (Ctrl+K)"
       >
         <BrandEmblems name="search" size={14} />
-        <span class="hidden sm:inline">Tìm kiếm</span>
+        <span class="hidden sm:inline">Tìm</span>
         <span class="sc-code text-muted-foreground hidden pl-1 text-[11px] sm:inline">
           Ctrl+K
         </span>
@@ -76,11 +76,11 @@ const currentPath = Astro.url.pathname;
       >
         <span id="theme-icon-moon" class="inline-flex items-center gap-1.5">
           <BrandEmblems name="moon" size={14} />
-          <span class="hidden md:inline">Nền tối</span>
+          <span class="hidden md:inline">Tối</span>
         </span>
         <span id="theme-icon-sun" class="hidden items-center gap-1.5">
           <BrandEmblems name="sun" size={14} />
-          <span class="hidden md:inline">Nền sáng</span>
+          <span class="hidden md:inline">Sáng</span>
         </span>
       </button>
 

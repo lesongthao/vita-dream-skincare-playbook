@@ -36,19 +36,19 @@ const enrichedSlots = slotsPayload.slots.map((slot) => ({
           Màu son
         </label>
         <select id="lib-filter-shade" class="sc-select">
-          <option value="">Tất cả 3 màu</option>
-          <option value="NUCADAMIA">#02 Nucadamia (mã cũ #23)</option>
-          <option value="BARE_GRAPE">#03 Bare Grape (mã cũ #25)</option>
+          <option value="">Tất cả màu</option>
+          <option value="NUCADAMIA">#02 Nucadamia (cũ #23)</option>
+          <option value="BARE_GRAPE">#03 Bare Grape (cũ #25)</option>
           <option value="EAT_DOTORI">#13 Eat Dotori</option>
         </select>
       </div>
 
       <div class="sc-param-cell">
         <label for="lib-filter-angle" class="text-muted-foreground mb-1 block text-xs font-bold">
-          Góc tiếp cận
+          Góc nội dung
         </label>
         <select id="lib-filter-angle" class="sc-select">
-          <option value="">Tất cả 4 góc</option>
+          <option value="">Tất cả góc</option>
           <option value="SWATCH">Thử màu (Swatch)</option>
           <option value="TEXTURE">Chất son (Texture)</option>
           <option value="ROUTINE">Ứng dụng (Routine)</option>
@@ -58,10 +58,10 @@ const enrichedSlots = slotsPayload.slots.map((slot) => ({
 
       <div class="sc-param-cell">
         <label for="lib-filter-channel" class="text-muted-foreground mb-1 block text-xs font-bold">
-          Kênh phân phối
+          Kênh
         </label>
         <select id="lib-filter-channel" class="sc-select">
-          <option value="">Tất cả 3 kênh chính</option>
+          <option value="">Tất cả kênh</option>
           <option value="TT">TikTok Shop (9:16)</option>
           <option value="META_FEED">Meta Feed (4:5)</option>
           <option value="SHOPEE_MALL">Shopee Mall (1:1)</option>
@@ -70,12 +70,12 @@ const enrichedSlots = slotsPayload.slots.map((slot) => ({
 
       <div class="sc-param-cell">
         <label for="lib-filter-search" class="text-muted-foreground mb-1 block text-xs font-bold">
-          Từ khóa tìm kiếm
+          Tìm nhanh
         </label>
         <input
           id="lib-filter-search"
           type="search"
-          placeholder="Gõ mã tệp, câu mở đầu, nút kêu gọi..."
+          placeholder="Mã mẫu, câu mở đầu, CTA..."
           class="sc-input"
         />
       </div>
@@ -84,27 +84,27 @@ const enrichedSlots = slotsPayload.slots.map((slot) => ({
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-wrap items-center gap-3 text-xs">
         <span id="library-result-count" class="sc-num text-foreground font-bold">
-          Đang hiển thị {enrichedSlots.length} trên {enrichedSlots.length} kịch bản
+          {enrichedSlots.length} / {enrichedSlots.length} mẫu
         </span>
         <button
           type="button"
           id="lib-reset-btn"
           class="text-accent cursor-pointer border-0 bg-transparent p-0 font-semibold underline underline-offset-4"
         >
-          Đặt lại bộ lọc
+          Đặt lại
         </button>
       </div>
 
       <div class="flex flex-wrap gap-2">
         <button type="button" id="lib-export-csv" class="sc-btn sc-btn-sm sc-btn-primary">
           <BrandEmblems name="download" size={14} />
-          <span>Xuất CSV đang lọc (28 cột)</span>
+          <span>Xuất CSV 28 cột</span>
         </button>
         <a href={withBase("data/romand/manifest_template.csv")} download class="sc-btn sc-btn-sm">
-          <span>Tải manifest_template.csv</span>
+          <span>Mẫu CSV</span>
         </a>
         <a href={withBase("data/romand/qc_report.json")} download class="sc-btn sc-btn-sm">
-          <span>Tải qc_report.json</span>
+          <span>QC JSON</span>
         </a>
       </div>
     </div>
@@ -112,16 +112,16 @@ const enrichedSlots = slotsPayload.slots.map((slot) => ({
 
   <!-- Bảng danh mục 36 kịch bản -->
   <div class="sc-table-wrap">
-    <table class="sc-table min-w-[840px]">
+    <table class="sc-table min-w-[820px]">
       <thead>
         <tr>
-          <th>Mã định danh và câu mở đầu</th>
-          <th>Màu son và tông da</th>
-          <th>Góc tiếp cận</th>
-          <th>Kênh và kích thước</th>
+          <th>Mẫu và câu mở đầu</th>
+          <th>Màu / Da</th>
+          <th>Góc</th>
+          <th>Kênh</th>
           <th>Tiền kiểm</th>
-          <th>Đo màu ΔE00</th>
-          <th class="text-right">Thao tác</th>
+          <th>ΔE00</th>
+          <th class="text-right">Xem</th>
         </tr>
       </thead>
       <tbody id="library-table-body"></tbody>

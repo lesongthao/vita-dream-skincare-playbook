@@ -14,25 +14,28 @@ interface Props {
 
 const { channels, shades } = Astro.props;
 
+const channelShortLabels: Record<string, string> = {
+  TT: "TikTok",
+  META_REELS: "Reels",
+  META_FEED: "Feed",
+  SHOPEE_MALL: "Shopee",
+};
+
 const shadeOptions = shades.map((s) => ({
   shade_key: s.shade_key,
-  label: `${s.shade_number_new} ${s.shade_name} (mã cũ ${s.shade_number_legacy})`,
+  label: `${s.shade_number_new} ${s.shade_name} (cũ ${s.shade_number_legacy})`,
   packshot: withBase(s.anchor_packshot_path),
   swatch: withBase(s.anchor_swatch_path),
 }));
 ---
 
-<section id="safe-zone-lab" class="sc-monolith space-y-6 p-5 sm:p-7">
-  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-    <div class="max-w-2xl space-y-1.5">
-      <span class="sc-kicker">Công cụ 02 / Mô phỏng vùng an toàn đa nền tảng</span>
+<section id="safe-zone-lab" class="sc-monolith space-y-5 p-5 sm:p-6">
+  <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+    <div class="space-y-1">
+      <span class="sc-kicker">Công cụ 02 / Mô phỏng vùng an toàn</span>
       <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
-        Kiểm tra khoảng chừa giao diện theo pixel thực tế
+        Khung che giao diện 4 kênh
       </h2>
-      <p class="text-muted-foreground m-0 text-sm leading-relaxed">
-        Đặt ảnh thỏi son và ảnh thử màu môi vào đúng khung tỷ lệ của 4 kênh trong{" "}
-        <code class="sc-code">sku_truth_pack.json</code> để kiểm tra vùng bị nút tương tác che khuất.
-      </p>
     </div>
 
     <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn kênh mô phỏng">
@@ -44,7 +47,7 @@ const shadeOptions = shades.map((s) => ({
             aria-pressed={idx === 0 ? "true" : "false"}
             class={idx === 0 ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm"}
           >
-            <span>{ch.label} ({ch.aspect_ratio})</span>
+            <span>{channelShortLabels[ch.code] ?? ch.label} ({ch.aspect_ratio})</span>
           </button>
         ))
       }
@@ -80,18 +83,18 @@ const shadeOptions = shades.map((s) => ({
         </div>
       </div>
 
-      <p class="text-muted-foreground m-0 mt-3.5 text-center text-xs leading-snug">
-        Vùng sọc đỏ là khu vực bị nút giao diện đè lên. Khung đứt nét xanh lá là vùng đặt chủ thể an toàn.
+      <p class="text-muted-foreground m-0 mt-3 text-center text-xs">
+        Sọc đỏ: vùng nút che. Viền xanh: vùng đặt chủ thể.
       </p>
     </div>
 
     <!-- Cột điều khiển & thông số kỹ thuật -->
     <div class="space-y-4">
-      <div class="sc-panel-inset space-y-4 p-5">
+      <div class="sc-panel-inset space-y-4 p-4 sm:p-5">
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
             <label for="sz-shade-select" class="text-foreground mb-1.5 block text-xs font-bold">
-              Chọn sắc son tham chiếu
+              Màu son
             </label>
             <select id="sz-shade-select" class="sc-select">
               {shadeOptions.map((s) => <option value={s.shade_key}>{s.label}</option>)}
@@ -99,47 +102,47 @@ const shadeOptions = shades.map((s) => ({
           </div>
 
           <div>
-            <span class="text-foreground mb-1.5 block text-xs font-bold">Loại ảnh đưa vào khung</span>
+            <span class="text-foreground mb-1.5 block text-xs font-bold">Loại ảnh</span>
             <div class="flex flex-wrap gap-2">
               <button type="button" data-sz-kind="packshot" aria-pressed="true" class="sc-btn sc-btn-sm sc-btn-primary">
-                Thỏi son 3,5 g
+                Thỏi son
               </button>
               <button type="button" data-sz-kind="swatch" aria-pressed="false" class="sc-btn sc-btn-sm">
-                Thử màu môi
+                Thử môi
               </button>
             </div>
           </div>
         </div>
 
-        <div class="border-border flex flex-wrap gap-5 border-t pt-3.5 text-xs font-medium">
+        <div class="border-border flex flex-wrap gap-5 border-t pt-3 text-xs font-medium">
           <label class="inline-flex cursor-pointer items-center gap-2">
             <input id="sz-toggle-overlay" type="checkbox" checked class="accent-stone-800" />
-            <span>Hiện lớp phủ vùng cấm</span>
+            <span>Vùng cấm</span>
           </label>
           <label class="inline-flex cursor-pointer items-center gap-2">
             <input id="sz-toggle-labels" type="checkbox" checked class="accent-stone-800" />
-            <span>Hiện kích thước pixel</span>
+            <span>Nhãn pixel</span>
           </label>
         </div>
       </div>
 
-      <div class="sc-panel-inset space-y-3 p-5">
+      <div class="sc-panel-inset space-y-3 p-4 sm:p-5">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h3 id="sz-meta-title" class="sc-display text-foreground m-0 text-lg font-semibold"></h3>
           <span id="sz-meta-size" class="sc-num text-muted-foreground text-xs font-bold"></span>
         </div>
 
-        <dl class="border-border space-y-3 border-t pt-3 text-xs leading-relaxed">
+        <dl class="border-border space-y-2.5 border-t pt-3 text-xs leading-relaxed">
           <div>
-            <dt class="text-foreground font-bold">Khoảng chừa các cạnh (pixel gốc)</dt>
+            <dt class="text-foreground font-bold">Khoảng chừa (pixel)</dt>
             <dd id="sz-meta-insets" class="sc-num text-muted-foreground m-0 mt-0.5 font-semibold"></dd>
           </div>
           <div>
-            <dt class="text-foreground font-bold">Hướng dẫn căn đặt bố cục</dt>
+            <dt class="text-foreground font-bold">Bố cục</dt>
             <dd id="sz-meta-note" class="text-muted-foreground m-0 mt-0.5"></dd>
           </div>
           <div>
-            <dt class="text-foreground font-bold">Quy định riêng của nền tảng</dt>
+            <dt class="text-foreground font-bold">Lưu ý kênh</dt>
             <dd id="sz-meta-policy" class="text-muted-foreground m-0 mt-0.5"></dd>
           </div>
         </dl>

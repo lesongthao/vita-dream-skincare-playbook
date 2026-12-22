@@ -191,12 +191,12 @@ function initSafeZoneSim() {
 
     if (metaTitle) metaTitle.textContent = channel.label;
     if (metaSize) {
-      metaSize.textContent = `Tỷ lệ ${channel.aspect_ratio}, ${channel.px_size} px, tối đa ${channel.max_file_kb} KB`;
+      metaSize.textContent = `${channel.aspect_ratio}, ${channel.px_size} px, <= ${channel.max_file_kb} KB`;
     }
     if (metaInsets) {
       metaInsets.textContent = sz.right_ui_stack_px
-        ? `Trên ${sz.top_px}px, Dưới ${sz.bottom_px}px, Trái và phải ${sz.left_px}px, Cột nút phải ${sz.right_ui_stack_px}px (từ y=${sz.right_ui_start_y_px}px)`
-        : `Trên ${sz.top_px}px, Dưới ${sz.bottom_px}px, Trái ${sz.left_px}px, Phải ${sz.right_px}px`;
+        ? `Trên ${sz.top_px}, Dưới ${sz.bottom_px}, Trái/Phải ${sz.left_px}, Cột nút phải ${sz.right_ui_stack_px} (y=${sz.right_ui_start_y_px})`
+        : `Trên ${sz.top_px}, Dưới ${sz.bottom_px}, Trái ${sz.left_px}, Phải ${sz.right_px}`;
     }
     if (metaNote) metaNote.textContent = sz.note;
     if (metaPolicy) metaPolicy.textContent = channel.policy_notes;

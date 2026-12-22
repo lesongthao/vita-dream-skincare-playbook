@@ -1,7 +1,6 @@
 ---
 /**
- * Trang `/workflow/` — Sơ đồ DAG 26 bước, 36 liên kết tương tác trực tiếp
- * phong cách bản vẽ kỹ thuật phẳng (Swiss Schematic).
+ * Trang `/workflow/` — Sơ đồ DAG 26 bước, 36 liên kết tương tác và kết quả hậu kiểm Lượt 5.
  */
 import Layout from "@/layouts/Layout.astro";
 import WorkflowCanvas from "@/components/WorkflowCanvas.astro";
@@ -16,46 +15,42 @@ const edgeCount = spec.workflow.graph.edges.length;
 
 <Layout
   title="Sơ đồ quy trình 26 bước (rom&nd Playbook)"
-  description={`Sơ đồ quy trình ${nodeCount} bước và ${edgeCount} liên kết bố cục tự động bằng Cytoscape.js cho dòng son rom&nd The Juicy Lasting Tint (Renewed 3,5 g).`}
+  description={`Sơ đồ ${nodeCount} bước và ${edgeCount} liên kết trên Vita Dream cho dòng son rom&nd The Juicy Lasting Tint (Renewed 3,5 g).`}
 >
-  <div class="sc-shell space-y-9 py-9 md:py-12">
-    <header class="border-border space-y-3 border-b pb-6">
+  <div class="sc-shell space-y-7 py-7 md:py-10">
+    <header class="border-border space-y-2 border-b pb-5">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <span class="sc-kicker">Phân hệ 02 / Kiến trúc 5 chặng khép kín ({spec.kind} v{spec.version})</span>
-        <StatusPill tone="pass" label={`${nodeCount} bước, ${edgeCount} liên kết, 0 lỗi cấu trúc`} mono />
+        <span class="sc-kicker">Phân hệ 02 / {spec.kind} v{spec.version}</span>
+        <StatusPill tone="pass" label={`${nodeCount} bước, ${edgeCount} cạnh, 0 lỗi`} mono />
       </div>
       <h1 class="sc-display text-foreground m-0 text-3xl font-semibold md:text-4xl">
-        Sơ đồ quy trình tương tác trên Vita Dream
+        Sơ đồ quy trình Vita Dream
       </h1>
-      <p class="text-muted-foreground m-0 max-w-3xl text-sm leading-relaxed">
-        {spec.workflow.description}
+      <p class="text-muted-foreground m-0 max-w-2xl text-sm">
+        5 chặng khép kín bản Renewed 3,5 g. Chọn từng bước để xem thông số và câu lệnh.
       </p>
     </header>
 
     <WorkflowCanvas spec={spec} />
 
-    <section id="ket-qua-chay-thuc" class="scroll-mt-24 space-y-5 pt-2">
-      <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl space-y-1">
-          <span class="sc-kicker">Bằng chứng thực nghiệm ngày {runLog.recorded_date}</span>
+    <section id="ket-qua-chay-thuc" class="scroll-mt-24 space-y-4 pt-2">
+      <div class="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
+        <div class="space-y-0.5">
+          <span class="sc-kicker">Thực nghiệm ngày {runLog.recorded_date}</span>
           <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
-            Kết quả 6 tiêu chí cổng hậu kiểm tự động (Lượt 5)
+            6 tiêu chí hậu kiểm (Lượt 5)
           </h2>
-          <p class="text-muted-foreground m-0 text-sm leading-relaxed">
-            Cổng tiền kiểm câu chữ đạt yêu cầu. Sau lượt chạy lại có chọn lọc, cổng hậu kiểm trả
-            phán quyết chặn và rẽ nhánh sang tác tử duyệt tay, không xuất khống bảng bàn giao.
-          </p>
         </div>
-        <StatusPill tone="fail" label="Phán quyết QC: Chặn chuyển duyệt tay" />
+        <StatusPill tone="fail" label="QC: Chặn chuyển duyệt tay" />
       </div>
 
       <div class="sc-table-wrap">
-        <table class="sc-table min-w-[660px]">
+        <table class="sc-table min-w-[640px]">
           <thead>
             <tr>
-              <th>Tiêu chí kiểm định</th>
-              <th>Trạng thái</th>
-              <th>Số liệu đo thực tế từ lượt chạy 5 trên Vita Dream</th>
+              <th>Tiêu chí</th>
+              <th>Kết quả</th>
+              <th>Số liệu đo Lượt 5</th>
             </tr>
           </thead>
           <tbody>
@@ -66,7 +61,7 @@ const edgeCount = spec.workflow.graph.edges.length;
                   <td class="whitespace-nowrap">
                     <StatusPill
                       tone={row.status === "PASS" ? "pass" : row.status === "WARN" ? "warn" : "fail"}
-                      label={row.status === "PASS" ? "Đạt" : row.status === "WARN" ? "Cảnh báo" : "Chặn lỗi"}
+                      label={row.status === "PASS" ? "Đạt" : row.status === "WARN" ? "Cảnh báo" : "Chặn"}
                     />
                   </td>
                   <td class="text-muted-foreground">{row.detail}</td>
@@ -77,14 +72,14 @@ const edgeCount = spec.workflow.graph.edges.length;
         </table>
       </div>
 
-      <div class="sc-monolith space-y-2.5 p-5">
-        <h3 class="sc-display text-foreground m-0 text-[15px] font-semibold">
-          6 hành vi kỹ thuật của runtime Vita Dream ghi nhận từ thực nghiệm
-        </h3>
-        <ul class="text-muted-foreground m-0 list-disc space-y-1.5 pl-5 text-xs leading-relaxed">
+      <details class="sc-monolith overflow-hidden">
+        <summary class="text-foreground cursor-pointer px-5 py-3.5 text-sm font-semibold">
+          6 ghi nhận kỹ thuật runtime Vita Dream
+        </summary>
+        <ul class="border-border text-muted-foreground m-0 list-disc space-y-1.5 border-t px-9 py-4 text-xs leading-relaxed">
           {runLog.runtime_observations.map((obs) => <li>{obs}</li>)}
         </ul>
-      </div>
+      </details>
     </section>
   </div>
 </Layout>

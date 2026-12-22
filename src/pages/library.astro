@@ -1,6 +1,6 @@
 ---
 /**
- * Trang `/library/` — Thư viện 36 kịch bản sáng tạo RUN01 và xuất CSV 28 cột UTF-8-SIG.
+ * Trang `/library/` — Thư viện 36 kịch bản RUN01 và xuất CSV 28 cột.
  */
 import Layout from "@/layouts/Layout.astro";
 import LibraryTable from "@/components/LibraryTable.astro";
@@ -13,28 +13,28 @@ const summary = qcReport.compliance_lint.summary;
 ---
 
 <Layout
-  title="Thư viện 36 mẫu và Xuất Manifest 28 cột (rom&nd Playbook)"
-  description="Ma trận 36 kịch bản RUN01 (3 màu x 4 góc x 3 kênh chính), bộ lọc tham số và xuất CSV 28 cột UTF-8-SIG khớp chuẩn manifest_template.csv."
+  title="Thư viện 36 mẫu (rom&nd Playbook)"
+  description="Ma trận 36 kịch bản RUN01 (3 màu x 4 góc x 3 kênh) và xuất CSV 28 cột UTF-8-SIG."
 >
-  <div class="sc-shell space-y-8 py-9 md:py-12">
-    <header class="border-border flex flex-col gap-4 border-b pb-6 lg:flex-row lg:items-end lg:justify-between">
-      <div class="max-w-2xl space-y-2">
-        <span class="sc-kicker">Phân hệ 04 / Ma trận kịch bản {slotsPayload.run_id} (28 cột bàn giao)</span>
+  <div class="sc-shell space-y-6 py-7 md:py-10">
+    <header class="border-border flex flex-col gap-3 border-b pb-5 lg:flex-row lg:items-end lg:justify-between">
+      <div class="space-y-1">
+        <span class="sc-kicker">Phân hệ 04 / {slotsPayload.run_id} (28 cột)</span>
         <h1 class="sc-display text-foreground m-0 text-3xl font-semibold md:text-4xl">
-          Thư viện 36 mẫu kịch bản và xuất bảng Manifest
+          Thư viện 36 kịch bản mẫu
         </h1>
-        <p class="text-muted-foreground m-0 text-sm leading-relaxed">
-          {slotsPayload.note}
+        <p class="text-muted-foreground m-0 text-sm">
+          3 màu x 4 góc x 3 kênh chính. Chưa có tệp render và chưa đo ΔE00 thực tế.
         </p>
       </div>
 
       <div class="flex flex-wrap items-center gap-4 text-xs">
         <StatusPill
           tone="pass"
-          label={`Tiền kiểm đạt ${summary.slots_pass}/${summary.slots_total}`}
+          label={`Tiền kiểm ${summary.slots_pass}/${summary.slots_total}`}
           mono
         />
-        <StatusPill tone="pending" label="Chờ ảnh chụp RAW chuẩn D65" />
+        <StatusPill tone="pending" label="Chờ ảnh RAW D65" />
       </div>
     </header>
 

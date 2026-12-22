@@ -1,7 +1,6 @@
 ---
 /**
- * Trang `/shades/` — Hồ sơ 3 màu trọng tâm & chuẩn bao bì Renewed 3,5 g.
- * Đầu trang biên tập phẳng không bọc hộp thừa, ảnh sản phẩm trên buồng giấy trắng D65.
+ * Trang `/shades/` — Hồ sơ 3 màu chủ lực bản Renewed 3,5 g, tối giản chữ lặp lại.
  */
 import Layout from "@/layouts/Layout.astro";
 import StatusPill from "@/components/StatusPill.astro";
@@ -25,26 +24,19 @@ const chartMeta = getFileMeta(sku.chart_path);
 ---
 
 <Layout
-  title="Bảng màu 3,5 g và Hồ sơ SKU (rom&nd Playbook)"
-  description="Hồ sơ đối chiếu 3 màu Nucadamia #02 (cũ #23), Bare Grape #03 (cũ #25) và Eat Dotori #13 bản Renewed 3,5 g kèm ảnh bản cũ 5,5 g, mã vạch GS1 và bảng màu Hàn gốc."
+  title="Bảng màu 3,5 g (rom&nd Playbook)"
+  description="Hồ sơ 3 màu Nucadamia #02, Bare Grape #03 và Eat Dotori #13 bản Renewed 3,5 g kèm mã GS1 và bảng màu Hàn gốc."
 >
-  <div class="sc-shell space-y-10 py-9 md:py-12">
-    <header class="border-border space-y-4 border-b pb-6">
-      <div class="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between">
-        <span class="sc-kicker">Phân hệ 01 / Hồ sơ chuẩn hóa sản phẩm ({sku.sku_version})</span>
-        <StatusPill tone="warn" label="Thông số màu hiện là ước lượng kỹ thuật từ ảnh thương mại" />
+  <div class="sc-shell space-y-8 py-7 md:py-10">
+    <header class="border-border space-y-3 border-b pb-5">
+      <div class="flex flex-col gap-1.5 md:flex-row md:items-baseline md:justify-between">
+        <span class="sc-kicker">Phân hệ 01 / {sku.sku_version}</span>
+        <StatusPill tone="warn" label="HEX/L*a*b* tạm ước lượng, cần đo lại D65" />
       </div>
 
       <h1 class="sc-display text-foreground m-0 text-3xl font-semibold md:text-4xl">
-        Bảng màu chủ lực và bộ ảnh tham chiếu gốc
+        Bảng màu chủ lực 3,5 g
       </h1>
-
-      <p class="text-muted-foreground m-0 max-w-3xl text-sm leading-relaxed">
-        Các giá trị <code class="sc-tag-code">HEX</code> và{" "}
-        <code class="sc-tag-code">CIE L*a*b*</code> cần được đo lại bằng máy quang phổ dưới nguồn
-        sáng D65 kèm thẻ ColorChecker trước khi chạy sản xuất đại trà. Nhấn vào từng ảnh để xem độ
-        phân giải gốc.
-      </p>
 
       <div class="flex flex-wrap items-center gap-2 pt-1">
         {
@@ -59,28 +51,28 @@ const chartMeta = getFileMeta(sku.chart_path);
           ))
         }
         <a href="#bang-mau-han" class="sc-btn sc-btn-sm">
-          <span>Bảng màu tiếng Hàn gốc</span>
+          <span>Bảng màu Hàn</span>
         </a>
       </div>
     </header>
 
-    <div class="space-y-8">
+    <div class="space-y-6">
       {
         sku.shades.map((shade) => {
           const packMeta = getFileMeta(shade.anchor_packshot_path);
           const swatchMeta = getFileMeta(shade.anchor_swatch_path);
           const legacyMeta = getFileMeta(shade.legacy_packshot_path);
           return (
-            <article id={shade.shade_key} class="sc-monolith scroll-mt-24 space-y-6 p-5 sm:p-7">
-              <div class="border-border flex flex-col gap-3 border-b pb-4 md:flex-row md:items-end md:justify-between">
-                <div class="space-y-1.5">
-                  <div class="sc-num text-muted-foreground flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium">
-                    <span class="text-foreground font-semibold">Mã mới {shade.shade_number_new}</span>
+            <article id={shade.shade_key} class="sc-monolith scroll-mt-24 space-y-5 p-5 sm:p-6">
+              <div class="border-border flex flex-col gap-2 border-b pb-3.5 md:flex-row md:items-end md:justify-between">
+                <div class="space-y-1">
+                  <div class="sc-num text-muted-foreground flex flex-wrap items-center gap-x-2 text-xs font-medium">
+                    <span class="text-foreground font-semibold">Mã {shade.shade_number_new}</span>
                     <span class="text-border-strong">/</span>
                     <span>
                       {shade.shade_number_new === shade.shade_number_legacy
-                        ? `Giữ nguyên số ${shade.shade_number_legacy}`
-                        : `Mã cũ bản 5,5 g: ${shade.shade_number_legacy}`}
+                        ? `Giữ mã ${shade.shade_number_legacy}`
+                        : `Cũ ${shade.shade_number_legacy}`}
                     </span>
                     <span class="text-border-strong">/</span>
                     <span>{shade.undertone}</span>
@@ -88,23 +80,23 @@ const chartMeta = getFileMeta(sku.chart_path);
                   <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
                     {shade.shade_name}
                   </h2>
-                  <p class="text-muted-foreground m-0 max-w-2xl text-sm leading-relaxed">
+                  <p class="text-muted-foreground m-0 text-sm">
                     {shade.color_description_vi}
                   </p>
                 </div>
 
                 <div class="text-left md:text-right">
-                  <div class="text-muted-foreground text-xs">Mã vạch GS1 bản 3,5 g</div>
-                  <div class="sc-code text-foreground mt-0.5 text-sm font-semibold">
+                  <div class="text-muted-foreground text-xs">GS1 bản 3,5 g</div>
+                  <div class="sc-code text-foreground text-sm font-semibold">
                     {shade.gs1_barcode}
                   </div>
                 </div>
               </div>
 
-              <div class="grid gap-5 md:grid-cols-3">
+              <div class="grid gap-4 md:grid-cols-3">
                 <figure class="m-0 flex flex-col">
-                  <div class="mb-2 flex items-center justify-between text-xs">
-                    <StatusPill tone="pass" label="Thỏi son Renewed 3,5 g" />
+                  <div class="mb-1.5 flex items-center justify-between text-xs">
+                    <StatusPill tone="pass" label="Bản 3,5 g" />
                     <span class="sc-num text-muted-foreground">
                       {packMeta?.width} x {packMeta?.height}
                     </span>
@@ -112,14 +104,14 @@ const chartMeta = getFileMeta(sku.chart_path);
                   <button
                     type="button"
                     data-lightbox-src={withBase(shade.anchor_packshot_path)}
-                    data-lightbox-title={`${shade.shade_number_new} ${shade.shade_name}: Thỏi son Renewed 3,5 g`}
+                    data-lightbox-title={`${shade.shade_number_new} ${shade.shade_name} (Renewed 3,5 g)`}
                     data-lightbox-subtitle={`GS1 ${shade.gs1_barcode} (${packMeta?.width ?? 1000} x ${packMeta?.height ?? 1000} px)`}
                     data-lightbox-note={packMeta?.notes ?? ""}
                     class="sc-studio-well group block w-full"
                   >
                     <img
                       src={withBase(shade.anchor_packshot_path)}
-                      alt={`Ảnh thỏi son Renewed 3,5 g màu ${shade.shade_number_new} ${shade.shade_name}`}
+                      alt={`Thỏi son Renewed 3,5 g màu ${shade.shade_number_new} ${shade.shade_name}`}
                       width={packMeta?.width ?? 1000}
                       height={packMeta?.height ?? 1000}
                       class="aspect-square w-full object-contain p-3 transition-transform duration-300 group-hover:scale-[1.02]"
@@ -128,8 +120,8 @@ const chartMeta = getFileMeta(sku.chart_path);
                 </figure>
 
                 <figure class="m-0 flex flex-col">
-                  <div class="mb-2 flex items-center justify-between text-xs">
-                    <span class="text-foreground font-medium">Ảnh thử màu trên môi</span>
+                  <div class="mb-1.5 flex items-center justify-between text-xs">
+                    <span class="text-foreground font-medium">Thử màu môi</span>
                     <span class="sc-num text-muted-foreground">
                       {swatchMeta?.width} x {swatchMeta?.height}
                     </span>
@@ -137,14 +129,14 @@ const chartMeta = getFileMeta(sku.chart_path);
                   <button
                     type="button"
                     data-lightbox-src={withBase(shade.anchor_swatch_path)}
-                    data-lightbox-title={`${shade.shade_number_new} ${shade.shade_name}: Thử màu trên môi`}
-                    data-lightbox-subtitle={`${swatchMeta?.width ?? 1500} x ${swatchMeta?.height ?? 1500} px (W Cosmetics AU)`}
+                    data-lightbox-title={`${shade.shade_number_new} ${shade.shade_name}: Thử môi`}
+                    data-lightbox-subtitle={`${swatchMeta?.width ?? 1500} x ${swatchMeta?.height ?? 1500} px`}
                     data-lightbox-note={swatchMeta?.notes ?? ""}
                     class="sc-studio-well group block w-full"
                   >
                     <img
                       src={withBase(shade.anchor_swatch_path)}
-                      alt={`Ảnh thử màu trên môi màu ${shade.shade_number_new} ${shade.shade_name}`}
+                      alt={`Ảnh thử màu trên môi ${shade.shade_number_new} ${shade.shade_name}`}
                       width={swatchMeta?.width ?? 1500}
                       height={swatchMeta?.height ?? 1500}
                       class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -153,11 +145,8 @@ const chartMeta = getFileMeta(sku.chart_path);
                 </figure>
 
                 <figure class="m-0 flex flex-col">
-                  <div class="mb-2 flex items-center justify-between text-xs">
-                    <StatusPill
-                      tone="warn"
-                      label={`Bản cũ 5,5 g (${shade.shade_number_legacy}, tránh trộn)`}
-                    />
+                  <div class="mb-1.5 flex items-center justify-between text-xs">
+                    <StatusPill tone="warn" label={`Bản cũ 5,5 g (${shade.shade_number_legacy})`} />
                     <span class="sc-num text-muted-foreground">
                       {legacyMeta?.width} x {legacyMeta?.height}
                     </span>
@@ -165,14 +154,14 @@ const chartMeta = getFileMeta(sku.chart_path);
                   <button
                     type="button"
                     data-lightbox-src={withBase(shade.legacy_packshot_path)}
-                    data-lightbox-title={`Bản cũ 5,5 g: ${shade.shade_number_legacy} ${shade.shade_name} (đối chiếu)`}
-                    data-lightbox-subtitle={`${legacyMeta?.width ?? 800} x ${legacyMeta?.height ?? 800} px (BONIIK AU)`}
+                    data-lightbox-title={`Bản cũ 5,5 g: ${shade.shade_number_legacy} ${shade.shade_name}`}
+                    data-lightbox-subtitle={`${legacyMeta?.width ?? 800} x ${legacyMeta?.height ?? 800} px`}
                     data-lightbox-note={legacyMeta?.notes ?? ""}
                     class="sc-studio-well group block w-full"
                   >
                     <img
                       src={withBase(shade.legacy_packshot_path)}
-                      alt={`Ảnh thỏi son bản cũ 5,5 g màu ${shade.shade_number_legacy} ${shade.shade_name}`}
+                      alt={`Thỏi son bản cũ 5,5 g màu ${shade.shade_number_legacy} ${shade.shade_name}`}
                       width={legacyMeta?.width ?? 800}
                       height={legacyMeta?.height ?? 800}
                       class="aspect-square w-full object-contain p-3 opacity-90 transition-transform duration-300 group-hover:scale-[1.02]"
@@ -181,55 +170,43 @@ const chartMeta = getFileMeta(sku.chart_path);
                 </figure>
               </div>
 
-              <div class="border-border grid gap-5 border-t pt-5 md:grid-cols-[1.2fr_1fr]">
-                <div class="flex flex-col gap-3.5 sm:flex-row sm:items-start">
+              <div class="border-border grid gap-4 border-t pt-4 md:grid-cols-[1.1fr_1fr] md:items-center">
+                <div class="flex items-center gap-3">
                   <div
-                    class="border-border-strong h-14 w-14 shrink-0 rounded-[4px] border"
+                    class="border-border-strong h-11 w-11 shrink-0 rounded-[4px] border"
                     style={`background-color: ${shade.hex_ref}`}
                     title={`Mẫu màu ước lượng ${shade.hex_ref}`}
                   ></div>
-                  <div class="min-w-0 space-y-1 text-xs">
-                    <div class="flex flex-wrap items-baseline gap-2.5">
+                  <div class="min-w-0 space-y-0.5 text-xs">
+                    <div class="flex flex-wrap items-baseline gap-2">
                       <span class="sc-code text-foreground text-sm font-semibold">{shade.hex_ref}</span>
-                      <span class="sc-num text-muted-foreground">
-                        L* {shade.lab_ref.L}, a* {shade.lab_ref.a}, b* {shade.lab_ref.b} ({shade.lab_ref.illuminant}, {shade.lab_ref.observer})
-                      </span>
+                      <span class="sc-tag-code">{shade.default_skin_tone}</span>
                     </div>
-                    <p class="text-muted-foreground m-0 leading-relaxed">{shade.color_ref_note}</p>
-                    <p class="text-muted-foreground m-0">
-                      Tông da mặc định: <span class="sc-tag-code">{shade.default_skin_tone}</span>
-                    </p>
+                    <div class="sc-num text-muted-foreground">
+                      L* {shade.lab_ref.L}, a* {shade.lab_ref.a}, b* {shade.lab_ref.b} ({shade.lab_ref.illuminant})
+                    </div>
                   </div>
                 </div>
 
-                <div class="border-border space-y-2 text-xs md:border-l md:pl-5">
-                  <div class="flex items-baseline justify-between gap-2">
-                    <span class="text-foreground font-semibold">Khoảng giá tham khảo tại Việt Nam</span>
-                    <span class="text-muted-foreground text-[11px]">Khảo sát thị trường</span>
-                  </div>
-                  <div class="sc-num grid grid-cols-3 gap-2 pt-0.5">
-                    <div>
-                      <div class="text-muted-foreground text-[11px]">Giá niêm yết</div>
-                      <div class="text-foreground font-semibold">
-                        {formatVnd(shade.price_vnd_range.list_price_min)} đến {formatVnd(shade.price_vnd_range.list_price_max)}
-                      </div>
-                    </div>
-                    <div>
-                      <div class="text-muted-foreground text-[11px]">Bán lẻ phổ biến</div>
-                      <div class="text-foreground font-semibold">
-                        {formatVnd(shade.price_vnd_range.retail_min)} đến {formatVnd(shade.price_vnd_range.retail_max)}
-                      </div>
-                    </div>
-                    <div>
-                      <div class="text-muted-foreground text-[11px]">Đợt ưu đãi sàn</div>
-                      <div class="text-foreground font-semibold">
-                        {formatVnd(shade.price_vnd_range.promo_min)} đến {formatVnd(shade.price_vnd_range.promo_max)}
-                      </div>
+                <div class="border-border sc-num grid grid-cols-3 gap-2 text-xs md:border-l md:pl-5">
+                  <div>
+                    <div class="text-muted-foreground text-[11px]">Niêm yết</div>
+                    <div class="text-foreground font-semibold">
+                      {formatVnd(shade.price_vnd_range.list_price_min)} đến {formatVnd(shade.price_vnd_range.list_price_max)}
                     </div>
                   </div>
-                  <p class="text-muted-foreground m-0 leading-snug">
-                    {shade.price_vnd_range.note}
-                  </p>
+                  <div>
+                    <div class="text-muted-foreground text-[11px]">Bán lẻ</div>
+                    <div class="text-foreground font-semibold">
+                      {formatVnd(shade.price_vnd_range.retail_min)} đến {formatVnd(shade.price_vnd_range.retail_max)}
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-muted-foreground text-[11px]">Ưu đãi</div>
+                    <div class="text-foreground font-semibold">
+                      {formatVnd(shade.price_vnd_range.promo_min)} đến {formatVnd(shade.price_vnd_range.promo_max)}
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
@@ -238,17 +215,17 @@ const chartMeta = getFileMeta(sku.chart_path);
       }
     </div>
 
-    <section id="bang-mau-han" class="sc-monolith scroll-mt-24 space-y-5 p-6">
-      <div class="flex flex-col gap-1.5 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl space-y-1">
-          <span class="sc-kicker">Tư liệu xác minh đánh số lại phiên bản 3,5 g</span>
+    <p class="text-muted-foreground m-0 text-xs">
+      Lưu ý: Giá tham khảo thị trường VN (thay đổi theo đợt ưu đãi). Nhấn vào từng ảnh để xem độ phân giải gốc.
+    </p>
+
+    <section id="bang-mau-han" class="sc-monolith scroll-mt-24 space-y-4 p-5 sm:p-6">
+      <div class="flex flex-col gap-1 md:flex-row md:items-end md:justify-between">
+        <div class="space-y-0.5">
+          <span class="sc-kicker">Đối chiếu nguồn Hàn</span>
           <h2 class="sc-display text-foreground m-0 text-xl font-semibold">
-            Bảng màu tiếng Hàn chính thức của bản Renewed 3,5 g
+            Bảng màu gốc bản Renewed 3,5 g
           </h2>
-          <p class="text-muted-foreground m-0 text-xs leading-relaxed">
-            Xác nhận trực quan mã <strong>02 Nucadamia</strong>, <strong>03 Bare Grape</strong> và{" "}
-            <strong>13 Eat Dotori</strong> trên ấn phẩm gốc Hàn Quốc.
-          </p>
         </div>
         {chartMeta && (
           <span class="sc-num text-muted-foreground text-xs">
@@ -261,9 +238,9 @@ const chartMeta = getFileMeta(sku.chart_path);
         type="button"
         data-lightbox-src={withBase(sku.chart_path)}
         data-lightbox-title="Bảng màu tiếng Hàn bản Renewed 3,5 g"
-        data-lightbox-subtitle="800 x 800 px (Lila Beauty AU / Shopify CDN)"
-        data-lightbox-note="Dùng để đối chiếu thứ tự đánh số màu mới #02, #03 và #13."
-        class="sc-studio-well mx-auto block max-w-[540px] p-3"
+        data-lightbox-subtitle="800 x 800 px"
+        data-lightbox-note="Đối chiếu mã số mới #02, #03 và #13."
+        class="sc-studio-well mx-auto block max-w-[520px] p-3"
       >
         <img
           src={withBase(sku.chart_path)}

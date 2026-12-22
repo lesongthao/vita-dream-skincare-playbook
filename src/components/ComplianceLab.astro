@@ -16,23 +16,20 @@ const { rulesPayload, voScripts } = Astro.props;
 const defaultVo = voScripts.find((v) => v.id === "VO_RISKY_DEMO") ?? voScripts[0];
 
 function friendlyVoLabel(vo: VoScript, idx: number): string {
-  if (vo.id.includes("RISKY")) return "Mẫu vi phạm để thử chặn";
-  return `Kịch bản giọng đọc chuẩn ${idx + 1}`;
+  if (vo.id.includes("RISKY")) return "Mẫu lỗi";
+  return `Mẫu đạt ${idx + 1}`;
 }
 ---
 
-<section id="compliance-linter" class="sc-monolith space-y-6 p-5 sm:p-7">
-  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-    <div class="space-y-1.5">
-      <span class="sc-kicker">Công cụ 01 / Cổng tiền kiểm câu chữ và giọng đọc</span>
+<section id="compliance-linter" class="sc-monolith space-y-5 p-5 sm:p-6">
+  <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+    <div class="space-y-1">
+      <span class="sc-kicker">Công cụ 01 / Tiền kiểm câu chữ</span>
       <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
-        Rà tự động {rulesPayload.rules.length} quy tắc pháp lý quảng cáo mỹ phẩm
+        Rà {rulesPayload.rules.length} quy tắc quảng cáo mỹ phẩm
       </h2>
-      <p class="text-muted-foreground m-0 max-w-2xl text-sm leading-relaxed">
-        Đối chiếu song song biểu thức tiếng Việt có dấu và không dấu (<code class="sc-code">đ sang d</code>)
-        bám sát Luật Quảng cáo <code class="sc-code">75/2025/QH15</code>, Nghị định{" "}
-        <code class="sc-code">38/2021/NĐ-CP</code>, Nghị định <code class="sc-code">181/2013/NĐ-CP</code>{" "}
-        và Thông tư <code class="sc-code">06/2011/TT-BYT</code>.
+      <p class="text-muted-foreground m-0 text-sm">
+        Quét đồng thời tiếng Việt có dấu và không dấu theo Luật 75/2025/QH15.
       </p>
     </div>
 
@@ -53,7 +50,7 @@ function friendlyVoLabel(vo: VoScript, idx: number): string {
         ))
       }
       <button type="button" id="linter-clear-btn" class="sc-btn sc-btn-sm">
-        <span>Xóa nội dung</span>
+        <span>Xóa</span>
       </button>
     </div>
   </div>
@@ -63,20 +60,20 @@ function friendlyVoLabel(vo: VoScript, idx: number): string {
     <div class="space-y-4">
       <div class="sc-panel-inset space-y-2 p-4">
         <label for="linter-input" class="text-foreground block text-xs font-bold">
-          Nhập tiêu đề, nội dung bài đăng hoặc lời thoại cần kiểm tra
+          Lời thoại / nội dung cần rà
         </label>
         <textarea
           id="linter-input"
           rows="6"
           class="sc-textarea leading-relaxed"
-          placeholder="Nhập nội dung quảng cáo tiếng Việt (có dấu hoặc không dấu)..."
+          placeholder="Nhập nội dung quảng cáo tiếng Việt..."
         >{defaultVo?.script ?? ""}</textarea>
       </div>
 
       <div class="sc-panel-inset space-y-2 p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-foreground font-bold">Bản xem trước vị trí cụm từ rủi ro</span>
-          <span class="text-muted-foreground">Đỏ: Chặn cứng, Vàng: Cảnh báo sửa</span>
+          <span class="text-foreground font-bold">Tô sáng cụm rủi ro</span>
+          <span class="text-muted-foreground">Đỏ: Chặn / Vàng: Cảnh báo</span>
         </div>
         <div
           id="linter-preview"
@@ -102,17 +99,17 @@ function friendlyVoLabel(vo: VoScript, idx: number): string {
   <!-- Bảng tra cứu 16 quy tắc -->
   <details class="sc-panel-inset overflow-hidden">
     <summary class="text-foreground cursor-pointer px-4 py-3 text-sm font-bold">
-      Bảng tra cứu đầy đủ {rulesPayload.rules.length} quy tắc tiền kiểm ({rulesPayload.version}) và căn cứ pháp lý
+      Tra cứu {rulesPayload.rules.length} quy tắc tiền kiểm ({rulesPayload.version})
     </summary>
     <div class="border-border sc-table-wrap rounded-none border-0 border-t">
       <table class="sc-table min-w-[700px]">
         <thead>
           <tr>
-            <th>Mã quy tắc</th>
-            <th>Mức xử lý</th>
-            <th>Cụm từ ví dụ bị bắt lỗi</th>
-            <th>Hướng viết lại đúng quy định</th>
-            <th>Căn cứ văn bản</th>
+            <th>Mã</th>
+            <th>Mức</th>
+            <th>Ví dụ lỗi</th>
+            <th>Gợi ý viết lại</th>
+            <th>Căn cứ</th>
           </tr>
         </thead>
         <tbody>

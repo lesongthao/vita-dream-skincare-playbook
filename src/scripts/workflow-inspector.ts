@@ -91,7 +91,7 @@ function appendEdgeList(
 ) {
   const incoming = edges.filter((e) => e.target === currentId);
   const outgoing = edges.filter((e) => e.source === currentId);
-  container.append(createSectionTitle(`Liên kết đồ thị (vào ${incoming.length}, ra ${outgoing.length})`));
+  container.append(createSectionTitle(`Liên kết (vào ${incoming.length}, ra ${outgoing.length})`));
 
   const wrap = document.createElement("div");
   wrap.className = "space-y-1.5";
@@ -107,18 +107,18 @@ function appendEdgeList(
     const labelSpan = document.createElement("span");
     labelSpan.className = "text-foreground font-medium";
     const cleanPeer = (peer?.label ?? peerId).replace(/\s*\u00b7\s*/g, ": ");
-    labelSpan.textContent = `${isIn ? "Nhận từ: " : "Chuyển tới: "}${cleanPeer}`;
+    labelSpan.textContent = cleanPeer;
 
     const portBadge = document.createElement("span");
     if (e.port === "then") {
       portBadge.className = "sc-pill sc-pill-pass shrink-0 text-xs";
-      portBadge.textContent = "nhánh đạt";
+      portBadge.textContent = "ra (đạt)";
     } else if (e.port === "else") {
       portBadge.className = "sc-pill sc-pill-fail shrink-0 text-xs";
-      portBadge.textContent = "nhánh chặn";
+      portBadge.textContent = "ra (chặn)";
     } else {
       portBadge.className = "text-muted-foreground sc-code shrink-0 text-[10.5px]";
-      portBadge.textContent = isIn ? "đầu vào" : "đầu ra";
+      portBadge.textContent = isIn ? "vào" : "ra";
     }
 
     btn.append(labelSpan, portBadge);
@@ -165,14 +165,14 @@ export function renderNodeInspector(
 
   const idText = document.createElement("p");
   idText.className = "sc-code text-muted-foreground m-0 text-xs";
-  idText.textContent = `Mã bước: ${node.id}`;
+  idText.textContent = node.id;
 
   header.append(badges, title, idText);
   container.append(header);
 
   const metaRows = extractConfigRows(node);
   if (metaRows.length > 0) {
-    container.append(createSectionTitle("Thông số cấu hình"));
+    container.append(createSectionTitle("Thông số"));
     const dl = document.createElement("dl");
     dl.className = "grid grid-cols-[118px_1fr] gap-x-3 gap-y-2";
     for (const [k, v] of metaRows) appendKvRow(dl, k, v);
@@ -182,7 +182,7 @@ export function renderNodeInspector(
   appendConfigCollections(container, cfg);
 
   if (Array.isArray(cfg.refs) && cfg.refs.length > 0) {
-    container.append(createSectionTitle(`Tham chiếu đầu vào (${cfg.refs.length})`));
+    container.append(createSectionTitle(`Tham chiếu (${cfg.refs.length})`));
     const wrap = document.createElement("div");
     wrap.className = "flex flex-col gap-1.5";
     for (const r of cfg.refs as Array<{ ref?: string; role?: string; caption?: string }>) {
@@ -209,7 +209,7 @@ export function renderNodeInspector(
   appendEdgeList(container, spec.workflow.graph.edges, node.id, nodesMap, onJumpToNode);
 
   if (typeof cfg.prompt === "string" && cfg.prompt.trim().length > 0) {
-    container.append(createSectionTitle("Câu lệnh chi tiết (prompt)"));
+    container.append(createSectionTitle("Câu lệnh"));
     const pre = document.createElement("pre");
     pre.className =
       "sc-panel-inset text-foreground m-0 p-3 text-xs leading-relaxed whitespace-pre-wrap break-words";

@@ -71,23 +71,23 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
         class="sc-dag-surface h-[540px] w-full lg:h-[640px]"
         aria-label="Sơ đồ quy trình tương tác rom&nd The Juicy Lasting Tint"
       ></div>
-      <div class="border-border bg-surface text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-4 py-2.5 text-xs">
+      <div class="border-border bg-surface text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-4 py-2 text-xs">
         <div class="flex flex-wrap items-center gap-4">
           <span class="inline-flex items-center gap-1.5">
             <span class="bg-pass inline-block h-0.5 w-5"></span>
-            <span>Nhánh đạt cổng (<code class="sc-code">then</code>)</span>
+            <span>Nhánh đạt</span>
           </span>
           <span class="inline-flex items-center gap-1.5">
             <span class="border-fail inline-block h-0 w-5 border-t-2 border-dashed"></span>
-            <span>Nhánh chặn hoặc sửa (<code class="sc-code">else</code>)</span>
+            <span>Nhánh chặn</span>
           </span>
           <span class="inline-flex items-center gap-1.5">
             <span class="border-warn inline-block h-3 w-4 rounded border border-dashed"></span>
-            <span>Khung vòng lặp (<code class="sc-code">foreach</code>)</span>
+            <span>Vòng lặp</span>
           </span>
         </div>
         <span class="sc-num font-semibold">
-          {nodeCount} bước, {edgeCount} liên kết (nhấp chọn bước để đọc câu lệnh)
+          {nodeCount} bước / {edgeCount} cạnh
         </span>
       </div>
     </div>
@@ -98,8 +98,7 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
     >
       <div id="workflow-inspector">
         <p class="text-muted-foreground m-0 text-sm">
-          Chọn một bước trên sơ đồ hoặc trong danh sách 5 chặng bên dưới để xem toàn bộ thông số,
-          tham chiếu và câu lệnh chi tiết.
+          Chọn một bước trên sơ đồ để xem thông số và câu lệnh.
         </p>
       </div>
     </aside>
@@ -109,10 +108,10 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
   <div class="sc-monolith space-y-4 p-5">
     <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
       <h2 class="sc-display text-foreground m-0 text-base font-semibold">
-        Danh mục chọn nhanh 26 bước theo 5 chặng
+        Chọn nhanh 26 bước
       </h2>
       <span class="text-muted-foreground text-xs">
-        Nhấp vào tên bước bất kỳ để phóng cận cảnh và mở câu lệnh ở cột phải
+        Nhấp để phóng vào bước và mở câu lệnh
       </span>
     </div>
 
@@ -150,13 +149,10 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
 
   <!-- Thanh tải tệp đặc tả JSON -->
   <div class="sc-monolith flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-    <div class="space-y-0.5 text-xs leading-relaxed">
+    <div class="text-xs">
       <div class="text-foreground font-semibold">
-        Tải tệp cấu hình JSON chuẩn hóa để nạp vào Vita Dream hoặc đối chiếu bản v1
+        Tệp cấu hình JSON (nạp Vita Dream &amp; đối chiếu v1)
       </div>
-      <p class="text-muted-foreground m-0">
-        Hai tệp JSON thế hệ v1 được giữ nguyên phục vụ kiểm thử hồi quy âm tính tự động.
-      </p>
     </div>
     <div class="flex flex-wrap gap-2">
       <a
@@ -165,13 +161,13 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
         class="sc-btn sc-btn-sm sc-btn-primary"
       >
         <BrandEmblems name="download" size={14} />
-        <span>Tải bản v2 (26 bước)</span>
+        <span>v2 (26 bước)</span>
       </a>
       <a href={withBase("assets/sola-lab-master-dag.json")} download class="sc-btn sc-btn-sm">
-        <span>Bản v1 gốc (18 bước)</span>
+        <span>v1 gốc (18)</span>
       </a>
       <a href={withBase("assets/sola-lab-revised-draft.json")} download class="sc-btn sc-btn-sm">
-        <span>Bản v1 nháp (23 bước)</span>
+        <span>v1 nháp (23)</span>
       </a>
     </div>
   </div>
