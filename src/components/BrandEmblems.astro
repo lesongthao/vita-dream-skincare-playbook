@@ -1,7 +1,6 @@
 ---
 /**
- * Bộ biểu tượng nét mảnh tối giản 1.6px cho thao tác giao diện.
- * Đã xóa hoàn toàn icon app gradient tím hồng kiểu AI.
+ * Bộ biểu tượng nét mảnh 1.65px cho thao tác giao diện và điều hướng.
  */
 interface Props {
   name:
@@ -20,12 +19,13 @@ interface Props {
     | "menu"
     | "zoom"
     | "check"
-    | "sliders";
+    | "sliders"
+    | "arrow-left";
   size?: number;
   class?: string;
 }
 
-const { name, size = 15, class: className = "" } = Astro.props;
+const { name, size = 16, class: className = "" } = Astro.props;
 ---
 
 <svg
@@ -34,7 +34,7 @@ const { name, size = 15, class: className = "" } = Astro.props;
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
-  stroke-width="1.65"
+  stroke-width="1.7"
   stroke-linecap="round"
   stroke-linejoin="round"
   class={className}
@@ -126,6 +126,12 @@ const { name, size = 15, class: className = "" } = Astro.props;
       <circle cx="9" cy="6" r="2" fill="currentColor" />
       <circle cx="15" cy="12" r="2" fill="currentColor" />
       <circle cx="10" cy="18" r="2" fill="currentColor" />
+    </>
+  )}
+  {name === "arrow-left" && (
+    <>
+      <path d="M19 12H5" />
+      <path d="m11 18-6-6 6-6" />
     </>
   )}
 </svg>

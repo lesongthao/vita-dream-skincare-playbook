@@ -1,6 +1,6 @@
 ---
 /**
- * Hộp thoại phóng lớn ảnh chuẩn studio D65 (<dialog>) cho packshot, swatch và bảng màu.
+ * Hộp thoại phóng lớn ảnh chuẩn studio D65 (<dialog>) bên trong khung kính nổi.
  */
 import BrandEmblems from "@/components/BrandEmblems.astro";
 ---
@@ -8,9 +8,9 @@ import BrandEmblems from "@/components/BrandEmblems.astro";
 <dialog
   id="image-lightbox-dialog"
   aria-label="Xem ảnh phóng to độ phân giải gốc"
-  class="sc-monolith text-foreground m-auto w-[min(920px,95vw)] p-0"
+  class="sc-monolith text-foreground m-auto w-[min(920px,95vw)] overflow-hidden p-0"
 >
-  <div class="border-border flex shrink-0 items-center justify-between gap-4 border-b px-5 py-3.5">
+  <div class="border-border flex shrink-0 items-center justify-between gap-4 border-b px-5 py-4">
     <div class="min-w-0">
       <p id="lightbox-title" class="sc-display m-0 text-base font-bold"></p>
       <p id="lightbox-subtitle" class="text-muted-foreground m-0 mt-0.5 text-xs"></p>
@@ -18,7 +18,7 @@ import BrandEmblems from "@/components/BrandEmblems.astro";
     <button
       type="button"
       id="lightbox-close"
-      class="sc-btn sc-btn-sm shrink-0"
+      class="sc-btn sc-btn-sm sc-btn-pill shrink-0"
       aria-label="Đóng khung xem ảnh"
     >
       <BrandEmblems name="close" size={15} />
@@ -26,12 +26,12 @@ import BrandEmblems from "@/components/BrandEmblems.astro";
     </button>
   </div>
 
-  <div class="bg-surface-subtle flex min-h-0 flex-1 items-center justify-center overflow-auto p-4">
+  <div class="sc-sage-bay mx-4 my-4 flex min-h-0 flex-1 items-center justify-center overflow-auto p-5">
     <div class="sc-studio-well flex items-center justify-center p-3">
       <img
         id="lightbox-image"
         alt="Ảnh tham chiếu sản phẩm"
-        class="hidden max-h-[68vh] w-auto object-contain"
+        class="hidden max-h-[64vh] w-auto object-contain"
       />
     </div>
   </div>

@@ -1,9 +1,13 @@
 ---
 /**
- * Khung layout Editorial Kỹ thuật:
- * - Mặc định mở nền Giấy sáng ấm (data-theme="light"), có nút chuyển Carbon tối trung tính.
- * - Phông chữ mới toàn diện: IBM Plex Sans (tiêu đề, nội dung, chữ số thẳng cột) & IBM Plex Mono (mã kỹ thuật).
+ * Khung layout chính:
+ * - Mặc định mở nền Forest Emerald tối (data-theme="dark"), có nút chuyển Sage Porcelain sáng.
+ * - Phông chữ Be Vietnam Pro nội bộ (đầy đủ dấu tiếng Việt) & IBM Plex Mono cho khối mã.
  */
+import "@fontsource/be-vietnam-pro/400.css";
+import "@fontsource/be-vietnam-pro/500.css";
+import "@fontsource/be-vietnam-pro/600.css";
+import "@fontsource/be-vietnam-pro/700.css";
 import "@/styles/global.css";
 import { SITE_CONFIG } from "@/config";
 import Header from "@/components/Header.astro";
@@ -29,7 +33,7 @@ const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
 ---
 
 <!doctype html>
-<html lang={SITE_CONFIG.lang} data-theme="light">
+<html lang={SITE_CONFIG.lang} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,12 +42,12 @@ const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE_CONFIG.author} />
-    <meta name="theme-color" content="#faf9f6" id="meta-theme-color" />
+    <meta name="theme-color" content="#152c22" id="meta-theme-color" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap&subset=vietnamese"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -56,19 +60,21 @@ const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
 
     <script is:inline>
       try {
-        const saved = sessionStorage.getItem("rmnd-editorial-theme");
-        const active = saved === "dark" ? "dark" : "light";
+        const saved = sessionStorage.getItem("rmnd-playbook-theme");
+        const active = saved === "light" ? "light" : "dark";
         document.documentElement.setAttribute("data-theme", active);
       } catch (_err) {
-        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.setAttribute("data-theme", "dark");
       }
     </script>
 
     <slot name="head" />
   </head>
   <body class="flex min-h-svh flex-col">
+    <div class="sc-ambient-orb sc-ambient-orb-top" aria-hidden="true"></div>
+    <div class="sc-ambient-orb sc-ambient-orb-bottom" aria-hidden="true"></div>
     <Header />
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class="relative z-1 flex-1 pb-10">
       <slot />
     </main>
     <Footer />

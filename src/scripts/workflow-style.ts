@@ -1,6 +1,6 @@
 /**
- * Bảng màu bản vẽ kỹ thuật phẳng (Swiss Architectural Schematic) cho đồ thị Cytoscape.js.
- * Dùng phông IBM Plex Sans, tiết chế còn 4 nhóm sắc độ mực in kỹ thuật (0 cầu vồng neon AI).
+ * Bảng màu Cytoscape.js đồng bộ với hệ thống Forest Emerald (Tối) & Sage Porcelain (Sáng).
+ * Đảm bảo độ tương phản rõ ràng trên cả nút thường lẫn nút mờ khi lọc chặng.
  */
 
 import type { ElementDefinition, StylesheetJsonBlock } from "cytoscape";
@@ -22,17 +22,17 @@ export interface TypeMeta {
 }
 
 const STANDARD_NODE = {
-  darkBorder: "#5E5B54",
-  darkBg: "#20201E",
-  lightBorder: "#9A958B",
-  lightBg: "#FFFFFF",
+  darkBorder: "#78a690",
+  darkBg: "#254a3a",
+  lightBorder: "#7da28e",
+  lightBg: "#ffffff",
 };
 
 const MEDIA_GEN_NODE = {
-  darkBorder: "#78736A",
-  darkBg: "#252421",
-  lightBorder: "#736F68",
-  lightBg: "#FAF9F6",
+  darkBorder: "#62b5c9",
+  darkBg: "#1e3f45",
+  lightBorder: "#2f7889",
+  lightBg: "#eef7f9",
 };
 
 export const NODE_TYPE_META: Record<string, TypeMeta> = {
@@ -41,24 +41,24 @@ export const NODE_TYPE_META: Record<string, TypeMeta> = {
   text: { short: "Văn bản", ...STANDARD_NODE },
   if: {
     short: "Cổng duyệt",
-    darkBorder: "#D9655D",
-    darkBg: "#291C1B",
-    lightBorder: "#A6261E",
-    lightBg: "#FCF5F4",
+    darkBorder: "#f5989d",
+    darkBg: "#3d2226",
+    lightBorder: "#b42e25",
+    lightBg: "#fdf1f0",
   },
   agent: {
     short: "Tác tử",
-    darkBorder: "#6CC096",
-    darkBg: "#19241F",
-    lightBorder: "#1E6B47",
-    lightBg: "#F3F8F5",
+    darkBorder: "#7fe0b2",
+    darkBg: "#1b4335",
+    lightBorder: "#1b5e43",
+    lightBg: "#ebf7f0",
   },
   foreach: {
     short: "Vòng lặp",
-    darkBorder: "#C89656",
-    darkBg: "#221F1A",
-    lightBorder: "#8F5112",
-    lightBg: "#F7F3EC",
+    darkBorder: "#f3c971",
+    darkBg: "#3a301d",
+    lightBorder: "#9a5713",
+    lightBg: "#fdf5e8",
   },
   image: { short: "Sinh ảnh", ...MEDIA_GEN_NODE },
   video: { short: "Sinh video", ...MEDIA_GEN_NODE },
@@ -89,18 +89,16 @@ function wrapDisplayLabel(node: WorkflowNode): string {
 }
 
 function estimateNodeSize(node: WorkflowNode): { width: number; height: number } {
-  const cleaned = cleanNodeLabel(node.label);
-  const len = cleaned.length;
+  const len = cleanNodeLabel(node.label).length;
   const width = Math.min(268, Math.max(206, 172 + Math.round(len * 1.45)));
   const lines = Math.max(2, Math.ceil(len / 24) + 1);
-  const height = Math.max(70, 32 + lines * 18);
-  return { width, height };
+  return { width, height: Math.max(70, 32 + lines * 18) };
 }
 
 export function buildWorkflowElements(
   spec: WorkflowSpec,
   stages: StageDef[],
-  isLight = true,
+  isLight = false,
 ): ElementDefinition[] {
   const nodes = spec.workflow.graph.nodes;
   const edges = spec.workflow.graph.edges;
@@ -146,35 +144,72 @@ export function buildWorkflowElements(
   return elements;
 }
 
-export function buildWorkflowStylesheet(isLight = true): StylesheetJsonBlock[] {
-  const textFg = isLight ? "#181816" : "#F2EFE9";
-  const parentBg = isLight ? "#F3EFE6" : "#1D1C19";
-  const parentBorder = isLight ? "#9A8B74" : "#6E6557";
-  const parentFg = isLight ? "#4D4A44" : "#C4BFB5";
-  const selectedBg = isLight ? "#F2EDE7" : "#2B2622";
-  const selectedBorder = isLight ? "#181816" : "#F2EFE9";
-  const edgeBase = isLight ? "#8C877E" : "#706C64";
-  const thenColor = isLight ? "#1E6B47" : "#7CC4A1";
-  const elseColor = isLight ? "#A6261E" : "#E88780";
-  const labelBg = isLight ? "#FAF9F6" : "#161614";
+interface GraphPalette {
+  textFg: string;
+  parentBg: string;
+  parentBorder: string;
+  parentFg: string;
+  selectedBg: string;
+  selectedBorder: string;
+  edgeBase: string;
+  thenColor: string;
+  elseColor: string;
+  labelBg: string;
+  dimmedNodeOpacity: number;
+  dimmedParentOpacity: number;
+}
 
+function getGraphPalette(isLight: boolean): GraphPalette {
+  if (isLight) {
+    return {
+      textFg: "#11291f",
+      parentBg: "#d8ebe0",
+      parentBorder: "#3f6b54",
+      parentFg: "#0f291e",
+      selectedBg: "#e5f3f7",
+      selectedBorder: "#1f6c7d",
+      edgeBase: "#638573",
+      thenColor: "#1b5e43",
+      elseColor: "#a6261e",
+      labelBg: "#f5fbf7",
+      dimmedNodeOpacity: 0.56,
+      dimmedParentOpacity: 0.84,
+    };
+  }
+  return {
+    textFg: "#f4faf6",
+    parentBg: "#173126",
+    parentBorder: "#9ec6ac",
+    parentFg: "#e6f5ec",
+    selectedBg: "#184956",
+    selectedBorder: "#9bd9f0",
+    edgeBase: "#8fb3a1",
+    thenColor: "#86e6b6",
+    elseColor: "#fca5a5",
+    labelBg: "#173126",
+    dimmedNodeOpacity: 0.58,
+    dimmedParentOpacity: 0.82,
+  };
+}
+
+function buildNodeStyles(p: GraphPalette): StylesheetJsonBlock[] {
   return [
     {
       selector: "node",
       style: {
         "background-color": "data(bgColor)",
-        "border-width": 1.3,
+        "border-width": 1.4,
         "border-color": "data(borderColor)",
         shape: "round-rectangle",
         width: "data(width)",
         height: "data(height)",
         label: "data(label)",
-        "font-family": '"IBM Plex Sans", -apple-system, sans-serif',
+        "font-family": '"Be Vietnam Pro", "Plus Jakarta Sans", sans-serif',
         "font-size": 12,
         "font-weight": 500,
-        color: textFg,
+        color: p.textFg,
         "text-wrap": "wrap",
-        "text-max-width": "234px",
+        "text-max-width": "232px",
         "text-valign": "center",
         "text-halign": "center",
         "line-height": 1.38,
@@ -183,24 +218,21 @@ export function buildWorkflowStylesheet(isLight = true): StylesheetJsonBlock[] {
         "transition-duration": 140,
       },
     },
-    {
-      selector: "node[nodeType = 'if']",
-      style: { "border-width": 2 },
-    },
+    { selector: "node[nodeType = 'if']", style: { "border-width": 2.1 } },
     {
       selector: "node:parent",
       style: {
-        "background-color": parentBg,
-        "background-opacity": 0.65,
-        "border-color": parentBorder,
+        "background-color": p.parentBg,
+        "background-opacity": 0.72,
+        "border-color": p.parentBorder,
         "border-style": "dashed",
-        "border-width": 1.3,
+        "border-width": 1.4,
         "text-valign": "top",
         "text-halign": "center",
         "text-margin-y": -8,
         "font-size": 12,
         "font-weight": 600,
-        color: parentFg,
+        color: p.parentFg,
         "text-max-width": "340px",
         padding: "30px",
         "min-width": "270px",
@@ -209,24 +241,37 @@ export function buildWorkflowStylesheet(isLight = true): StylesheetJsonBlock[] {
     },
     {
       selector: "node:selected",
-      style: {
-        "border-color": selectedBorder,
-        "border-width": 2.4,
-        "background-color": selectedBg,
-      },
+      style: { "border-color": p.selectedBorder, "border-width": 2.6, "background-color": p.selectedBg },
     },
-    { selector: "node.is-dimmed", style: { opacity: 0.42 } },
-    { selector: "node.is-highlighted", style: { "border-width": 2.2, opacity: 1 } },
+    // Giữ độ mờ vừa phải để nhãn của nút ngoài chặng lọc và tiêu đề vòng lặp vẫn đọc rõ
+    { selector: "node.is-dimmed", style: { opacity: p.dimmedNodeOpacity } },
+    { selector: "node:parent.is-dimmed", style: { opacity: p.dimmedParentOpacity } },
+    { selector: "node.is-highlighted", style: { "border-width": 2.3, opacity: 1 } },
+  ];
+}
+
+function buildEdgeStyles(p: GraphPalette): StylesheetJsonBlock[] {
+  const portLabelBase = {
+    label: "data(portLabel)",
+    "font-family": '"Be Vietnam Pro", sans-serif',
+    "font-size": 11,
+    "font-weight": 600,
+    "text-background-color": p.labelBg,
+    "text-background-opacity": 0.96,
+    "text-background-padding": "3px",
+    "text-rotation": "autorotate" as const,
+  };
+  return [
     {
       selector: "edge",
       style: {
         "curve-style": "bezier",
-        width: 1.35,
-        "line-color": edgeBase,
-        "target-arrow-color": edgeBase,
+        width: 1.45,
+        "line-color": p.edgeBase,
+        "target-arrow-color": p.edgeBase,
         "target-arrow-shape": "triangle",
-        "arrow-scale": 0.85,
-        opacity: 0.88,
+        "arrow-scale": 0.88,
+        opacity: 0.9,
         "transition-property": "opacity, width",
         "transition-duration": 140,
       },
@@ -234,41 +279,33 @@ export function buildWorkflowStylesheet(isLight = true): StylesheetJsonBlock[] {
     {
       selector: "edge[port = 'then']",
       style: {
-        width: 1.9,
-        "line-color": thenColor,
-        "target-arrow-color": thenColor,
+        width: 2.0,
+        "line-color": p.thenColor,
+        "target-arrow-color": p.thenColor,
         "line-style": "solid",
-        label: "data(portLabel)",
-        "font-family": '"IBM Plex Sans", sans-serif',
-        "font-size": 11,
-        "font-weight": 600,
-        color: thenColor,
-        "text-background-color": labelBg,
-        "text-background-opacity": 0.94,
-        "text-background-padding": "2px",
-        "text-rotation": "autorotate",
+        color: p.thenColor,
+        ...portLabelBase,
       },
     },
     {
       selector: "edge[port = 'else']",
       style: {
-        width: 1.8,
-        "line-color": elseColor,
-        "target-arrow-color": elseColor,
+        width: 1.9,
+        "line-color": p.elseColor,
+        "target-arrow-color": p.elseColor,
         "line-style": "dashed",
         "line-dash-pattern": [5, 4],
-        label: "data(portLabel)",
-        "font-family": '"IBM Plex Sans", sans-serif',
-        "font-size": 11,
-        "font-weight": 600,
-        color: elseColor,
-        "text-background-color": labelBg,
-        "text-background-opacity": 0.94,
-        "text-background-padding": "2px",
-        "text-rotation": "autorotate",
+        color: p.elseColor,
+        ...portLabelBase,
       },
     },
-    { selector: "edge.is-dimmed", style: { opacity: 0.28 } },
-    { selector: "edge.is-highlighted", style: { width: 2.3, opacity: 1 } },
+    { selector: "edge.is-dimmed", style: { opacity: 0.34 } },
+    { selector: "edge.is-highlighted", style: { width: 2.4, opacity: 1 } },
   ];
+}
+
+/** Kết hợp bảng màu nút và cạnh Cytoscape theo giao diện Sáng/Tối. */
+export function buildWorkflowStylesheet(isLight = false): StylesheetJsonBlock[] {
+  const palette = getGraphPalette(isLight);
+  return [...buildNodeStyles(palette), ...buildEdgeStyles(palette)];
 }

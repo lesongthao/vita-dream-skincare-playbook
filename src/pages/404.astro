@@ -1,25 +1,54 @@
 ---
+/**
+ * Trang `/404.astro`: Thẻ Split-Wave đồng bộ ngôn ngữ thiết kế toàn trang.
+ */
 import Layout from "@/layouts/Layout.astro";
+import BrandEmblems from "@/components/BrandEmblems.astro";
 import { withBase } from "@/utils/withBase";
 ---
 
 <Layout title="Không tìm thấy trang (rom&nd Playbook ngày 1)">
-  <section class="sc-shell flex min-h-[60vh] items-center justify-center py-16">
-    <div class="sc-monolith max-w-lg space-y-4 p-7 sm:p-8">
-      <span class="sc-kicker">Mã lỗi 404</span>
-      <h1 class="sc-display text-foreground m-0 text-2xl font-semibold sm:text-3xl">
-        Không tìm thấy trang
-      </h1>
-      <p class="text-muted-foreground m-0 text-sm leading-relaxed">
-        Đường dẫn không tồn tại. Quay về Tổng quan hoặc nhấn <span class="sc-tag-code">Ctrl+K</span> để tìm nhanh.
-      </p>
-      <div class="flex flex-wrap gap-2.5 pt-1">
-        <a href={withBase("/")} class="sc-btn sc-btn-primary">
-          <span>Tổng quan</span>
-        </a>
-        <a href={withBase("/workflow/")} class="sc-btn">
-          <span>Sơ đồ 26 bước</span>
-        </a>
+  <section class="sc-shell flex min-h-[64vh] items-center py-10 md:py-16">
+    <div class="sc-split-wave sc-split-wave-compact mx-auto w-full max-w-[960px]">
+      <div class="sc-wave-stage">
+        <div class="sc-halo-ring" aria-hidden="true"></div>
+        <div class="sc-bokeh sc-bokeh-sm" aria-hidden="true"></div>
+        <div class="sc-bokeh sc-bokeh-md" aria-hidden="true"></div>
+        <div class="sc-bokeh sc-bokeh-lg" aria-hidden="true"></div>
+
+        <div class="relative z-1 flex flex-col items-center justify-center text-center text-[var(--fg-on-sage)]">
+          <div class="sc-display sc-num text-[clamp(4rem,9vw,6.2rem)] leading-none font-bold">
+            404
+          </div>
+          <div class="mt-2 rounded-full border border-white/55 bg-white/75 px-3.5 py-1 text-xs font-semibold text-[#11291f]">
+            Đường dẫn không tồn tại
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-wave-panel space-y-4">
+        <span class="sc-kicker">Mã lỗi 404</span>
+        <h1 class="sc-display m-0 text-2xl font-bold text-[var(--fg)] sm:text-3xl">
+          Không tìm thấy trang
+        </h1>
+        <p class="m-0 max-w-md text-sm leading-relaxed text-[var(--fg-secondary)]">
+          Liên kết bạn mở đã thay đổi hoặc không có trong Playbook. Quay về Tổng quan hoặc nhấn
+          <span class="sc-tag-code">Ctrl+K</span> để tìm nhanh.
+        </p>
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a href={withBase("/")} class="sc-btn sc-btn-primary">
+            <BrandEmblems name="home" size={15} />
+            <span>Tổng quan</span>
+          </a>
+          <a href={withBase("/workflow/")} class="sc-btn">
+            <BrandEmblems name="workflow" size={15} />
+            <span>Sơ đồ 26 bước</span>
+          </a>
+          <a href={withBase("/lab/")} class="sc-btn">
+            <BrandEmblems name="shield" size={15} />
+            <span>Kiểm định</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>

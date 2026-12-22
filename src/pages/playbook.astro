@@ -1,8 +1,10 @@
 ---
 /**
- * Trang `/playbook/` — Cổng đọc 3 tài liệu gốc và ghi công giấy phép MIT.
+ * Trang `/playbook/`: Cổng đọc 3 tài liệu gốc với header Split-Wave,
+ * mục lục dính bo tròn và khối ghi công giấy phép MIT.
  */
 import Layout from "@/layouts/Layout.astro";
+import BrandEmblems from "@/components/BrandEmblems.astro";
 import { loadPlaybookDocs } from "@/utils/loadPlaybookData";
 import { renderMarkdownDocument } from "@/utils/markdown";
 
@@ -12,18 +14,21 @@ const docs = [
     key: "playbook",
     label: "Playbook v2",
     file: "assets/romand/PLAYBOOK.md",
+    summary: "Đặc tả vận hành & 5 chặng",
     rendered: renderMarkdownDocument(rawDocs.playbook),
   },
   {
     key: "input",
     label: "Chuẩn chụp D65",
     file: "assets/romand/INPUT_GUIDE.md",
+    summary: "Hướng dẫn chụp mẫu & màu",
     rendered: renderMarkdownDocument(rawDocs.inputGuide),
   },
   {
     key: "sources",
     label: "Nguồn ảnh SHA-256",
     file: "assets/romand/anchors/SOURCES.md",
+    summary: "Đối chiếu URL & băm tệp",
     rendered: renderMarkdownDocument(rawDocs.sources),
   },
 ];
@@ -33,48 +38,85 @@ const docs = [
   title="Tài liệu gốc (rom&nd Playbook)"
   description="Toàn văn PLAYBOOK.md, INPUT_GUIDE.md, SOURCES.md và ghi công giấy phép MIT."
 >
-  <div class="sc-shell space-y-6 py-7 md:py-10">
-    <header class="border-border space-y-3 border-b pb-5">
-      <div class="space-y-1">
-        <span class="sc-kicker">Phân hệ 05 / Đặc tả gốc</span>
-        <h1 class="sc-display text-foreground m-0 text-3xl font-semibold md:text-4xl">
-          Tài liệu gốc và giấy phép
-        </h1>
+  <div class="sc-shell space-y-6 pt-4 pb-10 md:pt-7">
+    <!-- Header Split-Wave gọn với chồng 3 thẻ tài liệu -->
+    <header class="sc-split-wave sc-split-wave-compact">
+      <div class="sc-wave-stage">
+        <div class="sc-halo-ring" aria-hidden="true"></div>
+        <div class="sc-bokeh sc-bokeh-sm" aria-hidden="true"></div>
+        <div class="sc-bokeh sc-bokeh-lg" aria-hidden="true"></div>
+
+        <div class="relative z-1 mx-auto w-full max-w-[360px] space-y-2.5">
+          {
+            docs.map((doc) => (
+              <div class="flex items-center justify-between gap-3 rounded-[16px] border border-white/60 bg-white/88 px-3.5 py-2.5 text-[#11291f] shadow-md">
+                <div class="flex min-w-0 items-center gap-2.5">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#dff0e5] text-[#1b5e43]">
+                    <BrandEmblems name="book" size={15} />
+                  </span>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-xs font-bold">{doc.label}</div>
+                    <div class="mt-0.5 text-[11px] text-[#335144]">{doc.summary}</div>
+                  </div>
+                </div>
+                <span class="sc-num shrink-0 rounded-full bg-[#e8f3ec] px-2 py-0.5 text-[10.5px] font-semibold text-[#1b5e43]">
+                  {doc.rendered.headings.length} mục
+                </span>
+              </div>
+            ))
+          }
+        </div>
       </div>
 
-      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Chọn tài liệu Markdown">
-        {
-          docs.map((doc, idx) => (
-            <button
-              type="button"
-              role="tab"
-              data-doc-tab={doc.key}
-              aria-selected={idx === 0 ? "true" : "false"}
-              class={idx === 0 ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm"}
-            >
-              <span>{doc.label}</span>
-            </button>
-          ))
-        }
+      <div class="sc-wave-panel space-y-4">
+        <div class="space-y-1.5">
+          <span class="sc-kicker">Phân hệ 05 / Đặc tả gốc</span>
+          <h1 class="sc-display m-0 text-[clamp(1.7rem,2.6vw,2.25rem)] font-bold text-[var(--fg)]">
+            Tài liệu gốc và giấy phép
+          </h1>
+          <p class="m-0 max-w-lg text-sm leading-relaxed text-[var(--fg-secondary)]">
+            Chuyển nhanh giữa Playbook v2, hướng dẫn chụp chuẩn D65 và nhật ký xác minh ảnh SHA-256.
+          </p>
+        </div>
+
+        <div class="sc-seg-group" role="tablist" aria-label="Chọn tài liệu Markdown">
+          {
+            docs.map((doc, idx) => (
+              <button
+                type="button"
+                role="tab"
+                data-doc-tab={doc.key}
+                aria-selected={idx === 0 ? "true" : "false"}
+                class="sc-seg-btn"
+              >
+                <span>{doc.label}</span>
+              </button>
+            ))
+          }
+        </div>
       </div>
     </header>
 
-    <div class="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
-      <aside class="lg:sticky lg:top-20 lg:self-start">
-        <div class="text-foreground mb-2 text-xs font-semibold">Mục lục</div>
+    <!-- Không gian đọc: mục lục dính nổi + khung văn bản dễ đọc -->
+    <div class="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <aside class="sc-glass-card max-h-[calc(100dvh-7rem)] overflow-y-auto p-5 lg:sticky lg:top-22 lg:self-start">
+        <div class="mb-3 flex items-center gap-2 text-xs font-bold text-[var(--fg)]">
+          <BrandEmblems name="book" size={14} class="text-[var(--primary-bright)]" />
+          <span>Mục lục</span>
+        </div>
         {
           docs.map((doc, idx) => (
             <nav
               data-doc-toc={doc.key}
               aria-label={`Mục lục ${doc.label}`}
-              class:list={["space-y-1.5 text-xs", idx !== 0 && "hidden"]}
+              class:list={["space-y-1 text-xs", idx !== 0 && "hidden"]}
             >
               {doc.rendered.headings.map((h) => (
                 <a
                   href={`#${h.id}`}
                   class:list={[
-                    "text-muted-foreground hover:text-foreground block leading-snug no-underline transition-colors",
-                    h.depth === 3 ? "pl-2.5 text-[11.5px]" : "font-medium",
+                    "block rounded-[10px] px-2.5 py-1.5 leading-snug text-[var(--fg-secondary)] no-underline transition-colors hover:bg-[var(--hover-tint)] hover:text-[var(--fg)]",
+                    h.depth === 3 ? "pl-5 text-[11.5px]" : "font-semibold",
                   ]}
                 >
                   {h.text}
@@ -82,7 +124,7 @@ const docs = [
               ))}
               <a
                 href="#ban-quyen-va-ghi-cong"
-                class="border-border text-foreground mt-3 block border-t pt-2 font-medium no-underline hover:underline"
+                class="mt-3 block rounded-[10px] border-t border-[var(--border-subtle)] px-2.5 pt-3 pb-1.5 font-semibold text-[var(--primary-bright)] no-underline transition-colors hover:bg-[var(--hover-tint)]"
               >
                 Ghi công MIT
               </a>
@@ -96,12 +138,16 @@ const docs = [
           docs.map((doc, idx) => (
             <article
               data-doc-panel={doc.key}
-              class:list={["sc-monolith p-5 sm:p-7", idx !== 0 && "hidden"]}
+              class:list={["sc-monolith p-5 sm:p-8", idx !== 0 && "hidden"]}
             >
-              <div class="border-border text-muted-foreground mb-5 flex flex-wrap items-center justify-between gap-2 border-b pb-2.5 text-xs">
-                <span class="sc-code font-medium">{doc.file}</span>
+              <div class="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3 text-xs">
+                <span class="sc-code rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-1 font-medium text-[var(--fg)]">
+                  {doc.file}
+                </span>
                 {doc.rendered.frontmatter.version && (
-                  <span class="sc-num">v{doc.rendered.frontmatter.version}</span>
+                  <span class="sc-pill sc-pill-info sc-num">
+                    v{doc.rendered.frontmatter.version}
+                  </span>
                 )}
               </div>
               <div class="app-prose" set:html={doc.rendered.html} />
@@ -111,17 +157,17 @@ const docs = [
 
         <section
           id="ban-quyen-va-ghi-cong"
-          class="sc-monolith scroll-mt-24 space-y-2.5 p-5 sm:p-6"
+          class="sc-monolith scroll-mt-24 space-y-3 p-5 sm:p-7"
         >
-          <h2 class="sc-display text-foreground m-0 text-lg font-semibold">
+          <h2 class="sc-display m-0 text-lg font-bold text-[var(--fg)]">
             Bản quyền và ghi công
           </h2>
-          <ul class="text-muted-foreground m-0 list-disc space-y-1.5 pl-5 text-sm">
-            <li><strong class="text-foreground font-semibold">astro-paper (MIT):</strong> khung điều hướng và tiện ích đường dẫn.</li>
-            <li><strong class="text-foreground font-semibold">Cytoscape.js &amp; dagre (MIT):</strong> dựng và xếp bố cục sơ đồ.</li>
-            <li><strong class="text-foreground font-semibold">Astro, Tailwind CSS, marked (MIT):</strong> đóng gói tĩnh và chuyển đổi Markdown.</li>
-            <li><strong class="text-foreground font-semibold">IBM Plex Sans &amp; Mono (OFL 1.1):</strong> phông chữ chính.</li>
-            <li><strong class="text-foreground font-semibold">Ảnh sản phẩm rom&amp;nd:</strong> bản quyền iFamilySC, dùng đối chiếu học thuật nội bộ.</li>
+          <ul class="m-0 list-disc space-y-2 pl-5 text-sm text-[var(--fg-secondary)]">
+            <li><strong class="font-semibold text-[var(--fg)]">astro-paper (MIT):</strong> khung điều hướng và tiện ích đường dẫn.</li>
+            <li><strong class="font-semibold text-[var(--fg)]">Cytoscape.js &amp; dagre (MIT):</strong> dựng và xếp bố cục sơ đồ.</li>
+            <li><strong class="font-semibold text-[var(--fg)]">Astro, Tailwind CSS, marked (MIT):</strong> đóng gói tĩnh và chuyển đổi Markdown.</li>
+            <li><strong class="font-semibold text-[var(--fg)]">Be Vietnam Pro &amp; IBM Plex Mono (OFL 1.1):</strong> phông chữ hiển thị và khối mã kỹ thuật.</li>
+            <li><strong class="font-semibold text-[var(--fg)]">Ảnh sản phẩm rom&amp;nd:</strong> bản quyền iFamilySC, dùng đối chiếu học thuật nội bộ.</li>
           </ul>
         </section>
       </div>
@@ -136,9 +182,7 @@ const docs = [
 
   function activateDoc(key: string) {
     tabs.forEach((tab) => {
-      const active = tab.dataset.docTab === key;
-      tab.setAttribute("aria-selected", String(active));
-      tab.className = active ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm";
+      tab.setAttribute("aria-selected", String(tab.dataset.docTab === key));
     });
     panels.forEach((panel) => {
       panel.classList.toggle("hidden", panel.dataset.docPanel !== key);

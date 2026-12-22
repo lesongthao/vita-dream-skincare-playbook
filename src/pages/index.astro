@@ -1,6 +1,7 @@
 ---
 /**
- * Trang chủ `/` — Tổng quan gọn, ít chữ, ưu tiên số liệu thực chứng và ảnh mẫu chuẩn D65.
+ * Trang chủ `/` (Split-Wave Showcase Card đồng bộ cấu trúc & hiệu ứng tham chiếu),
+ * giữ số liệu thực chứng từ nguồn dữ liệu chuẩn và ảnh sản phẩm chuẩn D65.
  */
 import Layout from "@/layouts/Layout.astro";
 import BrandEmblems from "@/components/BrandEmblems.astro";
@@ -17,150 +18,186 @@ const renewedMeta = sku.legacy_version_warning.comparison["renewed_3.5g"];
 const legacyMeta = sku.legacy_version_warning.comparison["legacy_5.5g"];
 const wfStats = qc.workflow_validation.stats;
 const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
+const metrics = [
+  { label: "Chạy thật Vita Dream", value: "Run 3 đến 5", note: "QC chặn lỗi, chuyển duyệt tay." },
+  { label: "Kiểm thử tự động", value: "47 / 47 đạt", note: "Đồ thị, ΔE00 và 16 quy tắc.", pass: true },
+  { label: "Sơ đồ bản v2", value: `${wfStats.node_count} bước / ${wfStats.edge_count} cạnh`, note: `${wfStats.if_count} cổng điều kiện, ${wfStats.foreach_count} vòng lặp, ${wfStats.error_count} lỗi.` },
+  { label: "Sai số CIEDE2000", value: maxErr, note: `So trên ${qc.ciede2000_vector_check.vector_count} vector chuẩn Sharma.` },
+];
+const packCompare = [
+  {
+    tone: "pass" as const, badge: "Mục tiêu: Renewed 3,5 g", code: "#02 Nucadamia", codeClass: "text-[var(--fg)]",
+    src: nucadamia.anchor_packshot_path, title: "Renewed 3,5 g: #02 Nucadamia", size: 1000,
+    subtitle: `GS1 ${nucadamia.gs1_barcode} (1000 x 1000 px)`, note: renewedMeta.packaging,
+    alt: "Thỏi son rom&nd Renewed 3,5 g #02 Nucadamia vỏ bóng trong suốt 2 lớp",
+    captionLead: "Vỏ bóng trong 2 lớp", captionTail: ", logo rom&nd mảnh, chữ thân có từ ", captionEm: "The", captionEnd: ".",
+  },
+  {
+    tone: "warn" as const, badge: "Đối chiếu: Legacy 5,5 g (không trộn)", code: "#23 Nucadamia", codeClass: "text-[var(--fg-muted)]",
+    src: nucadamia.legacy_packshot_path, title: "Legacy 5,5 g: #23 Nucadamia (chỉ đối chiếu)", size: 800,
+    subtitle: "800 x 800 px", note: legacyMeta.packaging,
+    alt: "Thỏi son đối chiếu bản cũ Legacy 5,5 g #23 Nucadamia vỏ nhựa đục mờ",
+    captionLead: "Vỏ nhựa đục mờ", captionTail: ", chữ dọc không có từ ", captionEm: "The", captionEnd: " ở đầu.",
+  },
+];
 ---
 
 <Layout
   title="rom&nd The Juicy Lasting Tint (Playbook ngày 1)"
   description="Đặc tả kỹ thuật và bằng chứng chạy thực tế quy trình quảng cáo chặn lỗi cho dòng son rom&nd The Juicy Lasting Tint bản Renewed 3,5 g trên Vita Dream."
 >
-  <!-- Khối 1: Hero biên tập gọn + Ảnh studio D65 -->
-  <section class="pt-7 pb-8 md:pt-10 md:pb-12">
-    <div class="sc-shell space-y-8">
-      <div class="grid items-center gap-7 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
-        <div class="space-y-4">
-          <div class="text-muted-foreground flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium">
-            <StatusPill tone="pass" label="Đã kiểm chứng Run 3 đến Run 5" />
-            <span class="text-border-strong hidden select-none sm:inline" aria-hidden="true">/</span>
-            <span>Renewed 3,5 g</span>
+  <!-- Khối 1: Hero Split-Wave Showcase Card + Dải 4 chỉ số kính nổi -->
+  <section class="pt-4 pb-8 md:pt-7 md:pb-12">
+    <div class="sc-shell space-y-6">
+      <div class="sc-split-wave">
+        <!-- Cột trái: Sân khấu sage-mint sáng + vòng halo + bokeh + buồng D65 -->
+        <div class="sc-wave-stage">
+          <div class="sc-halo-ring" aria-hidden="true"></div>
+          <div class="sc-bokeh sc-bokeh-sm" aria-hidden="true"></div>
+          <div class="sc-bokeh sc-bokeh-md" aria-hidden="true"></div>
+          <div class="sc-bokeh sc-bokeh-lg" aria-hidden="true"></div>
+
+          <div class="relative z-1 mx-auto w-full max-w-[300px] space-y-3 sm:max-w-[350px] lg:max-w-[370px]">
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold text-[var(--fg-on-sage)]">
+              <span>Dàn thỏi Renewed 3,5 g</span>
+              <span class="sc-num opacity-85">1500 x 1500 px</span>
+            </div>
+
+            <button
+              type="button"
+              data-lightbox-src={withBase(sku.lineup_path)}
+              data-lightbox-title="Dàn thỏi rom&nd The Juicy Lasting Tint (Renewed 3,5 g)"
+              data-lightbox-subtitle="1500 x 1500 px (đã kiểm SHA-256)"
+              data-lightbox-note="Vỏ trong suốt bóng 2 lớp, nắp trong đồng màu, logo rom&nd khắc viền mảnh."
+              class="sc-studio-well group relative block w-full overflow-hidden p-0 text-left transition-transform duration-300 hover:-translate-y-1"
+            >
+              <img
+                src={withBase(sku.lineup_path)}
+                alt="Dàn thỏi son rom&nd The Juicy Lasting Tint bản Renewed 3,5 g vỏ bóng 2 lớp"
+                width="1500"
+                height="1500"
+                class="block aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+              <span
+                class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full border border-[#cfe0d5] bg-white/92 px-2.5 py-1 text-[11px] font-semibold text-[#11291f] shadow-sm transition-transform duration-200 group-hover:scale-105"
+                aria-hidden="true"
+              >
+                <BrandEmblems name="zoom" size={13} />
+                <span>Xem lớn</span>
+              </span>
+            </button>
+
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11.5px] font-medium text-[var(--fg-on-sage)]">
+              <span>Vỏ bóng trong 2 lớp</span>
+              <span class="sc-num opacity-85">Đã kiểm SHA-256</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Bề mặt rừng xanh sâu, cách ly an toàn khỏi mép sóng sáng -->
+        <div class="sc-wave-panel space-y-5">
+          <div class="flex items-start gap-3.5">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-inset)] text-[var(--primary-bright)] shadow-[var(--shadow-float)]">
+              <BrandEmblems name="shield" size={24} />
+            </div>
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--fg-secondary)]">
+                <span class="font-semibold text-[var(--fg)]">rom&amp;nd</span>
+                <span class="opacity-50">/</span>
+                <span>Renewed 3,5 g</span>
+              </div>
+              <StatusPill tone="pass" label="Đã kiểm chứng Run 3 đến Run 5" />
+            </div>
           </div>
 
-          <h1 class="sc-display text-foreground m-0 text-[clamp(1.85rem,3.4vw,2.75rem)] font-semibold">
-            Quy trình quảng cáo chặn lỗi cho The Juicy Lasting Tint
-          </h1>
+          <div class="space-y-2.5">
+            <h1 class="sc-display m-0 text-[clamp(1.65rem,2.6vw,2.25rem)] font-bold text-[var(--fg)]">
+              Quy trình quảng cáo chặn lỗi cho The Juicy Lasting Tint
+            </h1>
+            <p class="m-0 max-w-[54ch] text-pretty text-[14.5px] leading-relaxed text-[var(--fg-secondary)]">
+              5 chặng trên Vita Dream: tiền kiểm 16 quy tắc trước khi tạo ảnh/video, đo sai lệch màu
+              ΔE00 chuẩn D65 trước khi <span class="whitespace-nowrap">xuất bàn giao.</span>
+            </p>
+          </div>
 
-          <p class="text-muted-foreground m-0 max-w-lg text-[15px] leading-relaxed">
-            5 chặng trên Vita Dream: tiền kiểm 16 quy tắc trước khi tạo ảnh/video, đo sai lệch màu
-            ΔE00 chuẩn D65 trước khi xuất bàn giao.
-          </p>
+          <!-- 3 ô chọn nhanh màu son theo dáng hốc bo tròn tham chiếu -->
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-[var(--fg-secondary)]">
+              3 màu chủ lực bản 3,5 g
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+              {
+                sku.shades.map((s) => (
+                  <a
+                    href={withBase(`/shades/#${s.shade_key}`)}
+                    class="sc-panel-inset group flex flex-col gap-1.5 px-2 py-2.5 no-underline transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--primary-bright)] sm:px-3"
+                  >
+                    <div class="flex items-center justify-between gap-1.5">
+                      <span
+                        class="h-5 w-5 shrink-0 rounded-[7px] border border-[var(--border-strong)] shadow-sm"
+                        style={`background-color: ${s.hex_ref}`}
+                        aria-hidden="true"
+                      ></span>
+                      <span class="sc-num text-xs font-bold text-[var(--fg)]">
+                        {s.shade_number_new}
+                      </span>
+                    </div>
+                    <div class="min-w-0 leading-tight">
+                      <div class="text-[11px] font-semibold text-[var(--fg)] sm:text-xs">
+                        {s.shade_name}
+                      </div>
+                      <div class="sc-num mt-0.5 text-[10.5px] text-[var(--fg-muted)] sm:text-[11px]">
+                        Cũ {s.shade_number_legacy}
+                      </div>
+                    </div>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
 
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <a href={withBase("/workflow/")} class="sc-btn sc-btn-primary px-3 sm:px-3.5">
-              <BrandEmblems name="workflow" size={14} />
+          <!-- Cụm nút CTA dải xanh biển-băng chuẩn WCAG + nút kính phụ -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a href={withBase("/workflow/")} class="sc-btn sc-btn-primary min-w-[168px]">
+              <BrandEmblems name="workflow" size={15} />
               <span>Sơ đồ 26 bước</span>
             </a>
-            <a href={withBase("/lab/")} class="sc-btn px-3 sm:px-3.5">
-              <BrandEmblems name="shield" size={14} />
+            <a href={withBase("/lab/")} class="sc-btn">
+              <BrandEmblems name="shield" size={15} />
               <span>Kiểm định</span>
             </a>
-            <a href={withBase("/shades/")} class="sc-btn px-3 sm:px-3.5">
+            <a href={withBase("/shades/")} class="sc-btn">
+              <BrandEmblems name="palette" size={15} />
               <span>Bảng màu</span>
             </a>
           </div>
         </div>
-
-        <div class="sc-monolith space-y-3 p-3.5">
-          <div class="flex items-baseline justify-between gap-2 text-xs">
-            <span class="text-foreground font-medium">Dàn thỏi Renewed 3,5 g</span>
-            <span class="sc-num text-muted-foreground">1500 x 1500 px</span>
-          </div>
-
-          <button
-            type="button"
-            data-lightbox-src={withBase(sku.lineup_path)}
-            data-lightbox-title="Dàn thỏi rom&nd The Juicy Lasting Tint (Renewed 3,5 g)"
-            data-lightbox-subtitle="1500 x 1500 px (đã kiểm SHA-256)"
-            data-lightbox-note="Vỏ trong suốt bóng 2 lớp, nắp trong đồng màu, logo rom&nd khắc viền mảnh."
-            class="sc-studio-well group relative block w-full text-left"
-          >
-            <img
-              src={withBase(sku.lineup_path)}
-              alt="Dàn thỏi son rom&nd The Juicy Lasting Tint bản Renewed 3,5 g vỏ bóng 2 lớp"
-              width="1500"
-              height="1500"
-              class="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
-            />
-          </button>
-
-          <div class="border-border grid grid-cols-3 gap-2 border-t pt-2.5 sm:gap-2.5">
-            {
-              sku.shades.map((s) => (
-                <a
-                  href={withBase(`/shades/#${s.shade_key}`)}
-                  class="hover:text-foreground flex min-w-0 items-center gap-1.5 no-underline transition-colors sm:gap-2"
-                >
-                  <span
-                    class="border-border-strong h-3 w-3 shrink-0 rounded-[2px] border sm:h-3.5 sm:w-3.5"
-                    style={`background-color: ${s.hex_ref}`}
-                  ></span>
-                  <div class="min-w-0 leading-tight">
-                    <div class="sc-num text-foreground truncate text-[11px] font-semibold sm:text-xs">
-                      {s.shade_number_new} {s.shade_name}
-                    </div>
-                    <div class="sc-num text-muted-foreground text-[10.5px] sm:text-[11px]">
-                      Cũ {s.shade_number_legacy}
-                    </div>
-                  </div>
-                </a>
-              ))
-            }
-          </div>
-        </div>
       </div>
 
-      <!-- Dải 4 chỉ số ngắn gọn -->
+      <!-- Dải 4 chỉ số thực chứng -->
       <div class="sc-metrics-dock">
-        <div class="sc-metric-cell">
-          <div class="text-muted-foreground text-xs font-medium">Chạy thật Vita Dream</div>
-          <div class="sc-display sc-num text-foreground mt-1 text-xl font-semibold">
-            Run 3 đến 5
-          </div>
-          <p class="text-muted-foreground m-0 mt-0.5 text-xs">
-            QC chặn lỗi, chuyển duyệt tay.
-          </p>
-        </div>
-
-        <div class="sc-metric-cell">
-          <div class="text-muted-foreground text-xs font-medium">Kiểm thử tự động</div>
-          <div class="sc-display sc-num text-pass mt-1 text-xl font-semibold">
-            47 / 47 đạt
-          </div>
-          <p class="text-muted-foreground m-0 mt-0.5 text-xs">
-            Đồ thị, ΔE00 và 16 quy tắc.
-          </p>
-        </div>
-
-        <div class="sc-metric-cell">
-          <div class="text-muted-foreground text-xs font-medium">Sơ đồ bản v2</div>
-          <div class="sc-display sc-num text-foreground mt-1 text-xl font-semibold">
-            {wfStats.node_count} bước / {wfStats.edge_count} cạnh
-          </div>
-          <p class="text-muted-foreground m-0 mt-0.5 text-xs">
-            {wfStats.if_count} cổng điều kiện, {wfStats.foreach_count} vòng lặp, {wfStats.error_count} lỗi.
-          </p>
-        </div>
-
-        <div class="sc-metric-cell">
-          <div class="text-muted-foreground text-xs font-medium">Sai số CIEDE2000</div>
-          <div class="sc-display sc-num text-foreground mt-1 text-xl font-semibold">
-            {maxErr}
-          </div>
-          <p class="text-muted-foreground m-0 mt-0.5 text-xs">
-            So trên 8 vector chuẩn Sharma.
-          </p>
-        </div>
+        {
+          metrics.map((m) => (
+            <div class="sc-metric-cell">
+              <div class="text-xs font-medium text-[var(--fg-secondary)]">{m.label}</div>
+              <div class:list={["sc-display sc-num mt-1.5 text-xl font-bold", m.pass ? "text-pass" : "text-[var(--fg)]"]}>
+                {m.value}
+              </div>
+              <p class="m-0 mt-1 text-xs text-[var(--fg-muted)]">{m.note}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <!-- Khối 2: Nhật ký chạy thật -->
+  <!-- Khối 2: Nhật ký chạy thật Run 3 đến Run 5 -->
   <section class="sc-shell py-6 md:py-9">
     <div class="space-y-4">
-      <div class="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
-        <div class="space-y-0.5">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div class="space-y-1">
           <span class="sc-kicker">01 / Thực nghiệm ngày {runLog.recorded_date}</span>
-          <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
-            Kết quả chạy thật trên Vita Dream
-          </h2>
+          <h2 class="sc-display m-0 text-2xl font-bold text-[var(--fg)]">Kết quả chạy thật trên Vita Dream</h2>
         </div>
         <StatusPill tone="pending" label="36 mẫu chờ ảnh RAW D65" />
       </div>
@@ -168,116 +205,74 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
       <div class="grid gap-4 lg:grid-cols-3">
         {
           runLog.runs.map((run) => (
-            <article class="sc-monolith flex flex-col justify-between gap-3.5 p-4 sm:p-5">
-              <div class="space-y-2">
-                <h3 class="sc-display text-foreground m-0 text-[15px] font-semibold leading-snug">
-                  {run.short_title ?? run.run_label}
-                </h3>
-                <StatusPill
-                  tone={run.result === "RUNTIME_ERROR" ? "fail" : "warn"}
-                  label={run.short_badge ?? run.result}
-                />
-                <p class="text-muted-foreground m-0 text-[13px] leading-relaxed">
-                  {run.short_summary ?? run.summary}
-                </p>
+            <article class="sc-monolith flex flex-col justify-between gap-4 p-5 transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--border-strong)] sm:p-6">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <h3 class="sc-display m-0 text-[15.5px] font-bold leading-snug text-[var(--fg)]">{run.short_title ?? run.run_label}</h3>
+                  <StatusPill tone={run.result === "RUNTIME_ERROR" ? "fail" : "warn"} label={run.short_badge ?? run.result} />
+                </div>
+                <p class="m-0 text-[13.5px] leading-relaxed text-[var(--fg-secondary)]">{run.short_summary ?? run.summary}</p>
               </div>
-              <div class="border-border flex items-center justify-between border-t pt-2.5 text-xs">
-                <span class="sc-num text-muted-foreground">
-                  {run.credit_before.toLocaleString("vi-VN")} còn {run.credit_after.toLocaleString("vi-VN")}
-                </span>
-                <span class="sc-num text-foreground font-semibold">
-                  {run.credit_delta.toLocaleString("vi-VN")} credit
-                </span>
+              <div class="sc-panel-inset flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
+                <span class="sc-num text-[var(--fg-muted)]">{run.credit_before.toLocaleString("vi-VN")} còn {run.credit_after.toLocaleString("vi-VN")}</span>
+                <span class="sc-num font-semibold text-[var(--fg)]">{run.credit_delta.toLocaleString("vi-VN")} credit</span>
               </div>
             </article>
           ))
         }
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span class="text-muted-foreground">
-          Đã ẩn toàn bộ mã định danh nội bộ và đường dẫn ký trước khi xuất bản.
-        </span>
-        <a
-          href={withBase("/workflow/#ket-qua-chay-thuc")}
-          class="text-foreground shrink-0 font-medium underline underline-offset-4"
-        >
-          6 tiêu chí hậu kiểm Lượt 5
-        </a>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+        <span class="text-[var(--fg-muted)]">Đã ẩn toàn bộ mã định danh nội bộ và đường dẫn ký trước khi xuất bản.</span>
+        <a href={withBase("/workflow/#ket-qua-chay-thuc")} class="shrink-0 font-semibold text-[var(--primary-bright)] underline underline-offset-4">6 tiêu chí hậu kiểm Lượt 5</a>
       </div>
     </div>
   </section>
 
   <!-- Khối 3: Phân biệt vỏ Renewed 3,5 g và Legacy 5,5 g -->
   <section class="sc-shell py-6 md:py-9">
-    <div class="sc-monolith space-y-5 p-5 sm:p-6">
-      <div class="border-border flex flex-col gap-1.5 border-b pb-4 md:flex-row md:items-end md:justify-between">
-        <div class="space-y-0.5">
+    <div class="sc-monolith space-y-6 p-5 sm:p-7">
+      <div class="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-4 md:flex-row md:items-end md:justify-between">
+        <div class="space-y-1">
           <span class="sc-kicker">02 / Chống nhầm phiên bản bao bì</span>
-          <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
-            Vỏ mới 3,5 g và vỏ cũ 5,5 g
-          </h2>
+          <h2 class="sc-display m-0 text-2xl font-bold text-[var(--fg)]">Vỏ mới 3,5 g và vỏ cũ 5,5 g</h2>
         </div>
-        <span class="text-muted-foreground text-xs font-medium">
-          Luôn ghi kèm tên màu, bản 3,5 g và mã số mới
-        </span>
+        <span class="text-xs font-medium text-[var(--fg-muted)]">Luôn ghi kèm tên màu, bản 3,5 g và mã số mới</span>
       </div>
 
       <div class="grid gap-5 md:grid-cols-2">
-        <figure class="m-0 flex flex-col">
-          <div class="mb-2 flex items-center justify-between gap-2 text-xs">
-            <StatusPill tone="pass" label="Mục tiêu: Renewed 3,5 g" />
-            <span class="sc-num text-foreground font-semibold">#02 Nucadamia</span>
-          </div>
-          <button
-            type="button"
-            data-lightbox-src={withBase(nucadamia.anchor_packshot_path)}
-            data-lightbox-title="Renewed 3,5 g: #02 Nucadamia"
-            data-lightbox-subtitle={`GS1 ${nucadamia.gs1_barcode} (1000 x 1000 px)`}
-            data-lightbox-note={renewedMeta.packaging}
-            class="sc-studio-well block w-full"
-          >
-            <img
-              src={withBase(nucadamia.anchor_packshot_path)}
-              alt="Thỏi son rom&nd Renewed 3,5 g #02 Nucadamia vỏ bóng trong suốt 2 lớp"
-              width="1000"
-              height="1000"
-              class="aspect-square max-h-[260px] w-full object-contain p-3"
-            />
-          </button>
-          <figcaption class="text-muted-foreground mt-2 text-xs">
-            <strong class="text-foreground font-semibold">Vỏ bóng trong 2 lớp</strong>, logo rom&amp;nd mảnh, chữ thân có từ <em>The</em>.
-          </figcaption>
-        </figure>
-
-        <figure class="m-0 flex flex-col">
-          <div class="mb-2 flex items-center justify-between gap-2 text-xs">
-            <StatusPill tone="warn" label="Đối chiếu: Legacy 5,5 g (không trộn)" />
-            <span class="sc-num text-muted-foreground font-semibold">#23 Nucadamia</span>
-          </div>
-          <button
-            type="button"
-            data-lightbox-src={withBase(nucadamia.legacy_packshot_path)}
-            data-lightbox-title="Legacy 5,5 g: #23 Nucadamia (chỉ đối chiếu)"
-            data-lightbox-subtitle="800 x 800 px"
-            data-lightbox-note={legacyMeta.packaging}
-            class="sc-studio-well block w-full"
-          >
-            <img
-              src={withBase(nucadamia.legacy_packshot_path)}
-              alt="Thỏi son đối chiếu bản cũ Legacy 5,5 g #23 Nucadamia vỏ nhựa đục mờ"
-              width="800"
-              height="800"
-              class="aspect-square max-h-[260px] w-full object-contain p-3 opacity-95"
-            />
-          </button>
-          <figcaption class="text-muted-foreground mt-2 text-xs">
-            <strong class="text-foreground font-semibold">Vỏ nhựa đục mờ</strong>, chữ dọc không có từ <em>The</em> ở đầu.
-          </figcaption>
-        </figure>
+        {
+          packCompare.map((item) => (
+            <figure class="m-0 flex flex-col gap-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <StatusPill tone={item.tone} label={item.badge} />
+                <span class:list={["sc-num font-semibold", item.codeClass]}>{item.code}</span>
+              </div>
+              <button
+                type="button"
+                data-lightbox-src={withBase(item.src)}
+                data-lightbox-title={item.title}
+                data-lightbox-subtitle={item.subtitle}
+                data-lightbox-note={item.note}
+                class="sc-studio-well group block w-full p-2.5 transition-transform duration-300 hover:-translate-y-0.5"
+              >
+                <img
+                  src={withBase(item.src)}
+                  alt={item.alt}
+                  width={item.size}
+                  height={item.size}
+                  class="aspect-square max-h-[260px] w-full object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
+              <figcaption class="text-xs text-[var(--fg-secondary)]">
+                <strong class="font-semibold text-[var(--fg)]">{item.captionLead}</strong>{item.captionTail}<em>{item.captionEm}</em>{item.captionEnd}
+              </figcaption>
+            </figure>
+          ))
+        }
       </div>
 
-      <div class="sc-table-wrap">
+      <div class="sc-table-wrap shadow-none">
         <table class="sc-table min-w-[600px]">
           <thead>
             <tr>
@@ -296,17 +291,17 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
                   <td class="font-medium">
                     <a
                       href={withBase(`/shades/#${s.shade_key}`)}
-                      class="text-foreground inline-flex items-center gap-2 no-underline hover:underline"
+                      class="inline-flex items-center gap-2 text-[var(--fg)] no-underline hover:underline"
                     >
                       <span
-                        class="border-border-strong h-3 w-3 shrink-0 rounded-[2px] border"
+                        class="h-3.5 w-3.5 shrink-0 rounded-[4px] border border-[var(--border-strong)]"
                         style={`background-color: ${s.hex_ref}`}
                       ></span>
                       <span>{s.shade_name}</span>
                     </a>
                   </td>
-                  <td class="sc-num text-foreground font-semibold">{s.shade_number_new}</td>
-                  <td class="sc-num text-muted-foreground">{s.shade_number_legacy}</td>
+                  <td class="sc-num font-semibold text-[var(--fg)]">{s.shade_number_new}</td>
+                  <td class="sc-num text-[var(--fg-muted)]">{s.shade_number_legacy}</td>
                   <td class="sc-num">{s.gs1_barcode}</td>
                   <td>{s.undertone}</td>
                   <td><span class="sc-tag-code">{s.default_skin_tone}</span></td>
@@ -323,37 +318,26 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
   <section class="sc-shell py-6 md:py-9">
     <div class="space-y-4">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div class="space-y-0.5">
+        <div class="space-y-1">
           <span class="sc-kicker">03 / Nâng cấp kiến trúc</span>
-          <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
-            8 điểm sửa từ v1 lên v2
-          </h2>
+          <h2 class="sc-display m-0 text-2xl font-bold text-[var(--fg)]">8 điểm sửa từ v1 lên v2</h2>
         </div>
-        <a href={withBase("/workflow/")} class="sc-btn sc-btn-sm">
-          <span>Mở sơ đồ</span>
-        </a>
+        <a href={withBase("/workflow/")} class="sc-btn sc-btn-sm"><span>Mở sơ đồ</span></a>
       </div>
 
       <div class="sc-table-wrap">
         <table class="sc-table min-w-[640px]">
           <thead>
-            <tr>
-              <th>#</th>
-              <th>Hạng mục</th>
-              <th>Bản v1 (SOLA LAB)</th>
-              <th>Bản v2 (rom&amp;nd)</th>
-            </tr>
+            <tr><th>#</th><th>Hạng mục</th><th>Bản v1 (SOLA LAB)</th><th>Bản v2 (rom&amp;nd)</th></tr>
           </thead>
           <tbody>
             {
               V1_TO_V2_DIFF.map((row, index) => (
                 <tr>
-                  <td class="sc-num text-muted-foreground font-medium">
-                    {String(index + 1).padStart(2, "0")}
-                  </td>
-                  <td class="font-semibold whitespace-nowrap">{row.topic}</td>
-                  <td class="text-muted-foreground">{row.v1}</td>
-                  <td>{row.v2}</td>
+                  <td class="sc-num font-medium text-[var(--fg-muted)]">{String(index + 1).padStart(2, "0")}</td>
+                  <td class="whitespace-nowrap font-semibold text-[var(--fg)]">{row.topic}</td>
+                  <td class="text-[var(--fg-secondary)]">{row.v1}</td>
+                  <td class="text-[var(--fg)]">{row.v2}</td>
                 </tr>
               ))
             }
@@ -363,24 +347,27 @@ const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
     </div>
   </section>
 
-  <!-- Khối 5: 5 phân hệ -->
-  <section class="sc-shell pt-3 pb-6">
-    <div class="border-border space-y-3.5 border-t pt-6">
-      <span class="sc-kicker">04 / Phân hệ chi tiết</span>
+  <!-- Khối 5: 5 phân hệ chi tiết -->
+  <section class="sc-shell pt-3 pb-10">
+    <div class="space-y-4 border-t border-[var(--border-subtle)] pt-7">
+      <div class="space-y-1">
+        <span class="sc-kicker">04 / Phân hệ chi tiết</span>
+        <h2 class="sc-display m-0 text-xl font-bold text-[var(--fg)]">Đi tới từng khu vực làm việc</h2>
+      </div>
       <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
         {
           NAV_ITEMS.slice(1).map((item, idx) => (
-            <a
-              href={withBase(item.href)}
-              class="sc-monolith hover:border-border-strong group block space-y-1 p-4 no-underline transition-colors"
-            >
-              <span class="sc-num text-muted-foreground text-xs">0{idx + 1}</span>
-              <div class="sc-display text-foreground text-[15px] font-semibold group-hover:underline">
-                {item.label}
+            <a href={withBase(item.href)} class="sc-glass-card group flex flex-col gap-2.5 p-5 no-underline transition-transform duration-200 hover:-translate-y-1 hover:border-[var(--primary-bright)]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="flex h-9 w-9 items-center justify-center rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] text-[var(--primary-bright)]">
+                  <BrandEmblems name={item.icon} size={17} />
+                </span>
+                <span class="sc-num text-xs font-semibold text-[var(--fg-muted)]">0{idx + 1}</span>
               </div>
-              <p class="text-muted-foreground m-0 text-xs leading-snug">
-                {item.summary}
-              </p>
+              <div class="space-y-1">
+                <div class="sc-display text-[15.5px] font-bold text-[var(--fg)] group-hover:underline">{item.label}</div>
+                <p class="m-0 text-pretty text-xs leading-snug text-[var(--fg-secondary)]">{item.summary.replace("Lượt 5", "Lượt\u00A05")}</p>
+              </div>
             </a>
           ))
         }

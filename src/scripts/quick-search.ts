@@ -1,6 +1,5 @@
 /**
  * Tìm nhanh phía trình duyệt (hỗ trợ tiếng Việt có dấu và không dấu đ -> d).
- * Mọi hàng kết quả đặt `flex: none` để không bị ép chiều cao trên màn hình nhỏ.
  */
 
 interface SearchEntry {
@@ -26,7 +25,7 @@ function createResultNode(entry: SearchEntry): HTMLAnchorElement {
   link.href = entry.href;
   link.setAttribute("role", "option");
   link.className =
-    "sc-scroll-item hover:bg-surface-subtle flex items-start justify-between gap-3 rounded-lg px-3 py-2.5 no-underline transition-colors";
+    "sc-scroll-item hover:bg-surface-subtle flex items-start justify-between gap-3 rounded-[14px] px-3.5 py-2.5 no-underline transition-colors";
 
   const left = document.createElement("div");
   left.className = "min-w-0 space-y-0.5";

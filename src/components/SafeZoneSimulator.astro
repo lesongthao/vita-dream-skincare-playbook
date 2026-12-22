@@ -1,7 +1,7 @@
 ---
 /**
  * Mô phỏng vùng an toàn (Safe-Zone Simulator) theo pixel thực tế trong `sku_truth_pack.json`.
- * Chỉ chuyển đổi màu nền nhẹ nhàng để không giật khung khi đổi tỷ lệ kênh.
+ * Bệ trưng bày Sage-Mint làm nổi bật khung D65 trắng tinh, không giật bố cục khi chuyển kênh.
  */
 import type { ChannelEntry, ShadeEntry } from "@/utils/loadPlaybookData";
 import { toSafeJsonScript } from "@/utils/safeJson";
@@ -29,72 +29,93 @@ const shadeOptions = shades.map((s) => ({
 }));
 ---
 
-<section id="safe-zone-lab" class="sc-monolith space-y-5 p-5 sm:p-6">
-  <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-    <div class="space-y-1">
+<section id="safe-zone-lab" class="sc-monolith scroll-mt-24 space-y-6 p-5 sm:p-7">
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div class="space-y-1.5">
       <span class="sc-kicker">Công cụ 02 / Mô phỏng vùng an toàn</span>
-      <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
+      <h2 class="sc-display text-foreground m-0 text-2xl font-semibold sm:text-[26px]">
         Khung che giao diện 4 kênh
       </h2>
+      <p class="text-muted-foreground m-0 text-sm">
+        Kiểm tra độ che phủ của nút bấm, chữ mô tả và tỷ lệ đặt sản phẩm theo pixel thực tế.
+      </p>
     </div>
 
-    <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn kênh mô phỏng">
+    <div
+      class="sc-seg-group grid grid-cols-2 sm:inline-flex"
+      role="group"
+      aria-label="Chọn kênh mô phỏng"
+    >
       {
         channels.map((ch, idx) => (
           <button
             type="button"
             data-sz-channel={ch.code}
             aria-pressed={idx === 0 ? "true" : "false"}
-            class={idx === 0 ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm"}
+            class="sc-seg-btn sc-num gap-1.5 whitespace-nowrap"
           >
-            <span>{channelShortLabels[ch.code] ?? ch.label} ({ch.aspect_ratio})</span>
+            <span>{channelShortLabels[ch.code] ?? ch.label}</span>
+            <span class="text-muted-foreground text-[11px]">{ch.aspect_ratio}</span>
           </button>
         ))
       }
     </div>
   </div>
 
-  <div class="grid gap-6 lg:grid-cols-[minmax(0,440px)_1fr]">
-    <!-- Bệ trưng bày khung thiết bị -->
-    <div class="sc-panel-inset flex flex-col items-center justify-center p-5">
-      <div
-        id="sz-canvas-frame"
-        class="sc-studio-well relative flex w-full max-w-[330px] items-center justify-center transition-colors"
-      >
-        <img
-          id="sz-preview-img"
-          src={shadeOptions[0]?.packshot}
-          alt={shadeOptions[0]?.label ?? "Ảnh mẫu kiểm tra vùng an toàn"}
-          class="h-full w-full object-cover"
-        />
+  <div class="grid gap-6 lg:grid-cols-[minmax(0,460px)_1fr] lg:items-start">
+    <!-- Bệ trưng bày Sage-Mint nổi bật khung chuẩn trắng D65 -->
+    <div class="sc-sage-bay flex min-h-[460px] flex-col items-center justify-center p-5 sm:p-8">
+      <div class="sc-halo-ring" aria-hidden="true"></div>
+      <div class="sc-bokeh sc-bokeh-sm" aria-hidden="true"></div>
+      <div class="sc-bokeh sc-bokeh-lg" aria-hidden="true"></div>
 
-        <!-- Lớp lưới vùng an toàn -->
-        <div id="sz-overlay-layer" class="pointer-events-none absolute inset-0">
-          <div id="sz-zone-top" class="sz-danger-zone absolute items-center justify-center border-b border-rose-500/80"></div>
-          <div id="sz-zone-bottom" class="sz-danger-zone absolute items-center justify-center border-t border-rose-500/80"></div>
-          <div id="sz-zone-left" class="sz-danger-zone-soft absolute items-center justify-center border-r border-amber-500/75"></div>
-          <div id="sz-zone-right" class="sz-danger-zone-soft absolute items-center justify-center border-l border-amber-500/75"></div>
-          <div id="sz-zone-right-ui" class="sz-ui-stack absolute items-center justify-center border-l border-dashed border-rose-600"></div>
-          <div id="sz-zone-safe-box" class="absolute border-2 border-dashed border-emerald-600"></div>
-          <div
-            id="sz-zone-product-box"
-            class="sz-product-box absolute hidden items-start justify-center border-2 border-dashed border-stone-800 p-1.5"
-          ></div>
+      <div class="relative z-1 flex w-full flex-col items-center gap-4">
+        <div
+          id="sz-canvas-frame"
+          class="sc-studio-well relative flex w-full max-w-[320px] items-center justify-center"
+        >
+          <img
+            id="sz-preview-img"
+            src={shadeOptions[0]?.packshot}
+            alt={shadeOptions[0]?.label ?? "Ảnh mẫu kiểm tra vùng an toàn"}
+            class="h-full w-full object-cover"
+          />
+
+          <!-- Lớp lưới vùng an toàn -->
+          <div id="sz-overlay-layer" class="pointer-events-none absolute inset-0">
+            <div id="sz-zone-top" class="sz-danger-zone absolute items-center justify-center border-b border-rose-500/85"></div>
+            <div id="sz-zone-bottom" class="sz-danger-zone absolute items-center justify-center border-t border-rose-500/85"></div>
+            <div id="sz-zone-left" class="sz-danger-zone-soft absolute items-center justify-center border-r border-amber-500/80"></div>
+            <div id="sz-zone-right" class="sz-danger-zone-soft absolute items-center justify-center border-l border-amber-500/80"></div>
+            <div id="sz-zone-right-ui" class="sz-ui-stack absolute items-end justify-center border-l border-dashed border-rose-600 pb-2"></div>
+            <div id="sz-zone-safe-box" class="absolute border-2 border-dashed border-emerald-600"></div>
+            <div
+              id="sz-zone-product-box"
+              class="sz-product-box absolute hidden items-start justify-center border-2 border-dashed border-emerald-950 p-1.5"
+            ></div>
+          </div>
         </div>
-      </div>
 
-      <p class="text-muted-foreground m-0 mt-3 text-center text-xs">
-        Sọc đỏ: vùng nút che. Viền xanh: vùng đặt chủ thể.
-      </p>
+        <p class="m-0 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-white/75 bg-white/88 px-3.5 py-1.5 text-center text-xs font-medium text-[#102a1f] shadow-sm">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-sm bg-rose-600/80" aria-hidden="true"></span>
+            <span>Sọc đỏ: vùng nút che</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-sm border-2 border-dashed border-emerald-700" aria-hidden="true"></span>
+            <span>Viền xanh: đặt chủ thể</span>
+          </span>
+        </p>
+      </div>
     </div>
 
-    <!-- Cột điều khiển & thông số kỹ thuật -->
+    <!-- Cột điều khiển và thông số kỹ thuật -->
     <div class="space-y-4">
-      <div class="sc-panel-inset space-y-4 p-4 sm:p-5">
+      <div class="sc-panel-inset space-y-5 p-4 sm:p-5">
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
-            <label for="sz-shade-select" class="text-foreground mb-1.5 block text-xs font-bold">
-              Màu son
+            <label for="sz-shade-select" class="text-foreground mb-1.5 block text-xs font-semibold">
+              Màu son đối chiếu
             </label>
             <select id="sz-shade-select" class="sc-select">
               {shadeOptions.map((s) => <option value={s.shade_key}>{s.label}</option>)}
@@ -102,48 +123,48 @@ const shadeOptions = shades.map((s) => ({
           </div>
 
           <div>
-            <span class="text-foreground mb-1.5 block text-xs font-bold">Loại ảnh</span>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-sz-kind="packshot" aria-pressed="true" class="sc-btn sc-btn-sm sc-btn-primary">
+            <span class="text-foreground mb-1.5 block text-xs font-semibold">Loại ảnh mẫu</span>
+            <div class="sc-seg-group grid w-full grid-cols-2" role="group" aria-label="Chọn loại ảnh">
+              <button type="button" data-sz-kind="packshot" aria-pressed="true" class="sc-seg-btn">
                 Thỏi son
               </button>
-              <button type="button" data-sz-kind="swatch" aria-pressed="false" class="sc-btn sc-btn-sm">
+              <button type="button" data-sz-kind="swatch" aria-pressed="false" class="sc-seg-btn">
                 Thử môi
               </button>
             </div>
           </div>
         </div>
 
-        <div class="border-border flex flex-wrap gap-5 border-t pt-3 text-xs font-medium">
-          <label class="inline-flex cursor-pointer items-center gap-2">
-            <input id="sz-toggle-overlay" type="checkbox" checked class="accent-stone-800" />
-            <span>Vùng cấm</span>
+        <div class="border-border flex flex-wrap gap-3 border-t pt-4">
+          <label class="border-border bg-surface hover:border-border-strong inline-flex cursor-pointer items-center gap-2.5 rounded-[12px] border px-3.5 py-2 text-xs font-medium transition-colors">
+            <input id="sz-toggle-overlay" type="checkbox" checked class="h-4 w-4 accent-[var(--primary)]" />
+            <span>Hiện vùng cấm</span>
           </label>
-          <label class="inline-flex cursor-pointer items-center gap-2">
-            <input id="sz-toggle-labels" type="checkbox" checked class="accent-stone-800" />
-            <span>Nhãn pixel</span>
+          <label class="border-border bg-surface hover:border-border-strong inline-flex cursor-pointer items-center gap-2.5 rounded-[12px] border px-3.5 py-2 text-xs font-medium transition-colors">
+            <input id="sz-toggle-labels" type="checkbox" checked class="h-4 w-4 accent-[var(--primary)]" />
+            <span>Hiện nhãn pixel</span>
           </label>
         </div>
       </div>
 
-      <div class="sc-panel-inset space-y-3 p-4 sm:p-5">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <div class="sc-panel-inset space-y-4 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 id="sz-meta-title" class="sc-display text-foreground m-0 text-lg font-semibold"></h3>
-          <span id="sz-meta-size" class="sc-num text-muted-foreground text-xs font-bold"></span>
+          <span id="sz-meta-size" class="sc-tag-code"></span>
         </div>
 
-        <dl class="border-border space-y-2.5 border-t pt-3 text-xs leading-relaxed">
-          <div>
-            <dt class="text-foreground font-bold">Khoảng chừa (pixel)</dt>
-            <dd id="sz-meta-insets" class="sc-num text-muted-foreground m-0 mt-0.5 font-semibold"></dd>
+        <dl class="m-0 space-y-2.5 text-xs leading-relaxed">
+          <div class="border-border bg-surface rounded-[14px] border px-3.5 py-2.5">
+            <dt class="text-foreground font-semibold">Khoảng chừa (pixel)</dt>
+            <dd id="sz-meta-insets" class="sc-num text-muted-foreground m-0 mt-1 font-medium"></dd>
           </div>
-          <div>
-            <dt class="text-foreground font-bold">Bố cục</dt>
-            <dd id="sz-meta-note" class="text-muted-foreground m-0 mt-0.5"></dd>
+          <div class="border-border bg-surface rounded-[14px] border px-3.5 py-2.5">
+            <dt class="text-foreground font-semibold">Khuyến nghị bố cục</dt>
+            <dd id="sz-meta-note" class="text-muted-foreground m-0 mt-1"></dd>
           </div>
-          <div>
-            <dt class="text-foreground font-bold">Lưu ý kênh</dt>
-            <dd id="sz-meta-policy" class="text-muted-foreground m-0 mt-0.5"></dd>
+          <div class="border-border bg-surface rounded-[14px] border px-3.5 py-2.5">
+            <dt class="text-foreground font-semibold">Lưu ý chính sách kênh</dt>
+            <dd id="sz-meta-policy" class="text-muted-foreground m-0 mt-1"></dd>
           </div>
         </dl>
       </div>
@@ -158,17 +179,17 @@ const shadeOptions = shades.map((s) => ({
   .sz-danger-zone {
     background: repeating-linear-gradient(
       -45deg,
-      rgba(225, 29, 72, 0.24),
-      rgba(225, 29, 72, 0.24) 6px,
+      rgba(225, 29, 72, 0.26),
+      rgba(225, 29, 72, 0.26) 6px,
       rgba(225, 29, 72, 0.1) 6px,
       rgba(225, 29, 72, 0.1) 12px
     );
   }
   .sz-danger-zone-soft {
-    background: rgba(217, 119, 6, 0.16);
+    background: rgba(217, 119, 6, 0.18);
   }
   .sz-ui-stack {
-    background: rgba(225, 29, 72, 0.3);
+    background: rgba(225, 29, 72, 0.32);
   }
   .sz-danger-zone::after,
   .sz-danger-zone-soft::after,
@@ -176,19 +197,26 @@ const shadeOptions = shades.map((s) => ({
   .sz-product-box::after {
     content: attr(data-label);
     font-family: var(--font-num);
-    font-size: 10.5px;
-    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    font-weight: 600;
     line-height: 1.25;
     padding: 2px 6px;
-    border-radius: 4px;
-    background: rgba(15, 23, 42, 0.88);
-    color: #ffffff;
+    border-radius: 6px;
+    background: rgba(16, 42, 31, 0.92);
+    color: #f5faf4;
     text-align: center;
+    white-space: pre-line;
     max-width: 94%;
+  }
+  .sz-ui-stack::after {
+    font-size: 9.5px;
+    padding: 3px 5px;
+    max-width: calc(100% - 6px);
   }
   .sz-narrow::after {
     writing-mode: vertical-rl;
-    padding: 5px 2px;
+    padding: 6px 2px;
   }
   .sz-hide-labels .sz-danger-zone::after,
   .sz-hide-labels .sz-danger-zone-soft::after,

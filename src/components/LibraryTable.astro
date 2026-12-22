@@ -1,6 +1,6 @@
 ---
 /**
- * Bảng Thư viện 36 kịch bản sáng tạo kèm thanh lọc Segmented Parameter Strip,
+ * Bảng Thư viện 36 kịch bản sáng tạo kèm thanh lọc bo tròn thoáng mắt,
  * hộp thoại chi tiết 2 cột và nút xuất CSV 28 cột UTF-8-SIG.
  */
 import BrandEmblems from "@/components/BrandEmblems.astro";
@@ -28,11 +28,11 @@ const enrichedSlots = slotsPayload.slots.map((slot) => ({
 ---
 
 <section class="space-y-5">
-  <!-- Thanh lọc Segmented Parameter Strip + Cụm nút xuất dữ liệu -->
-  <div class="sc-monolith space-y-4 p-4 sm:p-5">
-    <div class="sc-param-strip">
-      <div class="sc-param-cell">
-        <label for="lib-filter-shade" class="text-muted-foreground mb-1 block text-xs font-bold">
+  <!-- Thanh lọc bo tròn thoáng mắt và cụm nút xuất dữ liệu -->
+  <div id="library-filter-card" class="sc-monolith scroll-mt-24 space-y-4 p-4 sm:p-6">
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.45fr]">
+      <div class="space-y-1.5">
+        <label for="lib-filter-shade" class="text-muted-foreground block text-xs font-semibold">
           Màu son
         </label>
         <select id="lib-filter-shade" class="sc-select">
@@ -43,55 +43,55 @@ const enrichedSlots = slotsPayload.slots.map((slot) => ({
         </select>
       </div>
 
-      <div class="sc-param-cell">
-        <label for="lib-filter-angle" class="text-muted-foreground mb-1 block text-xs font-bold">
+      <div class="space-y-1.5">
+        <label for="lib-filter-angle" class="text-muted-foreground block text-xs font-semibold">
           Góc nội dung
         </label>
         <select id="lib-filter-angle" class="sc-select">
           <option value="">Tất cả góc</option>
-          <option value="SWATCH">Thử màu (Swatch)</option>
-          <option value="TEXTURE">Chất son (Texture)</option>
-          <option value="ROUTINE">Ứng dụng (Routine)</option>
-          <option value="DEAL">Chuyển đổi (Deal)</option>
+          <option value="SWATCH">Thử màu</option>
+          <option value="TEXTURE">Chất son</option>
+          <option value="ROUTINE">Ứng dụng</option>
+          <option value="DEAL">Ưu đãi</option>
         </select>
       </div>
 
-      <div class="sc-param-cell">
-        <label for="lib-filter-channel" class="text-muted-foreground mb-1 block text-xs font-bold">
+      <div class="space-y-1.5">
+        <label for="lib-filter-channel" class="text-muted-foreground block text-xs font-semibold">
           Kênh
         </label>
         <select id="lib-filter-channel" class="sc-select">
           <option value="">Tất cả kênh</option>
-          <option value="TT">TikTok Shop (9:16)</option>
+          <option value="TT">TikTok (9:16)</option>
           <option value="META_FEED">Meta Feed (4:5)</option>
           <option value="SHOPEE_MALL">Shopee Mall (1:1)</option>
         </select>
       </div>
 
-      <div class="sc-param-cell">
-        <label for="lib-filter-search" class="text-muted-foreground mb-1 block text-xs font-bold">
-          Tìm nhanh
+      <div class="space-y-1.5">
+        <label for="lib-filter-search" class="text-muted-foreground block text-xs font-semibold">
+          Tìm nhanh (có dấu hoặc không dấu)
         </label>
         <input
           id="lib-filter-search"
           type="search"
-          placeholder="Mã mẫu, câu mở đầu, CTA..."
+          placeholder="Mã mẫu, câu mở đầu, CTA, UTM..."
           class="sc-input"
         />
       </div>
     </div>
 
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="border-border flex flex-col gap-3 border-t pt-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex flex-wrap items-center gap-3 text-xs">
-        <span id="library-result-count" class="sc-num text-foreground font-bold">
+        <span id="library-result-count" class="sc-pill sc-pill-info sc-num font-semibold">
           {enrichedSlots.length} / {enrichedSlots.length} mẫu
         </span>
         <button
           type="button"
           id="lib-reset-btn"
-          class="text-accent cursor-pointer border-0 bg-transparent p-0 font-semibold underline underline-offset-4"
+          class="sc-btn sc-btn-sm"
         >
-          Đặt lại
+          Đặt lại bộ lọc
         </button>
       </div>
 
@@ -112,7 +112,7 @@ const enrichedSlots = slotsPayload.slots.map((slot) => ({
 
   <!-- Bảng danh mục 36 kịch bản -->
   <div class="sc-table-wrap">
-    <table class="sc-table min-w-[820px]">
+    <table class="sc-table min-w-[860px]">
       <thead>
         <tr>
           <th>Mẫu và câu mở đầu</th>
@@ -132,19 +132,19 @@ const enrichedSlots = slotsPayload.slots.map((slot) => ({
   <dialog
     id="slot-detail-dialog"
     aria-label="Chi tiết kịch bản sáng tạo"
-    class="sc-monolith text-foreground m-auto w-[min(800px,95vw)] p-0"
+    class="sc-monolith text-foreground m-auto w-[min(820px,95vw)] p-0"
   >
-    <div class="border-border flex shrink-0 items-start justify-between gap-4 border-b px-5 py-4">
-      <div class="min-w-0">
-        <h3 id="slot-detail-title" class="sc-display m-0 text-lg font-semibold"></h3>
-        <p id="slot-detail-subtitle" class="sc-code text-muted-foreground m-0 mt-1 text-xs break-all"></p>
+    <div class="border-border flex shrink-0 items-start justify-between gap-4 border-b px-5 py-4 sm:px-6">
+      <div class="min-w-0 space-y-1">
+        <h3 id="slot-detail-title" class="sc-display m-0 text-lg font-semibold leading-snug"></h3>
+        <p id="slot-detail-subtitle" class="sc-code text-muted-foreground m-0 text-xs [overflow-wrap:anywhere]"></p>
       </div>
       <button type="button" id="slot-detail-close" class="sc-btn sc-btn-sm shrink-0">
         <BrandEmblems name="close" size={14} />
         <span>Đóng</span>
       </button>
     </div>
-    <div id="slot-detail-body" class="min-h-0 flex-1 overflow-y-auto p-5"></div>
+    <div id="slot-detail-body" class="min-h-0 flex-1 overflow-y-auto p-5 sm:p-6"></div>
   </dialog>
 
   <script type="application/json" id="library-slots-data" is:inline set:html={toSafeJsonScript(enrichedSlots)} />

@@ -21,11 +21,11 @@ function friendlyVoLabel(vo: VoScript, idx: number): string {
 }
 ---
 
-<section id="compliance-linter" class="sc-monolith space-y-5 p-5 sm:p-6">
-  <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-    <div class="space-y-1">
+<section id="compliance-linter" class="sc-monolith scroll-mt-24 space-y-6 p-5 sm:p-7">
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div class="space-y-1.5">
       <span class="sc-kicker">Công cụ 01 / Tiền kiểm câu chữ</span>
-      <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
+      <h2 class="sc-display text-foreground m-0 text-2xl font-semibold sm:text-[26px]">
         Rà {rulesPayload.rules.length} quy tắc quảng cáo mỹ phẩm
       </h2>
       <p class="text-muted-foreground m-0 text-sm">
@@ -33,75 +33,119 @@ function friendlyVoLabel(vo: VoScript, idx: number): string {
       </p>
     </div>
 
-    <div class="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
-      {
-        voScripts.map((vo, idx) => (
-          <button
-            type="button"
-            data-load-vo={vo.id}
-            class:list={[
-              "sc-btn sc-btn-sm",
-              vo.expected_status !== "PASS" && "sc-btn-primary",
-            ]}
-          >
-            <BrandEmblems name={vo.expected_status === "PASS" ? "check" : "shield"} size={14} />
-            <span>{friendlyVoLabel(vo, idx)}</span>
-          </button>
-        ))
-      }
-      <button type="button" id="linter-clear-btn" class="sc-btn sc-btn-sm">
-        <span>Xóa</span>
+    <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+      <div class="sc-seg-group col-span-2 grid grid-cols-3 gap-1 sm:inline-flex" role="group" aria-label="Chọn kịch bản mẫu">
+        {
+          voScripts.map((vo, idx) => {
+            const isDefault = vo.id === defaultVo?.id;
+            return (
+              <button
+                type="button"
+                data-load-vo={vo.id}
+                aria-pressed={isDefault ? "true" : "false"}
+                class="sc-seg-btn gap-1 px-2 text-xs whitespace-nowrap sm:gap-1.5 sm:px-3"
+              >
+                <span class="hidden shrink-0 sm:inline-flex" aria-hidden="true">
+                  <BrandEmblems name={vo.expected_status === "PASS" ? "check" : "shield"} size={14} />
+                </span>
+                <span>{friendlyVoLabel(vo, idx)}</span>
+              </button>
+            );
+          })
+        }
+      </div>
+      <button type="button" id="linter-clear-btn" class="sc-btn sc-btn-sm col-span-2 sm:col-span-1">
+        <span>Xóa nội dung</span>
       </button>
     </div>
   </div>
 
-  <div class="grid gap-5 lg:grid-cols-2">
+  <div class="grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-stretch">
     <!-- Cột trái: Ô soạn thảo & Khung xem trước tô sáng -->
-    <div class="space-y-4">
-      <div class="sc-panel-inset space-y-2 p-4">
-        <label for="linter-input" class="text-foreground block text-xs font-bold">
-          Lời thoại / nội dung cần rà
-        </label>
+    <div class="flex flex-col gap-4">
+      <div class="sc-panel-inset space-y-2.5 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="linter-input" class="text-foreground text-xs font-semibold">
+            Lời thoại hoặc nội dung cần rà
+          </label>
+          <span id="linter-char-count" class="sc-num text-muted-foreground text-xs font-medium"></span>
+        </div>
         <textarea
           id="linter-input"
           rows="6"
-          class="sc-textarea leading-relaxed"
-          placeholder="Nhập nội dung quảng cáo tiếng Việt..."
+          class="sc-textarea min-h-[156px] resize-y leading-relaxed"
+          placeholder="Nhập nội dung quảng cáo tiếng Việt có dấu hoặc không dấu..."
         >{defaultVo?.script ?? ""}</textarea>
       </div>
 
-      <div class="sc-panel-inset space-y-2 p-4">
+      <div class="sc-panel-inset flex flex-1 flex-col space-y-2.5 p-4 sm:p-5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-foreground font-bold">Tô sáng cụm rủi ro</span>
-          <span class="text-muted-foreground">Đỏ: Chặn / Vàng: Cảnh báo</span>
+          <span class="text-foreground font-semibold">Bản tô sáng cụm rủi ro</span>
+          <div class="flex flex-wrap items-center gap-3 text-[11.5px] font-medium">
+            <span class="text-fail inline-flex items-center gap-1.5">
+              <span class="bg-fail h-2 w-2 rounded-full" aria-hidden="true"></span>
+              <span>Chặn cứng</span>
+            </span>
+            <span class="text-warn inline-flex items-center gap-1.5">
+              <span class="bg-warn h-2 w-2 rounded-full" aria-hidden="true"></span>
+              <span>Cảnh báo</span>
+            </span>
+          </div>
         </div>
         <div
           id="linter-preview"
-          class="border-border bg-surface min-h-[116px] rounded-lg border p-3.5 text-sm leading-7"
+          class="border-border bg-surface text-foreground min-h-[144px] flex-1 rounded-[14px] border p-4 text-sm leading-[2.15] whitespace-pre-wrap break-words"
         ></div>
       </div>
     </div>
 
     <!-- Cột phải: Kết luận cổng & Danh sách thẻ hướng dẫn sửa -->
-    <div class="sc-panel-inset flex flex-col p-4">
-      <div class="border-border flex flex-wrap items-center justify-between gap-2 border-b pb-3">
-        <div class="flex flex-wrap items-center gap-2.5">
+    <div class="sc-panel-inset flex max-h-[440px] min-h-[340px] flex-col p-4 sm:max-h-[480px] sm:p-5 lg:max-h-[560px]">
+      <div class="border-border bg-surface shrink-0 space-y-2.5 rounded-[16px] border p-3.5 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="linter-verdict-badge" class="sc-pill">Đang rà soát</span>
           <span id="linter-verdict-stats" class="sc-num text-muted-foreground text-xs font-semibold"></span>
         </div>
-        <code id="linter-verdict-token" class="sc-code text-muted-foreground text-[11px] break-all"></code>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-muted-foreground text-[11.5px] font-medium">Mã cổng:</span>
+          <code id="linter-verdict-token" class="sc-tag-code sc-code [overflow-wrap:anywhere]"></code>
+        </div>
       </div>
 
-      <div id="linter-findings" class="mt-3 flex max-h-[430px] flex-col gap-2 overflow-y-auto pr-1"></div>
+      <div class="relative mt-3.5 flex min-h-0 flex-1 flex-col">
+        <div id="linter-findings" class="linter-scroll flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto pr-1.5 pb-4"></div>
+        <div id="linter-scroll-fade" class="linter-scroll-fade pointer-events-none hidden" aria-hidden="true"></div>
+      </div>
+      <p id="linter-scroll-hint" class="text-muted-foreground m-0 mt-2 hidden shrink-0 text-center text-[11.5px] font-medium">
+        Cuộn để xem thêm kết quả khớp quy tắc
+      </p>
     </div>
   </div>
 
   <!-- Bảng tra cứu 16 quy tắc -->
-  <details class="sc-panel-inset overflow-hidden">
-    <summary class="text-foreground cursor-pointer px-4 py-3 text-sm font-bold">
-      Tra cứu {rulesPayload.rules.length} quy tắc tiền kiểm ({rulesPayload.version})
+  <details class="sc-panel-inset group overflow-hidden">
+    <summary class="text-foreground flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 sm:px-5 [&::-webkit-details-marker]:hidden">
+      <div class="min-w-0 space-y-0.5">
+        <div class="text-sm font-semibold">
+          Tra cứu {rulesPayload.rules.length} quy tắc tiền kiểm ({rulesPayload.version})
+        </div>
+        <div class="text-muted-foreground text-xs">
+          Nhấn để mở bảng ví dụ lỗi, hướng dẫn viết lại và căn cứ pháp lý.
+        </div>
+      </div>
+      <div class="flex shrink-0 items-center gap-2.5">
+        <span class="sc-pill sc-num hidden sm:inline-flex">{rulesPayload.rules.length} mục</span>
+        <span
+          class="border-border bg-surface inline-flex h-8 w-8 items-center justify-center rounded-full border transition-transform duration-200 group-open:rotate-180"
+          aria-hidden="true"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </div>
     </summary>
-    <div class="border-border sc-table-wrap rounded-none border-0 border-t">
+    <div class="border-border sc-table-wrap rounded-none border-0 border-t shadow-none">
       <table class="sc-table min-w-[700px]">
         <thead>
           <tr>
@@ -116,7 +160,7 @@ function friendlyVoLabel(vo: VoScript, idx: number): string {
           {
             rulesPayload.rules.map((rule) => (
               <tr id={`rule-${rule.id}`} class="scroll-mt-24">
-                <td class="sc-code font-bold whitespace-nowrap">{rule.id}</td>
+                <td class="sc-num font-semibold whitespace-nowrap">{rule.id}</td>
                 <td class="whitespace-nowrap">
                   <span
                     class:list={[
@@ -144,6 +188,41 @@ function friendlyVoLabel(vo: VoScript, idx: number): string {
   <script type="application/json" id="compliance-rules-data" is:inline set:html={toSafeJsonScript(rulesPayload.rules)} />
   <script type="application/json" id="compliance-vos-data" is:inline set:html={toSafeJsonScript(voScripts)} />
 </section>
+
+<style>
+  #linter-preview :global(.lint-mark-block),
+  #linter-preview :global(.lint-mark-warn) {
+    padding: 1px 5px;
+    line-height: 1.35;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .linter-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .linter-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .linter-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .linter-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 9999px;
+  }
+
+  .linter-scroll-fade {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 36px;
+    background: linear-gradient(to top, var(--bg-inset) 12%, transparent 100%);
+  }
+</style>
 
 <script>
   import "@/scripts/compliance-linter";

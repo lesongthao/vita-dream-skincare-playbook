@@ -1,8 +1,10 @@
 ---
 /**
- * Trang `/workflow/` — Sơ đồ DAG 26 bước, 36 liên kết tương tác và kết quả hậu kiểm Lượt 5.
+ * Trang `/workflow/`: Sơ đồ DAG 26 bước, 36 liên kết tương tác và kết quả hậu kiểm Lượt 5.
+ * Sử dụng đầu trang Split-Wave nổi đồng bộ với toàn bộ hệ thống Forest Emerald & Sage Porcelain.
  */
 import Layout from "@/layouts/Layout.astro";
+import BrandEmblems from "@/components/BrandEmblems.astro";
 import WorkflowCanvas from "@/components/WorkflowCanvas.astro";
 import StatusPill from "@/components/StatusPill.astro";
 import { loadVitaRunLog, loadWorkflowSpec } from "@/utils/loadPlaybookData";
@@ -17,28 +19,83 @@ const edgeCount = spec.workflow.graph.edges.length;
   title="Sơ đồ quy trình 26 bước (rom&nd Playbook)"
   description={`Sơ đồ ${nodeCount} bước và ${edgeCount} liên kết trên Vita Dream cho dòng son rom&nd The Juicy Lasting Tint (Renewed 3,5 g).`}
 >
-  <div class="sc-shell space-y-7 py-7 md:py-10">
-    <header class="border-border space-y-2 border-b pb-5">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <span class="sc-kicker">Phân hệ 02 / {spec.kind} v{spec.version}</span>
-        <StatusPill tone="pass" label={`${nodeCount} bước, ${edgeCount} cạnh, 0 lỗi`} mono />
+  <div class="sc-shell space-y-8 py-6 md:py-10">
+    <!-- Đầu trang Split-Wave -->
+    <section class="sc-split-wave sc-split-wave-compact">
+      <div class="sc-wave-stage">
+        <div class="sc-halo-ring" aria-hidden="true"></div>
+        <div class="sc-bokeh sc-bokeh-sm" aria-hidden="true"></div>
+        <div class="sc-bokeh sc-bokeh-md" aria-hidden="true"></div>
+        <div class="sc-bokeh sc-bokeh-lg" aria-hidden="true"></div>
+
+        <div class="relative z-1 mx-auto flex w-full max-w-[300px] flex-col gap-3">
+          <div class="rounded-[20px] border border-white/75 bg-white/88 p-4 text-[#102a1f] shadow-lg backdrop-blur-sm">
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold text-[#2c4c3f]">
+              <span class="inline-flex items-center gap-1.5">
+                <BrandEmblems name="workflow" size={15} />
+                <span>Cấu trúc đồ thị</span>
+              </span>
+              <span class="sc-num rounded-full bg-[#e6f3ec] px-2 py-0.5 text-[11px] font-semibold text-[#1b5e43]">
+                v{spec.version}
+              </span>
+            </div>
+            <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-[12px] bg-[#edf5ef] px-2 py-2.5">
+                <div class="sc-num text-xl font-bold text-[#102a1f]">{nodeCount}</div>
+                <div class="text-[11px] font-medium text-[#2c4c3f]">Bước</div>
+              </div>
+              <div class="rounded-[12px] bg-[#e5f3f7] px-2 py-2.5">
+                <div class="sc-num text-xl font-bold text-[#195968]">{edgeCount}</div>
+                <div class="text-[11px] font-medium text-[#1b5968]">Liên kết</div>
+              </div>
+              <div class="rounded-[12px] bg-[#edf5ef] px-2 py-2.5">
+                <div class="sc-num text-xl font-bold text-[#1b5e43]">5</div>
+                <div class="text-[11px] font-medium text-[#2c4c3f]">Chặng</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 rounded-full border border-white/70 bg-white/82 px-3.5 py-1.5 text-xs font-semibold text-[#102a1f] shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-[#1b5e43]" aria-hidden="true"></span>
+            <span class="sc-num">0 chu trình · {runLog.qc_criteria_run5.length} tiêu chí QC</span>
+          </div>
+        </div>
       </div>
-      <h1 class="sc-display text-foreground m-0 text-3xl font-semibold md:text-4xl">
-        Sơ đồ quy trình Vita Dream
-      </h1>
-      <p class="text-muted-foreground m-0 max-w-2xl text-sm">
-        5 chặng khép kín bản Renewed 3,5 g. Chọn từng bước để xem thông số và câu lệnh.
-      </p>
-    </header>
+
+      <div class="sc-wave-panel space-y-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="sc-kicker">Phân hệ 02 / {spec.kind} v{spec.version}</span>
+          <StatusPill tone="pass" label={`${nodeCount} bước, ${edgeCount} cạnh, 0 lỗi`} mono />
+        </div>
+
+        <h1 class="sc-display text-foreground m-0 text-3xl font-semibold sm:text-4xl">
+          Sơ đồ quy trình Vita Dream
+        </h1>
+
+        <p class="text-muted-foreground m-0 max-w-xl text-sm leading-relaxed">
+          5 chặng khép kín bản Renewed 3,5 g từ khóa dữ liệu SKU đến cổng hậu kiểm. Chọn từng bước để xem thông số, nhánh điều kiện và câu lệnh đầy đủ.
+        </p>
+
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a href="#workflow-cy" class="sc-btn sc-btn-primary">
+            <BrandEmblems name="workflow" size={16} />
+            <span>Xem sơ đồ tương tác</span>
+          </a>
+          <a href="#ket-qua-chay-thuc" class="sc-btn">
+            <span>Hậu kiểm Lượt 5</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <WorkflowCanvas spec={spec} />
 
     <section id="ket-qua-chay-thuc" class="scroll-mt-24 space-y-4 pt-2">
-      <div class="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
-        <div class="space-y-0.5">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div class="space-y-1">
           <span class="sc-kicker">Thực nghiệm ngày {runLog.recorded_date}</span>
           <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
-            6 tiêu chí hậu kiểm (Lượt 5)
+            {runLog.qc_criteria_run5.length} tiêu chí hậu kiểm (Lượt 5)
           </h2>
         </div>
         <StatusPill tone="fail" label="QC: Chặn chuyển duyệt tay" />
@@ -72,11 +129,19 @@ const edgeCount = spec.workflow.graph.edges.length;
         </table>
       </div>
 
-      <details class="sc-monolith overflow-hidden">
-        <summary class="text-foreground cursor-pointer px-5 py-3.5 text-sm font-semibold">
-          6 ghi nhận kỹ thuật runtime Vita Dream
+      <details class="sc-monolith group overflow-hidden">
+        <summary class="text-foreground flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+          <span>{runLog.runtime_observations.length} ghi nhận kỹ thuật runtime Vita Dream</span>
+          <span
+            class="border-border bg-surface-subtle inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-transform duration-200 group-open:rotate-180"
+            aria-hidden="true"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
         </summary>
-        <ul class="border-border text-muted-foreground m-0 list-disc space-y-1.5 border-t px-9 py-4 text-xs leading-relaxed">
+        <ul class="border-border text-muted-foreground m-0 list-disc space-y-2 border-t px-9 py-4 text-xs leading-relaxed">
           {runLog.runtime_observations.map((obs) => <li>{obs}</li>)}
         </ul>
       </details>

@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="6" fill="#181816"/>
-  <text x="32" y="43" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="30" fill="#FAF9F6">r&amp;</text>
+  <rect width="64" height="64" rx="16" fill="#1a3429"/>
+  <rect x="4" y="4" width="56" height="56" rx="12" stroke="#9ec6ac" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="48" cy="16" r="5" fill="#9bd9f0" fill-opacity="0.88"/>
+  <text x="30" y="43" text-anchor="middle" font-family="Be Vietnam Pro, Segoe UI, sans-serif" font-weight="700" font-size="27" fill="#f5faf4">r&amp;</text>
 </svg>

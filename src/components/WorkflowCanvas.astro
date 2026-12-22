@@ -20,11 +20,11 @@ const edgeCount = spec.workflow.graph.edges.length;
 const nodeById = new Map(nodes.map((n) => [n.id, n]));
 ---
 
-<section class="space-y-4">
+<section class="space-y-5">
   <!-- Thanh điều khiển lọc theo 5 chặng & thu phóng -->
-  <div class="sc-monolith flex flex-col gap-2.5 p-3 xl:flex-row xl:items-center xl:justify-between">
-    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo chặng quy trình">
-      <button type="button" data-wf-stage="all" aria-pressed="false" class="sc-btn sc-btn-sm px-2 text-xs sm:px-2.5">
+  <div class="sc-monolith flex flex-col gap-3 p-3.5 sm:p-4 xl:flex-row xl:items-center xl:justify-between">
+    <div class="sc-seg-group flex flex-wrap gap-1" role="group" aria-label="Lọc theo chặng quy trình">
+      <button type="button" data-wf-stage="all" aria-pressed="false" class="sc-seg-btn px-2.5 text-xs whitespace-nowrap">
         Toàn cảnh ({nodeCount})
       </button>
       {
@@ -33,11 +33,7 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
             type="button"
             data-wf-stage={stage.id}
             aria-pressed={stage.id === "stage-2" ? "true" : "false"}
-            class={
-              stage.id === "stage-2"
-                ? "sc-btn sc-btn-sm sc-btn-primary px-2 text-xs sm:px-2.5"
-                : "sc-btn sc-btn-sm px-2 text-xs sm:px-2.5"
-            }
+            class="sc-seg-btn px-2.5 text-xs whitespace-nowrap"
           >
             {stage.shortLabel}
           </button>
@@ -45,40 +41,55 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
       }
     </div>
 
-    <div class="flex flex-wrap items-center gap-1.5">
-      <button type="button" data-wf-dir="LR" aria-pressed="true" class="sc-btn sc-btn-sm sc-btn-primary px-2 text-xs sm:px-2.5">
-        Ngang
-      </button>
-      <button type="button" data-wf-dir="TB" aria-pressed="false" class="sc-btn sc-btn-sm px-2 text-xs sm:px-2.5">
-        Dọc
-      </button>
-      <button type="button" id="wf-zoom-in" aria-label="Phóng to sơ đồ" class="sc-btn sc-btn-sm px-2 text-xs">
-        +
-      </button>
-      <button type="button" id="wf-zoom-out" aria-label="Thu nhỏ sơ đồ" class="sc-btn sc-btn-sm px-2 text-xs">
-        -
-      </button>
-      <button type="button" id="wf-fit" class="sc-btn sc-btn-sm px-2 text-xs sm:px-2.5">
-        Vừa khung
-      </button>
-      <button type="button" id="wf-reset" class="sc-btn sc-btn-sm px-2 text-xs sm:px-2.5">
-        Đặt lại
-      </button>
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="sc-seg-group inline-flex" role="group" aria-label="Hướng bày trí sơ đồ">
+        <button type="button" data-wf-dir="LR" aria-pressed="true" class="sc-seg-btn px-2.5 text-xs">
+          Ngang
+        </button>
+        <button type="button" data-wf-dir="TB" aria-pressed="false" class="sc-seg-btn px-2.5 text-xs">
+          Dọc
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button
+          type="button"
+          id="wf-zoom-in"
+          aria-label="Phóng to sơ đồ"
+          class="sc-btn sc-btn-sm min-h-[38px] min-w-[38px] px-0 text-base font-semibold"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          id="wf-zoom-out"
+          aria-label="Thu nhỏ sơ đồ"
+          class="sc-btn sc-btn-sm min-h-[38px] min-w-[38px] px-0 text-base font-semibold"
+        >
+          −
+        </button>
+        <button type="button" id="wf-fit" class="sc-btn sc-btn-sm min-h-[38px] px-3 text-xs">
+          Vừa khung
+        </button>
+        <button type="button" id="wf-reset" class="sc-btn sc-btn-sm min-h-[38px] px-3 text-xs">
+          Đặt lại
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- Khung đồ thị + Ngăn chi tiết bước -->
-  <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
+  <div class="grid gap-5 xl:grid-cols-[minmax(0,1fr)_390px]">
     <div class="sc-monolith flex flex-col overflow-hidden">
       <div
         id="workflow-cy"
-        class="sc-dag-surface h-[540px] w-full lg:h-[640px]"
+        class="sc-dag-surface h-[480px] w-full sm:h-[560px] lg:h-[640px]"
         aria-label="Sơ đồ quy trình tương tác rom&nd The Juicy Lasting Tint"
       ></div>
-      <div class="border-border bg-surface text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-4 py-2 text-xs">
+      <div class="border-border bg-surface text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-4 py-2.5 text-xs">
         <div class="flex flex-wrap items-center gap-4">
           <span class="inline-flex items-center gap-1.5">
-            <span class="bg-pass inline-block h-0.5 w-5"></span>
+            <span class="bg-pass inline-block h-0.5 w-5 rounded-full"></span>
             <span>Nhánh đạt</span>
           </span>
           <span class="inline-flex items-center gap-1.5">
@@ -98,7 +109,7 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
 
     <aside
       aria-label="Chi tiết bước đang chọn"
-      class="sc-monolith max-h-[690px] overflow-y-auto p-5"
+      class="sc-monolith max-h-[690px] overflow-y-auto p-5 sm:p-6"
     >
       <div id="workflow-inspector">
         <p class="text-muted-foreground m-0 text-sm">
@@ -109,10 +120,10 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
   </div>
 
   <!-- Danh mục chọn nhanh toàn bộ 26 bước theo 5 chặng -->
-  <div class="sc-monolith space-y-4 p-5">
+  <div class="sc-monolith space-y-4 p-5 sm:p-6">
     <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-      <h2 class="sc-display text-foreground m-0 text-base font-semibold">
-        Chọn nhanh 26 bước
+      <h2 class="sc-display text-foreground m-0 text-lg font-semibold">
+        Chọn nhanh {nodeCount} bước
       </h2>
       <span class="text-muted-foreground text-xs">
         Nhấp để phóng vào bước và mở câu lệnh
@@ -122,14 +133,14 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
     <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
       {
         STAGE_DEFS.map((stage) => (
-          <div class="sc-panel-inset space-y-2 p-3">
+          <div class="sc-panel-inset space-y-2.5 p-3.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-foreground text-xs font-semibold">{stage.shortLabel}</span>
-              <span class="sc-num text-muted-foreground text-[11px] font-medium">
+              <span class="sc-tag-code sc-num text-[11px]">
                 {stage.nodeIds.length} bước
               </span>
             </div>
-            <div class="flex flex-col gap-1">
+            <div class="flex flex-col gap-1.5">
               {stage.nodeIds.map((nid) => {
                 const item = nodeById.get(nid);
                 const cleanTitle = (item?.label ?? nid).replace(/\s*\u00b7\s*/g, ": ");
@@ -138,7 +149,7 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
                     type="button"
                     data-wf-pick-node={nid}
                     aria-pressed="false"
-                    class="border-border hover:border-border-strong bg-surface rounded border px-2 py-1.5 text-left text-xs font-medium transition-colors"
+                    class="border-border hover:border-border-strong bg-surface text-foreground rounded-[12px] border px-2.5 py-2 text-left text-xs font-medium leading-snug transition-colors"
                   >
                     {cleanTitle}
                   </button>
@@ -152,10 +163,13 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
   </div>
 
   <!-- Thanh tải tệp đặc tả JSON -->
-  <div class="sc-monolith flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+  <div class="sc-monolith flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
     <div class="text-xs">
       <div class="text-foreground font-semibold">
         Tệp cấu hình JSON (nạp Vita Dream &amp; đối chiếu v1)
+      </div>
+      <div class="text-muted-foreground mt-0.5">
+        So sánh phiên bản v2 đã khóa 26 bước với bản gốc và bản nháp v1.
       </div>
     </div>
     <div class="flex flex-wrap gap-2">

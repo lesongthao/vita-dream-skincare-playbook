@@ -15,8 +15,8 @@
       color: var(--fg);
       font-family: var(--font-display);
       font-weight: 600;
-      letter-spacing: -0.016em;
-      scroll-margin-top: 5.5rem;
+      letter-spacing: -0.018em;
+      scroll-margin-top: 6rem;
     }
 
     h1 {
@@ -48,7 +48,7 @@
       text-decoration: none;
       opacity: 0;
       font-weight: 500;
-      transition: opacity 140ms ease, color 140ms ease;
+      transition: opacity 150ms ease, color 150ms ease;
     }
 
     h2:hover .heading-anchor,
@@ -79,7 +79,7 @@
     }
 
     li::marker {
-      color: var(--fg-muted);
+      color: var(--primary-bright);
     }
 
     a {
@@ -98,8 +98,8 @@
       font-style: normal;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-inset);
-      border-radius: 4px;
-      padding: 0.85rem 1rem;
+      border-radius: 16px;
+      padding: 0.95rem 1.15rem;
       color: var(--fg-secondary);
     }
 
@@ -113,8 +113,9 @@
       font-weight: 500;
       background-color: var(--bg-inset);
       color: var(--fg);
-      border-radius: 3px;
-      padding: 0.06rem 0.24rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 0.08rem 0.3rem;
       overflow-wrap: break-word;
     }
 
@@ -124,13 +125,13 @@
     }
 
     pre {
-      background-color: #181816;
-      color: #f2efe9;
-      border-radius: 4px;
-      padding: 0.95rem 1.1rem;
+      background-color: var(--code-block-bg);
+      color: var(--code-block-fg);
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
       overflow-x: auto;
       font-size: 0.82rem;
-      line-height: 1.6;
+      line-height: 1.62;
       border: 1px solid var(--border-subtle);
     }
 
@@ -138,8 +139,8 @@
       overflow-x: auto;
       margin-block: 1.2rem;
       border: 1px solid var(--border-subtle);
-      border-radius: 4px;
-      background-color: var(--bg-surface);
+      border-radius: 16px;
+      background-color: var(--bg-card);
     }
 
     table {
@@ -155,13 +156,13 @@
       color: var(--fg-secondary);
       font-weight: 600;
       text-align: left;
-      padding: 0.65rem 0.85rem;
+      padding: 0.7rem 0.9rem;
       border-bottom: 1px solid var(--border-strong);
       white-space: nowrap;
     }
 
     tbody td {
-      padding: 0.65rem 0.85rem;
+      padding: 0.68rem 0.9rem;
       border-bottom: 1px solid var(--border-subtle);
       vertical-align: top;
       color: var(--fg);
@@ -172,7 +173,7 @@
     }
 
     tbody tr:hover {
-      background-color: var(--primary-soft);
+      background-color: var(--hover-tint);
     }
 
     td.cell-nowrap {

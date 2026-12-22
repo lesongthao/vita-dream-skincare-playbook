@@ -1,13 +1,14 @@
 ---
 /**
- * Thanh đỉnh kiến trúc phẳng:
- * Chữ thương hiệu thuần (0 icon giả) | Liên kết gạch chân mảnh | Tìm kiếm phẳng & Đổi Sáng/Tối.
+ * Thanh điều hướng nổi kiểu kính mờ:
+ * Viên thuốc thương hiệu góc trái | Thanh tab nổi trung tâm | Nút tìm & nút đổi Sáng/Tối góc phải.
  */
 import BrandEmblems from "@/components/BrandEmblems.astro";
 import { NAV_ITEMS, SITE_CONFIG } from "@/config";
 import { isActivePath, withBase } from "@/utils/withBase";
 
 const currentPath = Astro.url.pathname;
+const isHome = isActivePath(currentPath, "/");
 ---
 
 <a
@@ -18,113 +19,117 @@ const currentPath = Astro.url.pathname;
 </a>
 
 <header class="sc-topbar">
-  <div class="sc-shell sc-topbar-grid">
-    <!-- Khối 1: Chữ nhận diện biên tập thuần khiết -->
-    <a
-      href={withBase("/")}
-      class="flex shrink-0 items-baseline gap-2 text-left no-underline"
-      aria-label="Về trang Tổng quan rom&nd Playbook ngày 1"
-    >
-      <span class="sc-display text-foreground text-[16px] font-semibold tracking-tight">
-        rom&amp;nd
-      </span>
-      <span class="text-border-strong text-xs select-none" aria-hidden="true">/</span>
-      <span class="sc-num text-muted-foreground text-xs font-medium">
-        {SITE_CONFIG.shortTitle}
-      </span>
-    </a>
-
-    <!-- Khối 2: Điều hướng phẳng gạch chân mực -->
-    <nav aria-label="Điều hướng chính" class="sc-nav-dock">
-      {
-        NAV_ITEMS.map((item) => {
-          const active = isActivePath(currentPath, item.href);
-          return (
-            <a
-              href={withBase(item.href)}
-              aria-current={active ? "page" : undefined}
-              class="sc-nav-tab"
-            >
-              {item.label}
-            </a>
-          );
-        })
-      }
-    </nav>
-
-    <!-- Khối 3: Công cụ phẳng (không lồng thẻ kbd dạng viên thuốc) -->
-    <div class="flex shrink-0 items-center justify-end gap-2">
-      <button
-        type="button"
-        data-open-search
-        class="sc-btn sc-btn-sm"
-        aria-label="Mở hộp thoại tìm nhanh (Ctrl+K)"
+  <div class="sc-shell">
+    <div class="sc-topbar-grid">
+      <!-- Góc trái: viên thuốc kính nổi (giống nút ← Trang chủ trong mẫu) -->
+      <a
+        href={withBase("/")}
+        class="sc-float-pill shrink-0"
+        aria-label="Về trang Tổng quan rom&nd Playbook ngày 1"
       >
-        <BrandEmblems name="search" size={14} />
-        <span class="hidden sm:inline">Tìm</span>
-        <span class="sc-code text-muted-foreground hidden pl-1 text-[11px] sm:inline">
-          Ctrl+K
+        {!isHome && <BrandEmblems name="arrow-left" size={15} class="text-muted-foreground" />}
+        <span class="sc-display text-foreground text-[14.5px] font-semibold tracking-tight">
+          rom&amp;nd
         </span>
-      </button>
+        <span class="text-border-strong hidden text-xs select-none sm:inline" aria-hidden="true">/</span>
+        <span class="sc-num text-muted-foreground hidden text-xs font-medium sm:inline">
+          {isHome ? SITE_CONFIG.shortTitle : "Trang chủ"}
+        </span>
+      </a>
 
-      <button
-        type="button"
-        id="theme-toggle-btn"
-        class="sc-btn sc-btn-sm"
-        aria-label="Chuyển đổi giao diện Sáng hoặc Tối"
-        title="Đổi giao diện Giấy sáng hoặc Carbon tối"
-      >
-        <span id="theme-icon-moon" class="inline-flex items-center gap-1.5">
-          <BrandEmblems name="moon" size={14} />
-          <span class="hidden md:inline">Tối</span>
-        </span>
-        <span id="theme-icon-sun" class="hidden items-center gap-1.5">
-          <BrandEmblems name="sun" size={14} />
-          <span class="hidden md:inline">Sáng</span>
-        </span>
-      </button>
+      <!-- Trung tâm: cụm điều hướng kính nổi (desktop >= 1024px) -->
+      <nav aria-label="Điều hướng chính" class="sc-nav-dock">
+        {
+          NAV_ITEMS.map((item) => {
+            const active = isActivePath(currentPath, item.href);
+            return (
+              <a
+                href={withBase(item.href)}
+                aria-current={active ? "page" : undefined}
+                class="sc-nav-tab"
+              >
+                {item.label}
+              </a>
+            );
+          })
+        }
+      </nav>
 
-      <button
-        type="button"
-        id="mobile-menu-btn"
-        aria-label="Mở trình đơn điều hướng"
-        aria-expanded="false"
-        aria-controls="mobile-nav-panel"
-        class="sc-btn sc-btn-sm"
-      >
-        <span id="mobile-menu-open-icon" class="inline-flex">
-          <BrandEmblems name="menu" size={16} />
-        </span>
-        <span id="mobile-menu-close-icon" class="hidden">
-          <BrandEmblems name="close" size={16} />
-        </span>
-      </button>
+      <!-- Góc phải: chip tìm nhanh & chip đổi Sáng/Tối nổi tách biệt -->
+      <div class="flex shrink-0 items-center justify-end gap-2">
+        <button
+          type="button"
+          data-open-search
+          class="sc-icon-chip gap-2"
+          aria-label="Mở hộp thoại tìm nhanh (Ctrl+K)"
+        >
+          <BrandEmblems name="search" size={15} />
+          <span class="hidden text-xs font-medium sm:inline">Tìm</span>
+          <span class="sc-code text-muted-foreground hidden text-[11px] xl:inline">
+            Ctrl+K
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="sc-icon-chip"
+          aria-label="Chuyển sang giao diện Sáng"
+          title="Đổi giao diện Forest tối hoặc Sage sáng"
+        >
+          <span id="theme-icon-sun" class="inline-flex items-center justify-center">
+            <BrandEmblems name="sun" size={17} />
+          </span>
+          <span id="theme-icon-moon" class="hidden items-center justify-center">
+            <BrandEmblems name="moon" size={16} />
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Mở trình đơn điều hướng"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          class="sc-icon-chip"
+        >
+          <span id="mobile-menu-open-icon" class="inline-flex">
+            <BrandEmblems name="menu" size={17} />
+          </span>
+          <span id="mobile-menu-close-icon" class="hidden">
+            <BrandEmblems name="close" size={17} />
+          </span>
+        </button>
+      </div>
     </div>
-  </div>
 
-  <!-- Trình đơn trên màn hình nhỏ (<1024px) -->
-  <div id="mobile-nav-panel" class="border-border bg-surface hidden border-t">
-    <nav aria-label="Điều hướng di động" class="sc-shell grid gap-1 py-3 sm:grid-cols-2">
-      {
-        NAV_ITEMS.map((item) => {
-          const active = isActivePath(currentPath, item.href);
-          return (
-            <a
-              href={withBase(item.href)}
-              aria-current={active ? "page" : undefined}
-              class:list={[
-                "flex items-center gap-2.5 rounded px-3 py-2 text-sm font-medium no-underline transition-colors",
-                active
-                  ? "bg-accent text-accent-foreground"
-                  : "text-foreground hover:bg-surface-subtle",
-              ]}
-            >
-              <span>{item.label}</span>
-            </a>
-          );
-        })
-      }
-    </nav>
+    <!-- Trình đơn nổi trên màn hình nhỏ (<1024px) -->
+    <div id="mobile-nav-panel" class="sc-glass-card pointer-events-auto mt-2.5 hidden p-2.5">
+      <nav aria-label="Điều hướng di động" class="grid gap-1.5 sm:grid-cols-2">
+        {
+          NAV_ITEMS.map((item) => {
+            const active = isActivePath(currentPath, item.href);
+            return (
+              <a
+                href={withBase(item.href)}
+                aria-current={active ? "page" : undefined}
+                class:list={[
+                  "flex items-center justify-between rounded-[14px] px-3.5 py-2.5 text-sm font-medium no-underline transition-colors",
+                  active
+                    ? "sc-btn-primary border"
+                    : "text-foreground hover:bg-surface-subtle",
+                ]}
+              >
+                <span>{item.label}</span>
+                <span class:list={["text-xs", active ? "opacity-90" : "text-muted-foreground"]}>
+                  {item.summary.split(".")[0]}
+                </span>
+              </a>
+            );
+          })
+        }
+      </nav>
+    </div>
   </div>
 </header>
 
@@ -158,24 +163,30 @@ const currentPath = Astro.url.pathname;
   const metaTheme = document.getElementById("meta-theme-color");
 
   function syncThemeUi() {
-    const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
     if (sunWrap && moonWrap) {
       sunWrap.classList.toggle("hidden", current === "light");
       sunWrap.classList.toggle("inline-flex", current === "dark");
       moonWrap.classList.toggle("hidden", current === "dark");
       moonWrap.classList.toggle("inline-flex", current === "light");
     }
+    if (themeBtn) {
+      themeBtn.setAttribute(
+        "aria-label",
+        current === "dark" ? "Chuyển sang giao diện Sáng" : "Chuyển sang giao diện Tối"
+      );
+    }
     if (metaTheme) {
-      metaTheme.setAttribute("content", current === "dark" ? "#131312" : "#faf9f6");
+      metaTheme.setAttribute("content", current === "light" ? "#edf5ef" : "#152c22");
     }
   }
 
   themeBtn?.addEventListener("click", () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    const next = isDark ? "light" : "dark";
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const next = isLight ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     try {
-      sessionStorage.setItem("rmnd-editorial-theme", next);
+      sessionStorage.setItem("rmnd-playbook-theme", next);
     } catch (_err) {}
     syncThemeUi();
     window.dispatchEvent(new CustomEvent("sc-theme-change", { detail: { theme: next } }));
