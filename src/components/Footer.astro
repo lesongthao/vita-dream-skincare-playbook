@@ -1,0 +1,34 @@
+---
+import { SITE_CONFIG } from "@/config";
+import { withBase } from "@/utils/withBase";
+---
+
+<footer class="border-border bg-background mt-20 border-t">
+  <div class="editorial-shell flex flex-col gap-6 py-10 md:flex-row md:items-end md:justify-between">
+    <div class="max-w-2xl space-y-2">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="font-display text-foreground text-lg font-semibold">
+          rom&amp;nd · The Juicy Lasting Tint (Renewed 3,5 g)
+        </span>
+        <span class="border-border-strong bg-surface-subtle text-muted-foreground rounded-sm border px-2 py-0.5 font-mono text-[10px]">
+          {SITE_CONFIG.status}
+        </span>
+      </div>
+      <p class="text-muted-foreground text-xs leading-relaxed">
+        Tài liệu thực hành giáo dục nội bộ ({SITE_CONFIG.author}). Hình ảnh packshot, swatch và logo
+        thuộc bản quyền <strong class="text-foreground font-medium">rom&amp;nd / iFamilySC Co., Ltd.</strong>,
+        chỉ dùng đối chiếu kỹ thuật, không phục vụ mục đích thương mại.
+      </p>
+    </div>
+
+    <div class="text-muted-foreground flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+      <a href={withBase("/playbook/#ban-quyen-va-ghi-cong")} class="hover:text-accent underline underline-offset-4">
+        Giấy phép &amp; Ghi công MIT
+      </a>
+      <a href={withBase("/playbook/?doc=sources")} class="hover:text-accent underline underline-offset-4">
+        Nguồn ảnh (SOURCES.md)
+      </a>
+      <span class="whitespace-nowrap">Nền cấu trúc: AstroPaper (MIT)</span>
+    </div>
+  </div>
+</footer>

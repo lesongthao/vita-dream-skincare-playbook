@@ -1,5 +1,18 @@
 __pycache__/
 *.pyc
+.pytest_cache/
 .env
+.env.*
 .DS_Store
 Thumbs.db
+
+# Build & Astro generated files
+node_modules/
+dist/
+.astro/
+
+# Synced copies from single source of truth (assets/romand, data/romand, assets/sola-lab-*.json)
+public/assets/romand/
+public/data/romand/
+public/assets/sola-lab-master-dag.json
+public/assets/sola-lab-revised-draft.json

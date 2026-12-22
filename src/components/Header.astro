@@ -1,0 +1,167 @@
+---
+/**
+ * Thanh điều hướng ngang tối giản kiểu Beauty Editorial / AstroPaper.
+ * Giữ 6 liên kết gọn trên một dòng desktop, nút tìm nhanh ⌘K/Ctrl K và menu mobile rõ ràng.
+ */
+import { NAV_ITEMS, SITE_CONFIG } from "@/config";
+import { isActivePath, withBase } from "@/utils/withBase";
+
+const currentPath = Astro.url.pathname;
+---
+
+<a
+  href="#main-content"
+  class="bg-surface text-accent border-accent fixed top-3 left-3 z-50 -translate-y-24 rounded-sm border px-3 py-2 text-sm font-medium transition-transform focus:translate-y-0"
+>
+  Chuyển thẳng đến nội dung chính
+</a>
+
+<header class="border-border bg-background/95 sticky top-0 z-40 border-b backdrop-blur-xs">
+  <div class="editorial-shell flex h-16 items-center justify-between gap-4">
+    <a
+      href={withBase("/")}
+      class="flex shrink-0 items-center gap-2.5 whitespace-nowrap"
+      aria-label="Trang chủ rom&nd Playbook Ngày 1"
+    >
+      <img
+        src={withBase("assets/romand/anchors/logo_romand.png")}
+        alt="rom&nd"
+        width="595"
+        height="127"
+        class="h-4 w-auto brightness-0 opacity-85"
+      />
+      <span class="bg-border-strong h-3.5 w-px" aria-hidden="true"></span>
+      <span class="text-muted-foreground text-xs font-medium tracking-wide whitespace-nowrap">
+        {SITE_CONFIG.shortTitle}
+      </span>
+    </a>
+
+    <nav aria-label="Điều hướng chính" class="hidden items-center gap-5 lg:flex">
+      {
+        NAV_ITEMS.map((item) => {
+          const active = isActivePath(currentPath, item.href);
+          return (
+            <a
+              href={withBase(item.href)}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "text-[13px] font-medium whitespace-nowrap transition-colors",
+                active
+                  ? "active-nav-link text-accent"
+                  : "text-foreground/80 hover:text-accent",
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <button
+        type="button"
+        data-open-search
+        class="border-border bg-surface hover:border-border-strong hover:text-accent text-muted-foreground inline-flex h-9 items-center gap-2 rounded-sm border px-3 text-xs font-medium whitespace-nowrap transition-colors"
+        aria-label="Tìm nhanh (Ctrl+K)"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span class="hidden sm:inline">Tìm nhanh</span>
+        <kbd class="border-border bg-surface-subtle text-muted-foreground hidden rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none sm:inline">
+          ⌘K
+        </kbd>
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-label="Mở menu điều hướng"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        class="border-border bg-surface hover:border-border-strong inline-flex h-9 w-9 items-center justify-center rounded-sm border lg:hidden"
+      >
+        <svg
+          id="mobile-menu-open-icon"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg
+          id="mobile-menu-close-icon"
+          class="hidden"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav-panel"
+    class="border-border bg-surface hidden border-t lg:hidden"
+  >
+    <nav aria-label="Điều hướng di động" class="editorial-shell flex flex-col py-3">
+      {
+        NAV_ITEMS.map((item) => {
+          const active = isActivePath(currentPath, item.href);
+          return (
+            <a
+              href={withBase(item.href)}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "border-border/70 border-b py-2.5 text-sm font-medium last:border-b-0",
+                active ? "text-accent" : "text-foreground",
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const panel = document.getElementById("mobile-nav-panel");
+  const openIcon = document.getElementById("mobile-menu-open-icon");
+  const closeIcon = document.getElementById("mobile-menu-close-icon");
+
+  btn?.addEventListener("click", () => {
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!expanded));
+    btn.setAttribute("aria-label", expanded ? "Mở menu điều hướng" : "Đóng menu điều hướng");
+    panel?.classList.toggle("hidden");
+    openIcon?.classList.toggle("hidden");
+    closeIcon?.classList.toggle("hidden");
+  });
+</script>

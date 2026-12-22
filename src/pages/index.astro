@@ -1,0 +1,320 @@
+---
+/**
+ * Trang chủ `/` — Editorial Cover cho Playbook Ngày 1 (rom&nd v2).
+ * Trình bày hero tạp chí, thanh trạng thái trung thực (không KPI giả),
+ * so sánh trực quan vỏ Renewed 3,5 g vs Legacy 5,5 g và bảng 8 lỗi khắc phục v1 → v2.
+ */
+import Layout from "@/layouts/Layout.astro";
+import StatusPill from "@/components/StatusPill.astro";
+import { NAV_ITEMS, V1_TO_V2_DIFF } from "@/config";
+import { loadQcReport, loadSkuTruthPack } from "@/utils/loadPlaybookData";
+import { withBase } from "@/utils/withBase";
+
+const sku = loadSkuTruthPack();
+const qc = loadQcReport();
+const nucadamia = sku.shades[0];
+const renewedMeta = sku.legacy_version_warning.comparison["renewed_3.5g"];
+const legacyMeta = sku.legacy_version_warning.comparison["legacy_5.5g"];
+const wfStats = qc.workflow_validation.stats;
+const maxErr = qc.ciede2000_vector_check.max_abs_error.toExponential(2);
+---
+
+<Layout
+  title="rom&nd · Playbook Ngày 1 (Renewed 3,5 g)"
+  description="Beauty Editorial Playbook v2 cho quy trình sản xuất quảng cáo Fail-Closed dòng rom&nd The Juicy Lasting Tint bản Renewed 3,5 g trên Vita Dream."
+>
+  <!-- Hero dạng bìa tạp chí -->
+  <section class="editorial-shell pt-10 pb-14 md:pt-14 md:pb-20">
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
+      <div class="space-y-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <img
+            src={withBase(sku.logo_path)}
+            alt="rom&nd"
+            width="595"
+            height="127"
+            class="h-6 w-auto brightness-0 opacity-85"
+          />
+          <span class="bg-border-strong h-4 w-px" aria-hidden="true"></span>
+          <span class="hairline-label">Playbook Ngày 1 · v2.0</span>
+        </div>
+
+        <h1 class="font-display text-foreground text-[clamp(2.4rem,4.6vw,3.9rem)] font-semibold tracking-[-0.015em] leading-[1.12]">
+          Nhà máy quảng cáo <em>Fail-Closed</em> cho The Juicy Lasting Tint
+        </h1>
+
+        <p class="text-muted-foreground max-w-xl text-[15.5px] leading-[1.78]">
+          Đặc tả kỹ thuật 5 chặng cho phiên bản{" "}
+          <strong class="text-foreground font-medium">Renewed 3,5 g</strong>{" "}
+          (3 màu trọng tâm: <span class="text-foreground">#02 Nucadamia</span>,{" "}
+          <span class="text-foreground">#03 Bare Grape</span>,{" "}
+          <span class="text-foreground">#13 Eat Dotori</span>). Thiết kế kiểm soát
+          sai lệch màu sắc bằng{" "}
+          <code class="bg-surface-subtle rounded px-1.5 py-0.5 font-mono text-[13px]">CIEDE2000 ΔE00</code>{" "}
+          và tiền kiểm pháp lý Việt Nam trước khi gọi mô hình sinh ảnh/video.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href={withBase("/shades/")}
+            class="bg-accent hover:bg-accent-hover text-accent-foreground inline-flex h-11 items-center rounded-sm px-5 text-sm font-medium transition-colors"
+          >
+            Xem bảng màu 3,5 g
+          </a>
+          <a
+            href={withBase("/workflow/")}
+            class="border-border-strong bg-surface hover:border-accent hover:text-accent text-foreground inline-flex h-11 items-center rounded-sm border px-5 text-sm font-medium transition-colors"
+          >
+            Mở sơ đồ Workflow
+          </a>
+        </div>
+      </div>
+
+      <figure class="space-y-3">
+        <button
+          type="button"
+          data-lightbox-src={withBase(sku.lineup_path)}
+          data-lightbox-title="Dàn thỏi rom&nd The Juicy Lasting Tint — Renewed 3,5 g"
+          data-lightbox-subtitle="Ảnh tham chiếu studio 1500 × 1500 px · W Cosmetics AU (Shopify CDN)"
+          data-lightbox-note="Thấy rõ lớp vỏ nhựa ngoài trong suốt bóng 2 lớp, nắp màu bóng trong có logo rom&nd dập viền mảnh và chữ dọc THE JUICY LASTING TINT."
+          class="border-border bg-surface group block w-full overflow-hidden rounded-sm border text-left"
+        >
+          <img
+            src={withBase(sku.lineup_path)}
+            alt="Dàn thỏi rom&nd The Juicy Lasting Tint bản Renewed 3,5 g vỏ bóng 2 lớp"
+            width="1500"
+            height="1500"
+            class="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
+          />
+        </button>
+        <figcaption class="text-muted-foreground flex items-center justify-between gap-3 text-xs">
+          <span>Ảnh dàn thỏi Renewed 3,5 g (nhấn để phóng to)</span>
+          <span class="font-mono text-[11px]">1500×1500 · SHA verified</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Thanh trạng thái trung thực (4 cột hairline, không thẻ KPI phồng) -->
+    <div class="border-border mt-14 grid grid-cols-2 border-y lg:grid-cols-4">
+      <div class="border-border border-r border-b py-5 pr-4 lg:border-b-0">
+        <div class="hairline-label">Trạng thái chạy thực</div>
+        <div class="mt-2 font-mono text-sm font-semibold text-foreground">{qc.run_status}</div>
+        <p class="text-muted-foreground mt-1 text-xs leading-snug">
+          Chưa giả mạo ảnh AI hay chi phí credit.
+        </p>
+      </div>
+      <div class="border-border border-b py-5 pl-4 lg:border-r lg:border-b-0 lg:px-6">
+        <div class="hairline-label">Kiểm thử tự động</div>
+        <div class="mt-2 font-mono text-sm font-semibold text-pass tabular-nums">47 / 47 pytest passed</div>
+        <p class="text-muted-foreground mt-1 text-xs leading-snug">
+          Kiểm định đồ thị, đo màu &amp; tiền kiểm câu chữ.
+        </p>
+      </div>
+      <div class="border-border border-r py-5 pr-4 lg:px-6">
+        <div class="hairline-label">Cấu trúc DAG v2</div>
+        <div class="mt-2 font-mono text-sm font-semibold text-foreground tabular-nums">
+          {wfStats.node_count} node · {wfStats.edge_count} cạnh
+        </div>
+        <p class="text-muted-foreground mt-1 text-xs leading-snug">
+          {wfStats.if_count} cổng if · {wfStats.foreach_count} nhóm foreach · {wfStats.error_count} lỗi.
+        </p>
+      </div>
+      <div class="py-5 pl-4 lg:pl-6">
+        <div class="hairline-label">Độ chính xác CIEDE2000</div>
+        <div class="mt-2 font-mono text-sm font-semibold text-foreground tabular-nums">
+          max_err {maxErr}
+        </div>
+        <p class="text-muted-foreground mt-1 text-xs leading-snug">
+          Khớp 8 vector chuẩn Sharma et al. (ngưỡng 1e-4).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phân biệt vỏ Renewed 3,5 g vs Legacy 5,5 g -->
+  <section class="border-border bg-surface/60 border-y py-14 md:py-20">
+    <div class="editorial-shell space-y-10">
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl space-y-2">
+          <p class="hairline-label">Kiểm soát rủi ro SKU</p>
+          <h2 class="font-display text-foreground text-3xl font-semibold md:text-4xl">
+            Phân biệt vỏ Renewed 3,5 g và Legacy 5,5 g
+          </h2>
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            {sku.legacy_version_warning.summary}
+          </p>
+        </div>
+        <StatusPill tone="warn" label="Định danh kép: Tên + Phiên bản + Số mới" />
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <figure class="border-pass/35 bg-surface overflow-hidden rounded-sm border">
+          <div class="border-border flex items-center justify-between border-b px-4 py-2.5">
+            <span class="text-pass text-xs font-semibold">MỤC TIÊU · Renewed 3,5 g</span>
+            <span class="font-mono text-xs font-medium">#02 Nucadamia</span>
+          </div>
+          <button
+            type="button"
+            data-lightbox-src={withBase(nucadamia.anchor_packshot_path)}
+            data-lightbox-title="Renewed 3,5 g — #02 Nucadamia (mục tiêu sản xuất)"
+            data-lightbox-subtitle={`GS1 ${nucadamia.gs1_barcode} · 1000 × 1000 px`}
+            data-lightbox-note={renewedMeta.packaging}
+            class="block w-full bg-white"
+          >
+            <img
+              src={withBase(nucadamia.anchor_packshot_path)}
+              alt="Packshot rom&nd Renewed 3,5 g #02 Nucadamia vỏ bóng trong suốt 2 lớp"
+              width="1000"
+              height="1000"
+              class="aspect-square w-full object-contain p-4"
+            />
+          </button>
+          <figcaption class="border-border text-muted-foreground space-y-1 border-t px-4 py-3 text-xs leading-relaxed">
+            <strong class="text-foreground">Vỏ bóng trong suốt 2 lớp</strong>, nắp trong bóng cùng tông màu,
+            logo <code class="font-mono">rom&amp;nd</code> viền mảnh quanh nắp, thân in dọc{" "}
+            <strong class="text-foreground">THE JUICY LASTING TINT</strong>.
+          </figcaption>
+        </figure>
+
+        <figure class="border-border-strong bg-surface overflow-hidden rounded-sm border">
+          <div class="border-border bg-surface-subtle flex items-center justify-between border-b px-4 py-2.5">
+            <span class="text-warn text-xs font-semibold">ĐỐI CHIẾU · Legacy 5,5 g (Tránh trộn)</span>
+            <span class="font-mono text-xs font-medium">#23 Nucadamia</span>
+          </div>
+          <button
+            type="button"
+            data-lightbox-src={withBase(nucadamia.legacy_packshot_path)}
+            data-lightbox-title="Legacy 5,5 g — #23 Nucadamia (chỉ dùng đối chiếu)"
+            data-lightbox-subtitle="Phiên bản cũ 5,5 g · 800 × 800 px · BONIIK AU"
+            data-lightbox-note={legacyMeta.packaging}
+            class="block w-full bg-white"
+          >
+            <img
+              src={withBase(nucadamia.legacy_packshot_path)}
+              alt="Packshot đối chiếu bản cũ Legacy 5,5 g #23 Nucadamia vỏ nhựa đục mờ"
+              width="800"
+              height="800"
+              class="aspect-square w-full object-contain p-4 opacity-95"
+            />
+          </button>
+          <figcaption class="border-border text-muted-foreground space-y-1 border-t px-4 py-3 text-xs leading-relaxed">
+            <strong class="text-foreground">Vỏ trụ nhựa đục mờ</strong> đồng tông màu son, dải màu dọc thân,
+            chữ dọc <strong class="text-foreground">JUICY LASTING TINT</strong> (không có chữ <em>THE</em>).
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Bảng đối chiếu 3 màu -->
+      <div class="border-border bg-surface overflow-x-auto rounded-sm border">
+        <table class="w-full min-w-[640px] border-collapse text-left text-xs leading-relaxed tabular-nums">
+          <thead class="bg-surface-subtle border-border text-muted-foreground border-b uppercase tracking-wider text-[11px]">
+            <tr>
+              <th class="px-4 py-2.5 font-semibold">Tên màu</th>
+              <th class="px-4 py-2.5 font-semibold">Renewed 3,5 g</th>
+              <th class="px-4 py-2.5 font-semibold">Legacy 5,5 g</th>
+              <th class="px-4 py-2.5 font-semibold">GS1 Barcode</th>
+              <th class="px-4 py-2.5 font-semibold">Undertone</th>
+              <th class="px-4 py-2.5 font-semibold">Tông da mặc định</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              sku.shades.map((s) => (
+                <tr class="border-border border-b last:border-b-0">
+                  <td class="px-4 py-3 font-medium text-foreground">
+                    <a href={withBase(`/shades/#${s.shade_key}`)} class="inline-flex items-center gap-2.5 hover:text-accent">
+                      <span
+                        class="border-foreground/15 h-3.5 w-3.5 shrink-0 rounded-full border"
+                        style={`background-color: ${s.hex_ref}`}
+                        title="Màu tham khảo UNVERIFIED_ESTIMATE"
+                      ></span>
+                      <span>{s.shade_name}</span>
+                    </a>
+                  </td>
+                  <td class="px-4 py-3 font-mono font-semibold text-pass">{s.shade_number_new}</td>
+                  <td class="px-4 py-3 font-mono text-muted-foreground">{s.shade_number_legacy}</td>
+                  <td class="px-4 py-3 font-mono text-foreground">{s.gs1_barcode}</td>
+                  <td class="px-4 py-3">{s.undertone}</td>
+                  <td class="px-4 py-3 font-mono text-[11px] text-muted-foreground">{s.default_skin_tone}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bảng 8 lỗi đã khắc phục từ v1 (SOLA LAB) → v2 (rom&nd) -->
+  <section class="editorial-shell py-16 md:py-20">
+    <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl space-y-2">
+        <p class="hairline-label">Nhật ký cải tiến kỹ thuật</p>
+        <h2 class="font-display text-foreground text-3xl font-semibold md:text-4xl">
+          8 lỗi đã khắc phục từ v1 (SOLA LAB) sang v2 (rom&amp;nd)
+        </h2>
+      </div>
+      <a href={withBase("/workflow/")} class="text-accent hover:text-accent-hover text-xs font-medium underline underline-offset-4">
+        Kiểm tra trực tiếp trên đồ thị →
+      </a>
+    </div>
+
+    <div class="border-border bg-surface mt-8 overflow-x-auto rounded-sm border">
+      <table class="w-full min-w-[700px] border-collapse text-left text-xs leading-relaxed">
+        <thead class="bg-surface-subtle border-border text-muted-foreground border-b text-[11px] uppercase tracking-wider">
+          <tr>
+            <th class="px-4 py-2.5 font-semibold">#</th>
+            <th class="px-4 py-2.5 font-semibold">Hạng mục</th>
+            <th class="px-4 py-2.5 font-semibold">v1 · SOLA LAB (Lỗi cũ)</th>
+            <th class="px-4 py-2.5 font-semibold">v2 · rom&amp;nd (Đã xử lý)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            V1_TO_V2_DIFF.map((row, index) => (
+              <tr class="border-border border-b last:border-b-0">
+                <td class="text-muted-foreground px-4 py-3 align-top font-mono tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </td>
+                <td class="text-foreground px-4 py-3 align-top font-medium">{row.topic}</td>
+                <td class="text-muted-foreground px-4 py-3 align-top">{row.v1}</td>
+                <td class="text-foreground px-4 py-3 align-top">{row.v2}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Mục lục 5 phần chính của Playbook -->
+  <section class="editorial-shell pb-4">
+    <div class="border-border border-t pt-12">
+      <p class="hairline-label mb-5">Mục lục Playbook</p>
+      <div class="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          NAV_ITEMS.slice(1).map((item, idx) => (
+            <a
+              href={withBase(item.href)}
+              class="border-border hover:border-accent group border-t pt-3 transition-colors"
+            >
+              <span class="text-muted-foreground font-mono text-[11px] tabular-nums">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <div class="font-display group-hover:text-accent mt-1 text-xl font-semibold transition-colors">
+                {item.label}
+              </div>
+              <p class="text-muted-foreground mt-1 text-xs leading-relaxed">
+                {idx === 0 && "Lookbook 3 màu, ảnh studio, GS1 & bảng màu Hàn."}
+                {idx === 1 && "Đồ thị DAG Cytoscape auto-layout LR/TB & tải JSON."}
+                {idx === 2 && "Compliance Linter 16 rule & Safe-Zone 4 kênh."}
+                {idx === 3 && "Ma trận 36 slot RUN01, lọc nhanh & xuất CSV 28 cột."}
+                {idx === 4 && "Render PLAYBOOK, INPUT_GUIDE & SOURCES.md."}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

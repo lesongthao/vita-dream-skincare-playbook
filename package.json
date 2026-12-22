@@ -1,0 +1,36 @@
+{
+  "name": "romand-day1-playbook",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Beauty Editorial Playbook cho rom&nd The Juicy Lasting Tint (Renewed 3,5 g) — Vita Dream Ngày 1 v2",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "sync:assets": "node scripts/sync_public_assets.mjs",
+    "predev": "node scripts/sync_public_assets.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/sync_public_assets.mjs",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "cytoscape": "^3.35.1",
+    "cytoscape-dagre": "^4.1.0",
+    "marked": "^18.4.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/cytoscape": "^3.21.9",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}

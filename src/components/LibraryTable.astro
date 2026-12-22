@@ -1,0 +1,168 @@
+---
+/**
+ * Bảng Thư viện 36 slot sáng tạo kèm bộ lọc, hộp thoại chi tiết và xuất CSV 28 cột UTF-8-SIG.
+ */
+import type { CreativeSlotsPayload, QcReport } from "@/utils/loadPlaybookData";
+import { withBase } from "@/utils/withBase";
+
+interface Props {
+  slotsPayload: CreativeSlotsPayload;
+  qcReport: QcReport;
+}
+
+const { slotsPayload, qcReport } = Astro.props;
+
+const pregenMap = new Map(
+  qcReport.compliance_lint.slot_results.map((item) => [item.asset_id, item.status]),
+);
+
+const enrichedSlots = slotsPayload.slots.map((slot) => ({
+  ...slot,
+  pregen_policy_status: pregenMap.get(slot.asset_id) ?? slot.pregen_policy_status,
+  anchor_packshot_url: withBase(slot.anchor_packshot_path),
+  anchor_swatch_url: withBase(slot.anchor_swatch_path),
+}));
+---
+
+<section class="space-y-5">
+  <!-- Thanh lọc + nút xuất -->
+  <div class="border-border bg-surface space-y-4 rounded-sm border p-4">
+    <div class="grid gap-3 md:grid-cols-[1fr_1fr_1fr_1.4fr]">
+      <div>
+        <label for="lib-filter-shade" class="hairline-label mb-1 block">Màu son</label>
+        <select
+          id="lib-filter-shade"
+          class="border-border bg-background h-9 w-full rounded-sm border px-2.5 text-xs font-medium"
+        >
+          <option value="">Tất cả 3 màu</option>
+          <option value="NUCADAMIA">#02 Nucadamia (cũ #23)</option>
+          <option value="BARE_GRAPE">#03 Bare Grape (cũ #25)</option>
+          <option value="EAT_DOTORI">#13 Eat Dotori</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="lib-filter-angle" class="hairline-label mb-1 block">Góc nội dung</label>
+        <select
+          id="lib-filter-angle"
+          class="border-border bg-background h-9 w-full rounded-sm border px-2.5 text-xs font-medium"
+        >
+          <option value="">Tất cả 4 góc</option>
+          <option value="SWATCH">SWATCH (TOFU)</option>
+          <option value="TEXTURE">TEXTURE (MOFU)</option>
+          <option value="ROUTINE">ROUTINE (MOFU)</option>
+          <option value="DEAL">DEAL (BOFU)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="lib-filter-channel" class="hairline-label mb-1 block">Kênh phân phối</label>
+        <select
+          id="lib-filter-channel"
+          class="border-border bg-background h-9 w-full rounded-sm border px-2.5 text-xs font-medium"
+        >
+          <option value="">Tất cả 3 kênh chính</option>
+          <option value="TT">TikTok Shop (9:16)</option>
+          <option value="META_FEED">Meta Feed (4:5)</option>
+          <option value="SHOPEE_MALL">Shopee Mall (1:1)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="lib-filter-search" class="hairline-label mb-1 block">Từ khóa</label>
+        <input
+          id="lib-filter-search"
+          type="search"
+          placeholder="Tìm asset_id, hook, CTA, UTM…"
+          class="border-border bg-background h-9 w-full rounded-sm border px-3 text-xs"
+        />
+      </div>
+    </div>
+
+    <div class="border-border flex flex-col gap-3 border-t pt-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3 text-xs">
+        <span id="library-result-count" class="text-foreground font-medium tabular-nums">
+          Hiển thị {enrichedSlots.length} / {enrichedSlots.length} slot
+        </span>
+        <button
+          type="button"
+          id="lib-reset-btn"
+          class="text-muted-foreground hover:text-accent underline underline-offset-4"
+        >
+          Đặt lại bộ lọc
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          id="lib-export-csv"
+          class="bg-accent hover:bg-accent-hover text-accent-foreground rounded-sm px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors"
+        >
+          Xuất CSV (28 cột UTF-8-SIG)
+        </button>
+        <a
+          href={withBase("data/romand/manifest_template.csv")}
+          download
+          class="border-border bg-surface hover:border-border-strong text-foreground rounded-sm border px-3 py-1.5 text-xs font-medium whitespace-nowrap"
+        >
+          manifest_template.csv
+        </a>
+        <a
+          href={withBase("data/romand/qc_report.json")}
+          download
+          class="border-border bg-surface hover:border-border-strong text-foreground rounded-sm border px-3 py-1.5 text-xs font-medium whitespace-nowrap"
+        >
+          qc_report.json
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bảng dữ liệu -->
+  <div class="border-border bg-surface overflow-x-auto rounded-sm border">
+    <table class="w-full min-w-[820px] border-collapse text-left">
+      <thead class="bg-surface-subtle border-border text-muted-foreground border-b text-[11px] font-semibold uppercase tracking-wider">
+        <tr>
+          <th class="px-3 py-2.5">Asset ID / Hook</th>
+          <th class="px-3 py-2.5">Màu / Tông da</th>
+          <th class="px-3 py-2.5">Góc</th>
+          <th class="px-3 py-2.5">Kênh / Tỉ lệ</th>
+          <th class="px-3 py-2.5">Pre-Gen</th>
+          <th class="px-3 py-2.5">ΔE00</th>
+          <th class="px-3 py-2.5 text-right">Xem</th>
+        </tr>
+      </thead>
+      <tbody id="library-table-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Hộp thoại chi tiết slot -->
+  <dialog
+    id="slot-detail-dialog"
+    aria-label="Chi tiết slot sáng tạo"
+    class="border-border bg-surface text-foreground m-auto w-[min(780px,94vw)] rounded-md border p-0 shadow-2xl"
+  >
+    <div class="border-border flex items-start justify-between gap-4 border-b px-5 py-4">
+      <div class="min-w-0">
+        <h3 id="slot-detail-title" class="font-display text-2xl font-semibold"></h3>
+        <p id="slot-detail-subtitle" class="text-muted-foreground mt-0.5 font-mono text-[11px] break-all"></p>
+      </div>
+      <button
+        type="button"
+        id="slot-detail-close"
+        class="border-border hover:border-border-strong shrink-0 rounded-sm border px-2.5 py-1 text-xs font-medium"
+      >
+        Đóng (Esc)
+      </button>
+    </div>
+    <div id="slot-detail-body" class="max-h-[72vh] overflow-y-auto p-5"></div>
+  </dialog>
+
+  <script type="application/json" id="library-slots-data" is:inline set:html={JSON.stringify(enrichedSlots)} />
+  <script type="application/json" id="library-columns-data" is:inline set:html={JSON.stringify(slotsPayload.manifest_columns)} />
+</section>
+
+<script>
+  import "@/scripts/library-manager";
+</script>

@@ -1,35 +1,69 @@
 THIRD-PARTY NOTICES AND LICENSES
 
-This local Day 1 preview project draws design token inspiration (light editorial surface palette,
-border radius, typography scale, spacing rhythm, and clean product gallery presentation) from
-the following MIT-licensed open-source projects provided as references:
+This project is an educational technical playbook for AI advertising QC and workflow
+architecture. It incorporates code structure, libraries, fonts, and reference media
+under the following terms:
 
-1. shadcn/ui
-   Copyright (c) 2023 shadcn
-   Licensed under the MIT License:
-   Permission is hereby granted, free of charge, to any person obtaining a copy
-   of this software and associated documentation files (the "Software"), to deal
-   in the Software without restriction, including without limitation the rights
-   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-   copies of the Software, and to permit persons to whom the Software is
-   furnished to do so, subject to the following conditions:
-   The above copyright notice and this permission notice shall be included in all
-   copies or substantial portions of the Software.
-   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+1. AstroPaper (satnaing/astro-paper)
+   Copyright (c) 2023 Sat Naing
+   License: MIT
+   Used for: static Astro layout architecture, accessibility patterns (skip-link,
+   semantic landmarks), prose typography styles, and subpath utility (`withBase`).
+   https://github.com/satnaing/astro-paper
 
-2. Vercel Shop (template.vercel.shop)
-   Copyright (c) 2025 Vercel, Inc.
-   Licensed under the MIT License:
-   Permission is hereby granted, free of charge, to any person obtaining a copy
-   of this software and associated documentation files (the "Software"), to deal
-   in the Software without restriction, including without limitation the rights
-   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-   copies of the Software, and to permit persons to whom the Software is
-   furnished to do so, subject to the following conditions:
-   The above copyright notice and this permission notice shall be included in all
-   copies or substantial portions of the Software.
-   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+2. Astro (withastro/astro)
+   Copyright (c) 2021 Fred K. Schott and contributors
+   License: MIT
+   https://github.com/withastro/astro
+
+3. Tailwind CSS & @tailwindcss/vite & @tailwindcss/typography
+   Copyright (c) Tailwind Labs, Inc.
+   License: MIT
+   https://github.com/tailwindlabs/tailwindcss
+
+4. Cytoscape.js
+   Copyright (c) 2016-2025, The Cytoscape Consortium
+   License: MIT
+   Used for: interactive DAG canvas rendering on `/workflow/`.
+   https://github.com/cytoscape/cytoscape.js
+
+5. dagre & cytoscape-dagre
+   Copyright (c) 2012-2014 Chris Pettitt / The Cytoscape Consortium
+   License: MIT
+   Used for: automatic directed acyclic graph layout (LR / TB) with compound groups.
+   https://github.com/cytoscape/cytoscape.js-dagre
+
+6. marked
+   Copyright (c) 2018+, MarkedJS; Copyright (c) 2011-2018, Christopher Jeffrey
+   License: MIT
+   Used for: build-time Markdown rendering on `/playbook/`.
+   https://github.com/markedjs/marked
+
+7. Fonts (self-hosted via @fontsource)
+   - Cormorant Garamond (Christian Thalmann / Catharsis Fonts) — SIL Open Font License 1.1
+   - Be Vietnam Pro (Gabriel Lam / Be Vietnam) — SIL Open Font License 1.1
+
+8. Historical design reference (v1 archive/sola-lab-v1)
+   - shadcn/ui — Copyright (c) 2023 shadcn — MIT License
+   - Vercel Shop (template.vercel.shop) — Copyright (c) 2025 Vercel, Inc. — MIT License
+
+9. Educational reference media notice (rom&nd)
+   All product packshots, lip swatches, shade charts, and the `rom&nd` wordmark logo
+   under `assets/romand/anchors/` are the intellectual property of rom&nd / iFamilySC Co., Ltd.
+   and respective authorized retailers/photographers (documented in `assets/romand/anchors/SOURCES.md`).
+   They are included strictly for non-commercial educational study, color-workflow calibration
+   illustration, and internal coursework review.
+
+MIT License text (applicable to items 1-6 and 8):
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

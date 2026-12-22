@@ -1,0 +1,122 @@
+---
+/**
+ * Hộp thoại tìm nhanh (<dialog>) kích hoạt bằng nút header hoặc phím tắt ⌘K / Ctrl K.
+ * Dữ liệu tìm kiếm được tạo sẵn lúc build từ 6 trang, 3 màu son, 26 node workflow,
+ * 16 quy tắc tuân thủ và 36 slot sáng tạo.
+ */
+import { NAV_ITEMS } from "@/config";
+import {
+  loadComplianceRules,
+  loadCreativeSlots,
+  loadSkuTruthPack,
+  loadWorkflowSpec,
+} from "@/utils/loadPlaybookData";
+import { withBase } from "@/utils/withBase";
+
+interface SearchEntry {
+  kind: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  keywords: string;
+}
+
+const sku = loadSkuTruthPack();
+const wf = loadWorkflowSpec();
+const rules = loadComplianceRules();
+const slots = loadCreativeSlots();
+
+const entries: SearchEntry[] = [
+  ...NAV_ITEMS.map((item) => ({
+    kind: "Trang",
+    title: item.label,
+    subtitle: item.href,
+    href: withBase(item.href),
+    keywords: `${item.label} ${item.href}`,
+  })),
+  ...sku.shades.map((s) => ({
+    kind: "Màu son",
+    title: `${s.shade_number_new} ${s.shade_name} (cũ ${s.shade_number_legacy})`,
+    subtitle: `${s.undertone} · GS1 ${s.gs1_barcode} · UNVERIFIED_ESTIMATE`,
+    href: withBase(`/shades/#${s.shade_key}`),
+    keywords: `${s.shade_name} ${s.shade_key} ${s.shade_number_new} ${s.shade_number_legacy} ${s.gs1_barcode} ${s.undertone}`,
+  })),
+  ...wf.workflow.graph.nodes.map((n) => ({
+    kind: "Node DAG",
+    title: n.label,
+    subtitle: `${n.id} · ${n.type}`,
+    href: withBase(`/workflow/?node=${encodeURIComponent(n.id)}`),
+    keywords: `${n.id} ${n.label} ${n.type}`,
+  })),
+  ...rules.rules.map((r) => ({
+    kind: `Rule ${r.severity}`,
+    title: `${r.id} · ${r.category}`,
+    subtitle: r.legal_ref,
+    href: withBase(`/lab/#rule-${r.id}`),
+    keywords: `${r.id} ${r.category} ${r.legal_ref} ${r.rewrite_guidance}`,
+  })),
+  ...slots.slots.map((sl) => ({
+    kind: "Slot 36",
+    title: `${sl.shade_number_new} ${sl.shade_name} · ${sl.creative_angle} · ${sl.channel}`,
+    subtitle: sl.hook_text,
+    href: withBase(`/library/?q=${encodeURIComponent(sl.asset_id)}`),
+    keywords: `${sl.asset_id} ${sl.shade_name} ${sl.creative_angle} ${sl.channel} ${sl.hook_text}`,
+  })),
+];
+---
+
+<dialog
+  id="quick-search-dialog"
+  aria-label="Tìm nhanh trong Playbook"
+  class="border-border bg-surface text-foreground m-auto w-[min(640px,92vw)] rounded-md border p-0 shadow-xl"
+>
+  <div class="border-border flex items-center gap-3 border-b px-4 py-3">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      class="text-muted-foreground shrink-0"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </svg>
+    <input
+      id="quick-search-input"
+      type="text"
+      role="searchbox"
+      enterkeyhint="search"
+      placeholder="Tìm màu son, node workflow, rule CR01–CR16, slot…"
+      class="placeholder:text-muted-foreground w-full bg-transparent text-sm focus:outline-none"
+      autocomplete="off"
+    />
+    <button
+      type="button"
+      id="quick-search-close"
+      class="border-border text-muted-foreground hover:text-foreground rounded border px-2 py-0.5 font-mono text-[11px]"
+    >
+      Esc
+    </button>
+  </div>
+
+  <div
+    id="quick-search-results"
+    class="max-h-[60vh] overflow-y-auto p-2"
+    role="listbox"
+    aria-label="Kết quả tìm kiếm"
+  ></div>
+
+  <div class="border-border bg-surface-subtle text-muted-foreground flex items-center justify-between border-t px-4 py-2 text-[11px]">
+    <span>Tìm có dấu hoặc không dấu đều hỗ trợ.</span>
+    <span class="font-mono">{entries.length} mục chỉ mục</span>
+  </div>
+
+  <script type="application/json" id="quick-search-index" is:inline set:html={JSON.stringify(entries)} />
+</dialog>
+
+<script>
+  import "@/scripts/quick-search";
+</script>

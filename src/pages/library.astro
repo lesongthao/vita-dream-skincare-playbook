@@ -1,0 +1,42 @@
+---
+/**
+ * Trang `/library/` — Thư viện 36 slot sáng tạo RUN01 và xuất CSV 28 cột UTF-8-SIG.
+ */
+import Layout from "@/layouts/Layout.astro";
+import LibraryTable from "@/components/LibraryTable.astro";
+import StatusPill from "@/components/StatusPill.astro";
+import { loadCreativeSlots, loadQcReport } from "@/utils/loadPlaybookData";
+
+const slotsPayload = loadCreativeSlots();
+const qcReport = loadQcReport();
+const summary = qcReport.compliance_lint.summary;
+---
+
+<Layout
+  title="Thư viện 36 slot & Manifest · rom&nd Playbook Ngày 1"
+  description="Ma trận 36 slot dự kiến RUN01 (3 màu × 4 góc × 3 kênh chính), bộ lọc chi tiết và xuất CSV 28 cột UTF-8-SIG khớp chuẩn manifest_template.csv."
+>
+  <div class="editorial-shell space-y-8 py-12 md:py-16">
+    <header class="border-border flex flex-col gap-4 border-b pb-8 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl space-y-3">
+        <p class="hairline-label">04 · Ma trận sáng tạo {slotsPayload.run_id} · 28 cột chuẩn</p>
+        <h1 class="font-display text-foreground text-4xl font-semibold md:text-5xl">
+          Thư viện 36 slot &amp; Xuất Manifest
+        </h1>
+        <p class="text-muted-foreground text-sm leading-relaxed">
+          {slotsPayload.note}
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <StatusPill tone="pending" label={slotsPayload.run_status} mono />
+        <StatusPill
+          tone="pass"
+          label={`Pre-Gen: ${summary.slots_pass}/${summary.slots_total} PASS`}
+          mono
+        />
+      </div>
+    </header>
+
+    <LibraryTable slotsPayload={slotsPayload} qcReport={qcReport} />
+  </div>
+</Layout>

@@ -1,0 +1,32 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { withBase } from "@/utils/withBase";
+---
+
+<Layout title="Không tìm thấy trang · rom&nd Playbook Ngày 1">
+  <section class="editorial-shell flex min-h-[60vh] flex-col items-start justify-center space-y-5 py-16">
+    <p class="hairline-label">Lỗi 404</p>
+    <h1 class="font-display text-foreground text-5xl font-semibold">
+      Trang yêu cầu không tồn tại
+    </h1>
+    <p class="text-muted-foreground max-w-lg text-sm leading-relaxed">
+      Đường dẫn có thể đã thay đổi khi nâng cấp giao diện từ v1 (SOLA LAB) lên v2 (rom&amp;nd).
+      Vui lòng quay về trang chủ hoặc dùng phím tắt <kbd class="border-border bg-surface-subtle rounded border px-1.5 py-0.5 font-mono text-xs">⌘K</kbd>
+      để tìm nhanh.
+    </p>
+    <div class="flex gap-3">
+      <a
+        href={withBase("/")}
+        class="bg-accent hover:bg-accent-hover text-accent-foreground rounded-sm px-4 py-2 text-sm font-medium"
+      >
+        Về trang chủ
+      </a>
+      <a
+        href={withBase("/workflow/")}
+        class="border-border-strong bg-surface hover:border-accent rounded-sm border px-4 py-2 text-sm font-medium"
+      >
+        Xem sơ đồ Workflow
+      </a>
+    </div>
+  </section>
+</Layout>

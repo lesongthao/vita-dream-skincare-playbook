@@ -1,0 +1,199 @@
+---
+/**
+ * Trang `/playbook/` — Render Markdown biên tập cho PLAYBOOK.md, INPUT_GUIDE.md và SOURCES.md
+ * kèm mục lục neo (anchor TOC) và mục Bản quyền & Ghi công MIT (#ban-quyen-va-ghi-cong).
+ */
+import Layout from "@/layouts/Layout.astro";
+import { loadPlaybookDocs } from "@/utils/loadPlaybookData";
+import { renderMarkdownDocument } from "@/utils/markdown";
+
+const rawDocs = loadPlaybookDocs();
+const docs = [
+  {
+    key: "playbook",
+    label: "Playbook kỹ thuật v2",
+    file: "assets/romand/PLAYBOOK.md",
+    rendered: renderMarkdownDocument(rawDocs.playbook),
+  },
+  {
+    key: "input",
+    label: "Hướng dẫn đầu vào D65",
+    file: "assets/romand/INPUT_GUIDE.md",
+    rendered: renderMarkdownDocument(rawDocs.inputGuide),
+  },
+  {
+    key: "sources",
+    label: "Nguồn & Kiểm kê ảnh",
+    file: "assets/romand/anchors/SOURCES.md",
+    rendered: renderMarkdownDocument(rawDocs.sources),
+  },
+];
+---
+
+<Layout
+  title="Tài liệu & Nguồn ảnh · rom&nd Playbook Ngày 1"
+  description="Toàn văn PLAYBOOK.md, INPUT_GUIDE.md và SOURCES.md bản v2 cho rom&nd The Juicy Lasting Tint (Renewed 3,5 g) kèm giấy phép MIT và ghi công."
+>
+  <div class="editorial-shell space-y-8 py-12 md:py-16">
+    <header class="border-border max-w-3xl space-y-3 border-b pb-8">
+      <p class="hairline-label">05 · Hồ sơ kỹ thuật &amp; Kiểm kê nguồn</p>
+      <h1 class="font-display text-foreground text-4xl font-semibold md:text-5xl">
+        Tài liệu Playbook &amp; Nguồn ảnh
+      </h1>
+      <p class="text-muted-foreground text-sm leading-relaxed">
+        Nội dung được kết xuất trực tiếp lúc build từ 3 tệp Markdown gốc trong <code>assets/romand/</code>.
+        Chọn tài liệu bên dưới để chuyển nhanh.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-2" role="tablist" aria-label="Chọn tài liệu Markdown">
+        {
+          docs.map((doc, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-doc-tab={doc.key}
+              aria-selected={idx === 0 ? "true" : "false"}
+              class:list={[
+                "rounded-sm border px-3.5 py-2 text-xs font-medium transition-colors",
+                idx === 0
+                  ? "border-accent bg-accent text-accent-foreground"
+                  : "border-border bg-surface text-foreground hover:border-border-strong",
+              ]}
+            >
+              {doc.label}
+            </button>
+          ))
+        }
+      </div>
+    </header>
+
+    <div class="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
+      <!-- Mục lục neo dính bên trái -->
+      <aside class="lg:sticky lg:top-24 lg:self-start">
+        <p class="hairline-label mb-3">Mục lục trang</p>
+        {
+          docs.map((doc, idx) => (
+            <nav
+              data-doc-toc={doc.key}
+              aria-label={`Mục lục ${doc.label}`}
+              class:list={["space-y-1.5 text-xs", idx !== 0 && "hidden"]}
+            >
+              {doc.rendered.headings.map((h) => (
+                <a
+                  href={`#${h.id}`}
+                  class:list={[
+                    "text-muted-foreground hover:text-accent block leading-snug transition-colors",
+                    h.depth === 3 ? "pl-3 text-[11.5px]" : "font-medium",
+                  ]}
+                >
+                  {h.text}
+                </a>
+              ))}
+              <a
+                href="#ban-quyen-va-ghi-cong"
+                class="text-muted-foreground hover:text-accent border-border mt-3 block border-t pt-2.5 font-medium"
+              >
+                Bản quyền &amp; Ghi công MIT
+              </a>
+            </nav>
+          ))
+        }
+      </aside>
+
+      <!-- Nội dung prose -->
+      <div class="min-w-0 space-y-12">
+        {
+          docs.map((doc, idx) => (
+            <article
+              data-doc-panel={doc.key}
+              class:list={[
+                "border-border bg-surface rounded-sm border p-6 sm:p-9",
+                idx !== 0 && "hidden",
+              ]}
+            >
+              <div class="border-border text-muted-foreground mb-6 flex flex-wrap items-center justify-between gap-2 border-b pb-3 font-mono text-[11px]">
+                <span>{doc.file}</span>
+                {doc.rendered.frontmatter.version && (
+                  <span>version {doc.rendered.frontmatter.version}</span>
+                )}
+              </div>
+              <div class="app-prose" set:html={doc.rendered.html} />
+            </article>
+          ))
+        }
+
+        <!-- Mục bản quyền & ghi công MIT -->
+        <section
+          id="ban-quyen-va-ghi-cong"
+          class="border-border bg-surface scroll-mt-24 space-y-4 rounded-sm border p-6 sm:p-8"
+        >
+          <p class="hairline-label">Minh bạch giấy phép</p>
+          <h2 class="font-display text-foreground text-3xl font-semibold">
+            Bản quyền &amp; Ghi công mã nguồn mở
+          </h2>
+          <ul class="text-muted-foreground list-disc space-y-2 pl-5 text-sm leading-relaxed">
+            <li>
+              <strong class="text-foreground">satnaing/astro-paper (MIT License):</strong>{" "}
+              nền cấu trúc layout, điều hướng có khả năng tiếp cận (skip-link, semantic landmarks),
+              kiểu chữ prose và tiện ích <code>withBase</code>.
+            </li>
+            <li>
+              <strong class="text-foreground">Cytoscape.js &amp; dagre / cytoscape-dagre (MIT License):</strong>{" "}
+              cơ chế dựng và bố cục đồ thị DAG tự động trên trang <code>/workflow/</code>.
+            </li>
+            <li>
+              <strong class="text-foreground">Astro, Tailwind CSS &amp; marked (MIT License):</strong>{" "}
+              công cụ build tĩnh, hệ thống token giao diện và trình kết xuất Markdown.
+            </li>
+            <li>
+              <strong class="text-foreground">Cormorant Garamond &amp; Be Vietnam Pro (SIL OFL 1.1):</strong>{" "}
+              bộ phông chữ tự lưu trữ qua <code>@fontsource</code>, hỗ trợ đầy đủ dấu tiếng Việt.
+            </li>
+            <li>
+              <strong class="text-foreground">Tư liệu hình ảnh rom&amp;nd:</strong>{" "}
+              packshot, swatch, bảng màu và logo thuộc bản quyền{" "}
+              <em>rom&amp;nd / iFamilySC Co., Ltd.</em>, chỉ dùng cho mục đích giáo dục và nghiên cứu nội bộ;
+              không dùng thương mại.
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-doc-tab]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-doc-panel]");
+  const tocs = document.querySelectorAll<HTMLElement>("[data-doc-toc]");
+
+  function activateDoc(key: string) {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.docTab === key;
+      tab.setAttribute("aria-selected", String(active));
+      tab.className = active
+        ? "border-accent bg-accent text-accent-foreground rounded-sm border px-3.5 py-2 text-xs font-medium transition-colors"
+        : "border-border bg-surface text-foreground hover:border-border-strong rounded-sm border px-3.5 py-2 text-xs font-medium transition-colors";
+    });
+    panels.forEach((panel) => {
+      panel.classList.toggle("hidden", panel.dataset.docPanel !== key);
+    });
+    tocs.forEach((toc) => {
+      toc.classList.toggle("hidden", toc.dataset.docToc !== key);
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.dataset.docTab ?? "playbook";
+      activateDoc(key);
+      const url = new URL(window.location.href);
+      url.searchParams.set("doc", key);
+      window.history.replaceState({}, "", url.toString());
+    });
+  });
+
+  const initialDoc = new URLSearchParams(window.location.search).get("doc");
+  if (initialDoc && ["playbook", "input", "sources"].includes(initialDoc)) {
+    activateDoc(initialDoc);
+  }
+</script>

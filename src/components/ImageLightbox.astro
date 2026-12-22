@@ -1,0 +1,79 @@
+---
+/**
+ * Lightbox gốc dùng thẻ <dialog> cho ảnh packshot, swatch và bảng màu độ phân giải cao.
+ */
+---
+
+<dialog
+  id="image-lightbox-dialog"
+  aria-label="Xem ảnh phóng to"
+  class="border-border bg-surface text-foreground m-auto w-[min(920px,94vw)] rounded-md border p-0 shadow-2xl"
+>
+  <div class="border-border flex items-center justify-between gap-4 border-b px-4 py-3">
+    <div class="min-w-0">
+      <p id="lightbox-title" class="truncate text-sm font-semibold"></p>
+      <p id="lightbox-subtitle" class="text-muted-foreground truncate text-xs"></p>
+    </div>
+    <button
+      type="button"
+      id="lightbox-close"
+      class="border-border hover:border-border-strong text-muted-foreground hover:text-foreground shrink-0 rounded-sm border px-2.5 py-1 text-xs font-medium"
+    >
+      Đóng (Esc)
+    </button>
+  </div>
+  <div class="bg-surface-subtle flex max-h-[74vh] items-center justify-center overflow-auto p-4">
+    <img
+      id="lightbox-image"
+      alt=""
+      class="hidden max-h-[68vh] w-auto rounded-sm border border-border bg-surface object-contain"
+    />
+  </div>
+  <div class="border-border text-muted-foreground border-t px-4 py-2.5 text-xs leading-relaxed">
+    <span id="lightbox-note"></span>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("image-lightbox-dialog") as HTMLDialogElement | null;
+  const img = document.getElementById("lightbox-image") as HTMLImageElement | null;
+  const titleEl = document.getElementById("lightbox-title");
+  const subtitleEl = document.getElementById("lightbox-subtitle");
+  const noteEl = document.getElementById("lightbox-note");
+  const closeBtn = document.getElementById("lightbox-close");
+
+  function openLightbox(trigger: HTMLElement) {
+    if (!dialog || !img) return;
+    const src = trigger.dataset.lightboxSrc ?? "";
+    if (!src) return;
+    img.src = src;
+    img.alt = trigger.dataset.lightboxTitle ?? "Ảnh tham chiếu";
+    img.classList.remove("hidden");
+    if (titleEl) titleEl.textContent = trigger.dataset.lightboxTitle ?? "";
+    if (subtitleEl) subtitleEl.textContent = trigger.dataset.lightboxSubtitle ?? "";
+    if (noteEl) noteEl.textContent = trigger.dataset.lightboxNote ?? "";
+    dialog.showModal();
+  }
+
+  dialog?.addEventListener("close", () => {
+    if (!img) return;
+    img.removeAttribute("src");
+    img.classList.add("hidden");
+  });
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement | null;
+    const trigger = target?.closest<HTMLElement>("[data-lightbox-src]");
+    if (trigger) {
+      event.preventDefault();
+      openLightbox(trigger);
+    }
+  });
+
+  closeBtn?.addEventListener("click", () => dialog?.close());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+</script>

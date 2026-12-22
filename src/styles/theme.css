@@ -1,0 +1,45 @@
+/* Hệ thống token thiết kế Beauty Editorial — nền giấy trung tính #FAF8F5 (sáng mặc định, không ám sắc swatch). */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-pass: var(--status-pass);
+  --color-pass-bg: var(--status-pass-bg);
+  --color-warn: var(--status-warn);
+  --color-warn-bg: var(--status-warn-bg);
+  --color-fail: var(--status-fail);
+  --color-fail-bg: var(--status-fail-bg);
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --background: #faf8f5;
+  --surface: #ffffff;
+  --surface-subtle: #f3eee8;
+  --foreground: #1f1d1b;
+  --muted-foreground: #665e57;
+  --border: #e8e2dc;
+  --border-strong: #d3c9bf;
+  --accent: #8c4b52;
+  --accent-hover: #733c42;
+  --accent-soft: #f5ebec;
+  --accent-foreground: #ffffff;
+  --status-pass: #2f6f4e;
+  --status-pass-bg: #edf5f0;
+  --status-warn: #9a6418;
+  --status-warn-bg: #faf2e6;
+  --status-fail: #a63a3a;
+  --status-fail-bg: #f9ecec;
+}

@@ -1,0 +1,237 @@
+---
+/**
+ * Mô phỏng vùng an toàn (Safe-Zone Simulator) theo pixel thực tế trong `sku_truth_pack.json`.
+ */
+import type { ChannelEntry, ShadeEntry } from "@/utils/loadPlaybookData";
+import { withBase } from "@/utils/withBase";
+
+interface Props {
+  channels: ChannelEntry[];
+  shades: ShadeEntry[];
+}
+
+const { channels, shades } = Astro.props;
+
+const shadeOptions = shades.map((s) => ({
+  shade_key: s.shade_key,
+  label: `${s.shade_number_new} ${s.shade_name} (cũ ${s.shade_number_legacy})`,
+  packshot: withBase(s.anchor_packshot_path),
+  swatch: withBase(s.anchor_swatch_path),
+}));
+---
+
+<section id="safe-zone-lab" class="border-border space-y-6 border-t pt-12">
+  <div class="space-y-4">
+    <div class="max-w-3xl">
+      <p class="hairline-label">Công cụ 02 · Safe-Zone Overlay</p>
+      <h2 class="font-display text-foreground mt-1 text-3xl font-semibold">
+        Mô phỏng vùng an toàn theo kênh
+      </h2>
+      <p class="text-muted-foreground mt-1 text-sm leading-relaxed">
+        Kiểm tra trực quan khoảng chừa UI trên ảnh thật{" "}
+        <code>packshot_*.jpg</code> / <code>swatch_*.jpg</code>{" "}
+        theo thông số pixel gốc trong <code>sku_truth_pack.json</code>.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Chọn kênh mô phỏng">
+      {
+        channels.map((ch, idx) => (
+          <button
+            type="button"
+            data-sz-channel={ch.code}
+            aria-pressed={idx === 0 ? "true" : "false"}
+            class:list={[
+              "shrink-0 rounded-sm border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors",
+              idx === 0
+                ? "border-accent bg-accent text-accent-foreground"
+                : "border-border bg-surface text-foreground hover:border-border-strong",
+            ]}
+          >
+            {ch.code} ({ch.aspect_ratio})
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,460px)_1fr]">
+    <!-- Khung ảnh mô phỏng -->
+    <div class="border-border bg-surface-subtle/50 flex flex-col items-center justify-center rounded-sm border p-6">
+      <div
+        id="sz-canvas-frame"
+        class="border-border-strong relative flex w-full max-w-[340px] items-center justify-center overflow-hidden rounded-sm border bg-surface shadow-sm transition-all"
+      >
+        <img
+          id="sz-preview-img"
+          src={shadeOptions[0]?.packshot}
+          alt={shadeOptions[0]?.label}
+          class="h-full w-full object-cover"
+        />
+
+        <!-- Lớp overlay Safe-Zone -->
+        <div id="sz-overlay-layer" class="pointer-events-none absolute inset-0">
+          <div id="sz-zone-top" class="sz-danger-zone absolute items-center justify-center border-b border-fail/60"></div>
+          <div id="sz-zone-bottom" class="sz-danger-zone absolute items-center justify-center border-t border-fail/60"></div>
+          <div id="sz-zone-left" class="sz-danger-zone-soft absolute items-center justify-center border-r border-warn/60"></div>
+          <div id="sz-zone-right" class="sz-danger-zone-soft absolute items-center justify-center border-l border-warn/60"></div>
+          <div id="sz-zone-right-ui" class="sz-ui-stack absolute items-center justify-center border-l border-dashed border-fail"></div>
+          <div id="sz-zone-safe-box" class="absolute border border-dashed border-pass/80"></div>
+          <div
+            id="sz-zone-product-box"
+            class="sz-product-box absolute hidden items-start justify-center border-2 border-dashed border-accent p-1.5"
+          ></div>
+        </div>
+      </div>
+
+      <p class="text-muted-foreground mt-4 text-center text-[11px]">
+        Vùng sọc đỏ: UI hệ thống che khuất · Khung xanh lá đứt nét: vùng đặt chữ &amp; chủ thể an toàn.
+      </p>
+    </div>
+
+    <!-- Bảng điều khiển & thông số kỹ thuật -->
+    <div class="space-y-5">
+      <div class="border-border bg-surface space-y-4 rounded-sm border p-5">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="sz-shade-select" class="hairline-label mb-1.5 block">Chọn màu tham chiếu</label>
+            <select
+              id="sz-shade-select"
+              class="border-border bg-background text-foreground h-9 w-full rounded-sm border px-2.5 text-xs font-medium"
+            >
+              {
+                shadeOptions.map((s) => (
+                  <option value={s.shade_key}>{s.label}</option>
+                ))
+              }
+            </select>
+          </div>
+          <div>
+            <span class="hairline-label mb-1.5 block">Loại ảnh anchor</span>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                data-sz-kind="packshot"
+                aria-pressed="true"
+                class="border-accent bg-accent-soft text-accent rounded-sm border px-2.5 py-1 text-xs font-medium"
+              >
+                Packshot 3,5 g
+              </button>
+              <button
+                type="button"
+                data-sz-kind="swatch"
+                aria-pressed="false"
+                class="border-border bg-surface text-muted-foreground rounded-sm border px-2.5 py-1 text-xs font-medium"
+              >
+                Swatch môi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-border flex flex-wrap gap-5 border-t pt-3 text-xs">
+          <label class="inline-flex cursor-pointer items-center gap-2">
+            <input id="sz-toggle-overlay" type="checkbox" checked class="accent-[#8C4B52]" />
+            <span>Hiện lưới vùng an toàn</span>
+          </label>
+          <label class="inline-flex cursor-pointer items-center gap-2">
+            <input id="sz-toggle-labels" type="checkbox" checked class="accent-[#8C4B52]" />
+            <span>Hiện nhãn pixel</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="border-border bg-surface space-y-3 rounded-sm border p-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 id="sz-meta-title" class="font-display text-foreground text-2xl font-semibold"></h3>
+          <span id="sz-meta-size" class="text-muted-foreground font-mono text-xs tabular-nums"></span>
+        </div>
+
+        <dl class="border-border space-y-2.5 border-t pt-3 text-xs leading-relaxed">
+          <div>
+            <dt class="hairline-label">Khoảng chừa an toàn (pixel gốc)</dt>
+            <dd id="sz-meta-insets" class="text-foreground mt-0.5 font-mono text-[12px] tabular-nums"></dd>
+          </div>
+          <div>
+            <dt class="hairline-label">Hướng dẫn bố cục</dt>
+            <dd id="sz-meta-note" class="text-foreground/90 mt-0.5"></dd>
+          </div>
+          <div>
+            <dt class="hairline-label">Quy tắc nền tảng</dt>
+            <dd id="sz-meta-policy" class="text-muted-foreground mt-0.5"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="border-border bg-surface-subtle text-muted-foreground rounded-sm border p-3.5 text-xs leading-relaxed">
+        Thông số được đọc trực tiếp từ <code>data/romand/sku_truth_pack.json</code> (TikTok{" "}
+        <code>240/660/120</code> + cột phải <code>300px</code>, Meta Reels{" "}
+        <code>270/672/65</code>, Meta Feed lề <code>60px</code>, Shopee Mall lề{" "}
+        <code>64px</code> + khung sản phẩm <code>60–70%</code> diện tích trên nền{" "}
+        <code>#FFFFFF</code>).
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="sz-channels-data" is:inline set:html={JSON.stringify(channels)} />
+  <script type="application/json" id="sz-shades-data" is:inline set:html={JSON.stringify(shadeOptions)} />
+</section>
+
+<style>
+  .sz-danger-zone {
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(166, 58, 58, 0.2),
+      rgba(166, 58, 58, 0.2) 6px,
+      rgba(166, 58, 58, 0.08) 6px,
+      rgba(166, 58, 58, 0.08) 12px
+    );
+  }
+  .sz-danger-zone-soft {
+    background: rgba(154, 100, 24, 0.14);
+  }
+  .sz-ui-stack {
+    background: rgba(166, 58, 58, 0.26);
+  }
+  .sz-danger-zone::after,
+  .sz-danger-zone-soft::after,
+  .sz-ui-stack::after,
+  .sz-product-box::after {
+    content: attr(data-label);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    padding: 2px 5px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1f1d1b;
+    border: 1px solid rgba(31, 29, 27, 0.15);
+    text-align: center;
+    max-width: 92%;
+  }
+  .sz-danger-zone-soft.sz-narrow::after {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 8.5px;
+    padding: 4px 2px;
+    line-height: 1;
+    max-width: none;
+    white-space: nowrap;
+  }
+  .sz-product-box::after {
+    background: rgba(245, 235, 236, 0.95);
+    color: #8c4b52;
+    border-color: rgba(140, 75, 82, 0.35);
+  }
+  .sz-hide-labels .sz-danger-zone::after,
+  .sz-hide-labels .sz-danger-zone-soft::after,
+  .sz-hide-labels .sz-ui-stack::after,
+  .sz-hide-labels .sz-product-box::after {
+    display: none;
+  }
+</style>
+
+<script>
+  import "@/scripts/safe-zone-sim";
+</script>

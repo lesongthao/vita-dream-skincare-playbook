@@ -1,0 +1,111 @@
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/600-italic.css";
+
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+
+@import "tailwindcss";
+@import "./theme.css";
+@import "./typography.css";
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  dialog::backdrop {
+    background: rgba(31, 29, 27, 0.56);
+    backdrop-filter: blur(2px);
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--foreground);
+  }
+}
+
+@utility max-w-editorial {
+  @apply max-w-[1220px];
+}
+
+@utility editorial-shell {
+  @apply max-w-editorial mx-auto w-full px-5 sm:px-8;
+}
+
+@utility font-display {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.18;
+}
+
+@utility hairline-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility active-nav-link {
+  color: var(--accent);
+  position: relative;
+}
+
+.active-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35rem;
+  height: 1.5px;
+  background-color: var(--accent);
+}
+
+/* Tô sáng vi phạm trong Rà tuân thủ (Compliance Linter) */
+.lint-mark-block {
+  background-color: var(--status-fail-bg);
+  color: var(--status-fail);
+  border-bottom: 2px solid var(--status-fail);
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 500;
+}
+
+.lint-mark-warn {
+  background-color: var(--status-warn-bg);
+  color: var(--status-warn);
+  border-bottom: 2px solid var(--status-warn);
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 500;
+}

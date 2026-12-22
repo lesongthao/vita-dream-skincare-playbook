@@ -1,0 +1,175 @@
+---
+/**
+ * Khung giao diện Sơ đồ Workflow tương tác (Cytoscape.js + cytoscape-dagre).
+ */
+import { STAGE_DEFS } from "@/config";
+import type { WorkflowSpec } from "@/utils/loadPlaybookData";
+import { withBase } from "@/utils/withBase";
+
+interface Props {
+  spec: WorkflowSpec;
+}
+
+const { spec } = Astro.props;
+const nodeCount = spec.workflow.graph.nodes.length;
+const edgeCount = spec.workflow.graph.edges.length;
+---
+
+<section class="space-y-4">
+  <!-- Thanh công cụ & lọc theo chặng (2 hàng cân đối dưới xl, 1 hàng trên 1280px+) -->
+  <div class="border-border bg-surface flex flex-col gap-3 rounded-sm border p-3.5 xl:flex-row xl:items-center xl:justify-between">
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lọc theo chặng workflow">
+      <button
+        type="button"
+        data-wf-stage="all"
+        aria-pressed="true"
+        class="border-accent bg-accent-soft text-accent rounded-sm border px-2.5 py-1 text-xs font-medium whitespace-nowrap"
+      >
+        Tất cả ({nodeCount})
+      </button>
+      {
+        STAGE_DEFS.map((stage) => (
+          <button
+            type="button"
+            data-wf-stage={stage.id}
+            aria-pressed="false"
+            class="border-border bg-surface text-muted-foreground hover:text-foreground rounded-sm border px-2.5 py-1 text-xs font-medium whitespace-nowrap"
+          >
+            {stage.shortLabel}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button
+        type="button"
+        data-wf-dir="LR"
+        aria-pressed="true"
+        class="border-accent bg-accent text-accent-foreground rounded-sm border px-2.5 py-1.5 text-xs font-medium"
+      >
+        Ngang (LR)
+      </button>
+      <button
+        type="button"
+        data-wf-dir="TB"
+        aria-pressed="false"
+        class="border-border bg-surface text-foreground hover:border-border-strong rounded-sm border px-2.5 py-1.5 text-xs font-medium"
+      >
+        Dọc (TB)
+      </button>
+      <span class="bg-border mx-1 h-5 w-px" aria-hidden="true"></span>
+      <button
+        type="button"
+        id="wf-zoom-in"
+        aria-label="Phóng to"
+        class="border-border bg-surface hover:border-border-strong h-8 w-8 rounded-sm border text-sm font-medium"
+      >
+        +
+      </button>
+      <button
+        type="button"
+        id="wf-zoom-out"
+        aria-label="Thu nhỏ"
+        class="border-border bg-surface hover:border-border-strong h-8 w-8 rounded-sm border text-sm font-medium"
+      >
+        −
+      </button>
+      <button
+        type="button"
+        id="wf-fit"
+        class="border-border bg-surface hover:border-border-strong rounded-sm border px-2.5 py-1.5 text-xs font-medium"
+      >
+        Vừa khung
+      </button>
+      <button
+        type="button"
+        id="wf-reset"
+        class="border-border bg-surface hover:border-border-strong rounded-sm border px-2.5 py-1.5 text-xs font-medium"
+      >
+        Đặt lại
+      </button>
+    </div>
+  </div>
+
+  <!-- Khung đồ thị + Ngăn chi tiết node -->
+  <div class="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div class="border-border bg-surface relative overflow-hidden rounded-sm border">
+      <div
+        id="workflow-cy"
+        class="h-[580px] w-full bg-[#FAF8F5] lg:h-[660px]"
+        aria-label="Sơ đồ DAG tương tác rom&nd The Juicy Lasting Tint"
+      ></div>
+      <div class="border-border bg-surface/95 text-muted-foreground flex flex-wrap items-center justify-between gap-3 border-t px-4 py-2 text-[11px]">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="bg-pass inline-block h-[2px] w-5"></span>
+            Nhánh <code class="font-mono text-pass">then</code> (đạt cổng)
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="border-fail inline-block h-0 w-5 border-t-2 border-dashed"></span>
+            Nhánh <code class="font-mono text-fail">else</code> (chặn / retry)
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="border-border-strong bg-surface-subtle inline-block h-3 w-4 rounded-[2px] border border-dashed"></span>
+            Nhóm lặp <code class="font-mono">foreach</code>
+          </span>
+        </div>
+        <span class="font-mono tabular-nums">
+          {nodeCount} node · {edgeCount} cạnh · Cuộn chuột phóng to · Chọn chặng để xem rõ
+        </span>
+      </div>
+    </div>
+
+    <aside
+      aria-label="Chi tiết node đang chọn"
+      class="border-border bg-surface max-h-[660px] overflow-y-auto rounded-sm border p-5"
+    >
+      <div id="workflow-inspector">
+        <p class="text-muted-foreground text-sm">
+          Chọn một node trên sơ đồ để xem cấu hình, <code>refs</code>, liên kết và prompt đầy đủ.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Thanh tải JSON gốc và bản v1 đối chiếu -->
+  <div class="border-border bg-surface-subtle flex flex-col gap-3 rounded-sm border p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="text-xs leading-relaxed">
+      <p class="text-foreground font-medium">Tải tệp đặc tả JSON gốc để import vào Vita Dream hoặc đối chiếu v1</p>
+      <p class="text-muted-foreground mt-0.5">
+        Hai tệp <code>sola-lab-*.json</code> được giữ nguyên để phục vụ kiểm thử hồi quy và so sánh kỹ thuật.
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <a
+        href={withBase("assets/romand/romand-tjlt-workflow.json")}
+        download
+        class="bg-accent hover:bg-accent-hover text-accent-foreground rounded-sm px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors"
+      >
+        Tải v2 (romand-tjlt-workflow.json)
+      </a>
+      <a
+        href={withBase("assets/sola-lab-master-dag.json")}
+        download
+        class="border-border bg-surface hover:border-border-strong text-foreground rounded-sm border px-3 py-1.5 text-xs font-medium whitespace-nowrap"
+      >
+        v1 Master (18 node)
+      </a>
+      <a
+        href={withBase("assets/sola-lab-revised-draft.json")}
+        download
+        class="border-border bg-surface hover:border-border-strong text-foreground rounded-sm border px-3 py-1.5 text-xs font-medium whitespace-nowrap"
+      >
+        v1 Revised (23 node)
+      </a>
+    </div>
+  </div>
+
+  <script type="application/json" id="workflow-spec-data" is:inline set:html={JSON.stringify(spec)} />
+  <script type="application/json" id="workflow-stages-data" is:inline set:html={JSON.stringify(STAGE_DEFS)} />
+</section>
+
+<script>
+  import "@/scripts/workflow-viewer";
+</script>

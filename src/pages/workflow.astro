@@ -1,0 +1,46 @@
+---
+/**
+ * Trang `/workflow/` — Sơ đồ DAG tương tác bằng Cytoscape.js + cytoscape-dagre.
+ */
+import Layout from "@/layouts/Layout.astro";
+import WorkflowCanvas from "@/components/WorkflowCanvas.astro";
+import { STAGE_DEFS } from "@/config";
+import { loadWorkflowSpec } from "@/utils/loadPlaybookData";
+
+const spec = loadWorkflowSpec();
+---
+
+<Layout
+  title="Sơ đồ Workflow tương tác · rom&nd Playbook Ngày 1"
+  description="Sơ đồ DAG 26 node / 45 cạnh tự động bố cục bằng Cytoscape.js + cytoscape-dagre cho quy trình rom&nd The Juicy Lasting Tint (Renewed 3,5 g)."
+>
+  <div class="editorial-shell space-y-8 py-12 md:py-16">
+    <header class="max-w-3xl space-y-3">
+      <p class="hairline-label">02 · Kiến trúc 5 chặng Fail-Closed · {spec.kind} v{spec.version}</p>
+      <h1 class="font-display text-foreground text-4xl font-semibold md:text-5xl">
+        Sơ đồ Workflow tương tác
+      </h1>
+      <p class="text-muted-foreground text-sm leading-relaxed md:text-[15px]">
+        {spec.workflow.description}
+      </p>
+    </header>
+
+    <WorkflowCanvas spec={spec} />
+
+    <!-- Tóm tắt 5 chặng -->
+    <section class="border-border grid gap-5 border-t pt-8 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        STAGE_DEFS.map((stage) => (
+          <div class="space-y-1.5">
+            <div class="flex items-baseline gap-2">
+              <span class="text-accent font-mono text-xs font-semibold">{stage.index}</span>
+              <span class="text-muted-foreground font-mono text-[10px]">{stage.nodeIds.length} node</span>
+            </div>
+            <h2 class="text-foreground text-sm font-semibold">{stage.label}</h2>
+            <p class="text-muted-foreground text-xs leading-relaxed">{stage.description}</p>
+          </div>
+        ))
+      }
+    </section>
+  </div>
+</Layout>

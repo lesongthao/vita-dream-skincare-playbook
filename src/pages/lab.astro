@@ -1,0 +1,36 @@
+---
+/**
+ * Trang `/lab/` — Phòng thí nghiệm Rà tuân thủ (Compliance Linter) & Mô phỏng Safe-Zone.
+ */
+import Layout from "@/layouts/Layout.astro";
+import ComplianceLab from "@/components/ComplianceLab.astro";
+import SafeZoneSimulator from "@/components/SafeZoneSimulator.astro";
+import { loadComplianceRules, loadCreativeSlots, loadSkuTruthPack } from "@/utils/loadPlaybookData";
+
+const rulesPayload = loadComplianceRules();
+const slotsPayload = loadCreativeSlots();
+const sku = loadSkuTruthPack();
+---
+
+<Layout
+  title="Rà tuân thủ & Safe-Zone Lab · rom&nd Playbook Ngày 1"
+  description="Kiểm thử câu chữ theo 16 rule compliance_rules.json (Luật QC 75/2025/QH15, NĐ 38/2021, TT 06/2011) và mô phỏng vùng an toàn trên ảnh thật 4 kênh."
+>
+  <div class="editorial-shell space-y-12 py-12 md:py-16">
+    <header class="border-border max-w-3xl space-y-3 border-b pb-8">
+      <p class="hairline-label">03 · Pre-Gen Lab &amp; Safe-Zone Simulator</p>
+      <h1 class="font-display text-foreground text-4xl font-semibold md:text-5xl">
+        Rà tuân thủ &amp; kiểm tra vùng an toàn
+      </h1>
+      <p class="text-muted-foreground text-sm leading-relaxed md:text-[15px]">
+        Hai công cụ chạy hoàn toàn cục bộ trên trình duyệt trước khi đưa kịch bản hoặc ảnh
+        lên Vita Dream — phát hiện sớm từ khóa cấm theo pháp luật Việt Nam và kiểm tra khung
+        hiển thị trên TikTok Shop, Meta Reels, Meta Feed và Shopee Mall.
+      </p>
+    </header>
+
+    <ComplianceLab rulesPayload={rulesPayload} voScripts={slotsPayload.vo_scripts} />
+
+    <SafeZoneSimulator channels={sku.channels} shades={sku.shades} />
+  </div>
+</Layout>

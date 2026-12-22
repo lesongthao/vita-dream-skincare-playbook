@@ -1,0 +1,281 @@
+---
+/**
+ * Trang `/shades/` — Lookbook 3 màu trọng tâm & SKU Truth Pack.
+ */
+import Layout from "@/layouts/Layout.astro";
+import StatusPill from "@/components/StatusPill.astro";
+import { formatVnd, loadAnchorsManifest, loadSkuTruthPack } from "@/utils/loadPlaybookData";
+import { withBase } from "@/utils/withBase";
+
+const sku = loadSkuTruthPack();
+const manifest = loadAnchorsManifest();
+
+const shaByFile = new Map(manifest.map((item) => [item.file, item]));
+function getFileMeta(relPath: string) {
+  const name = relPath.split("/").pop() ?? relPath;
+  return shaByFile.get(name);
+}
+---
+
+<Layout
+  title="Bảng màu & SKU Truth Pack · rom&nd Playbook Ngày 1"
+  description="Lookbook đối chiếu 3 màu Nucadamia #02 (cũ #23), Bare Grape #03 (cũ #25) và Eat Dotori #13 bản Renewed 3,5 g kèm ảnh Legacy, GS1 barcode và bảng màu Hàn gốc."
+>
+  <div class="editorial-shell space-y-14 py-12 md:py-16">
+    <header class="border-border max-w-3xl space-y-4 border-b pb-8">
+      <p class="hairline-label">01 · SKU Truth Pack · {sku.sku_version}</p>
+      <h1 class="font-display text-foreground text-4xl font-semibold md:text-5xl">
+        Bảng màu trọng tâm &amp; ảnh đối chiếu chuẩn
+      </h1>
+      <p class="text-muted-foreground text-sm leading-relaxed md:text-[15px]">
+        Mọi giá trị <code class="font-mono">HEX</code> và{" "}
+        <code class="font-mono">CIE L*a*b*</code>{" "}
+        dưới đây hiện mang cờ{" "}
+        <strong class="text-warn font-medium">UNVERIFIED_ESTIMATE</strong>{" "}
+        (ước lượng kỹ thuật từ nguồn thương mại điện tử, chưa đo máy quang phổ dưới ánh sáng D65
+        kèm ColorChecker). Nhấn vào bất kỳ ảnh nào để xem phóng to ở độ phân giải gốc.
+      </p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        {
+          sku.shades.map((s) => (
+            <a
+              href={`#${s.shade_key}`}
+              class="border-border bg-surface hover:border-accent inline-flex items-center gap-2 rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              <span
+                class="border-foreground/15 h-3 w-3 rounded-full border"
+                style={`background-color: ${s.hex_ref}`}
+              ></span>
+              <span>{s.shade_number_new} {s.shade_name}</span>
+            </a>
+          ))
+        }
+        <a
+          href="#bang-mau-han"
+          class="border-border bg-surface hover:border-accent inline-flex items-center rounded-sm border px-3 py-1.5 text-xs font-medium"
+        >
+          Bảng màu Hàn gốc
+        </a>
+      </div>
+    </header>
+
+    <!-- 3 dải lookbook cho từng màu -->
+    <div class="space-y-16">
+      {
+        sku.shades.map((shade) => {
+          const packMeta = getFileMeta(shade.anchor_packshot_path);
+          const swatchMeta = getFileMeta(shade.anchor_swatch_path);
+          const legacyMeta = getFileMeta(shade.legacy_packshot_path);
+          return (
+            <article id={shade.shade_key} class="border-border scroll-mt-24 space-y-6 border-b pb-14 last:border-b-0">
+              <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="font-mono text-sm font-semibold text-accent">{shade.shade_number_new}</span>
+                    <span class="text-muted-foreground text-xs">
+                      {shade.shade_number_new === shade.shade_number_legacy
+                        ? `(giữ nguyên số ${shade.shade_number_legacy})`
+                        : `(mã cũ Legacy: ${shade.shade_number_legacy})`}
+                    </span>
+                    <StatusPill tone="neutral" label={shade.undertone} />
+                    <StatusPill tone="warn" label={shade.color_ref_status} mono />
+                  </div>
+                  <h2 class="font-display text-foreground text-3xl font-semibold md:text-4xl">
+                    {shade.shade_name}
+                  </h2>
+                  <p class="text-muted-foreground max-w-2xl text-sm leading-relaxed">
+                    {shade.color_description_vi}
+                  </p>
+                </div>
+
+                <div class="text-xs md:text-right">
+                  <div class="hairline-label">GS1 Barcode (3,5 g)</div>
+                  <div class="text-foreground mt-0.5 font-mono text-sm font-semibold tabular-nums">
+                    {shade.gs1_barcode}
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3 ảnh: Packshot Renewed | Swatch studio | Legacy đối chiếu -->
+              <div class="grid gap-4 md:grid-cols-3">
+                <figure class="border-border bg-surface overflow-hidden rounded-sm border">
+                  <button
+                    type="button"
+                    data-lightbox-src={withBase(shade.anchor_packshot_path)}
+                    data-lightbox-title={`${shade.shade_number_new} ${shade.shade_name} — Packshot Renewed 3,5 g`}
+                    data-lightbox-subtitle={`GS1 ${shade.gs1_barcode} · ${packMeta?.width ?? 1000}×${packMeta?.height ?? 1000} px`}
+                    data-lightbox-note={packMeta?.notes ?? ""}
+                    class="block w-full bg-white"
+                  >
+                    <img
+                      src={withBase(shade.anchor_packshot_path)}
+                      alt={`Packshot Renewed 3,5 g màu ${shade.shade_number_new} ${shade.shade_name}`}
+                      width={packMeta?.width ?? 1000}
+                      height={packMeta?.height ?? 1000}
+                      class="aspect-square w-full object-contain p-3"
+                    />
+                  </button>
+                  <figcaption class="border-border text-muted-foreground border-t px-3.5 py-2 text-[11px]">
+                    <span class="text-foreground font-medium">Packshot Renewed 3,5 g</span> · {packMeta?.width}×{packMeta?.height}
+                  </figcaption>
+                </figure>
+
+                <figure class="border-border bg-surface overflow-hidden rounded-sm border">
+                  <button
+                    type="button"
+                    data-lightbox-src={withBase(shade.anchor_swatch_path)}
+                    data-lightbox-title={`${shade.shade_number_new} ${shade.shade_name} — Swatch môi studio`}
+                    data-lightbox-subtitle={`${swatchMeta?.width ?? 1500}×${swatchMeta?.height ?? 1500} px · W Cosmetics AU`}
+                    data-lightbox-note={swatchMeta?.notes ?? ""}
+                    class="block w-full bg-white"
+                  >
+                    <img
+                      src={withBase(shade.anchor_swatch_path)}
+                      alt={`Swatch môi studio màu ${shade.shade_number_new} ${shade.shade_name}`}
+                      width={swatchMeta?.width ?? 1500}
+                      height={swatchMeta?.height ?? 1500}
+                      class="aspect-square w-full object-cover"
+                    />
+                  </button>
+                  <figcaption class="border-border text-muted-foreground border-t px-3.5 py-2 text-[11px]">
+                    <span class="text-foreground font-medium">Swatch môi studio</span> · {swatchMeta?.width}×{swatchMeta?.height}
+                  </figcaption>
+                </figure>
+
+                <figure class="border-border-strong bg-surface overflow-hidden rounded-sm border">
+                  <button
+                    type="button"
+                    data-lightbox-src={withBase(shade.legacy_packshot_path)}
+                    data-lightbox-title={`Legacy 5,5 g — ${shade.shade_number_legacy} ${shade.shade_name} (đối chiếu)`}
+                    data-lightbox-subtitle={`${legacyMeta?.width ?? 800}×${legacyMeta?.height ?? 800} px · BONIIK AU`}
+                    data-lightbox-note={legacyMeta?.notes ?? ""}
+                    class="block w-full bg-white"
+                  >
+                    <img
+                      src={withBase(shade.legacy_packshot_path)}
+                      alt={`Packshot cũ Legacy 5,5 g màu ${shade.shade_number_legacy} ${shade.shade_name}`}
+                      width={legacyMeta?.width ?? 800}
+                      height={legacyMeta?.height ?? 800}
+                      class="aspect-square w-full object-contain p-3 opacity-90"
+                    />
+                  </button>
+                  <figcaption class="border-border bg-surface-subtle text-muted-foreground border-t px-3.5 py-2 text-[11px]">
+                    <span class="text-warn font-medium">Legacy 5,5 g ({shade.shade_number_legacy})</span> · Chỉ đối chiếu
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Dữ liệu màu ước lượng & khoảng giá VN -->
+              <div class="grid gap-4 md:grid-cols-[1.2fr_1fr]">
+                <div class="border-border bg-surface flex flex-col gap-4 rounded-sm border p-4 sm:flex-row sm:items-center">
+                  <div
+                    class="border-foreground/15 h-16 w-16 shrink-0 rounded-sm border"
+                    style={`background-color: ${shade.hex_ref}`}
+                    title={`Chip ước lượng ${shade.hex_ref} (${shade.color_ref_status})`}
+                  ></div>
+                  <div class="min-w-0 space-y-1 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono font-semibold text-foreground">{shade.hex_ref}</span>
+                      <span class="text-muted-foreground font-mono tabular-nums">
+                        L* {shade.lab_ref.L} · a* {shade.lab_ref.a} · b* {shade.lab_ref.b} ({shade.lab_ref.illuminant}, {shade.lab_ref.observer})
+                      </span>
+                    </div>
+                    <p class="text-muted-foreground leading-relaxed">{shade.color_ref_note}</p>
+                  </div>
+                </div>
+
+                <div class="border-border bg-surface rounded-sm border p-4 text-xs leading-relaxed tabular-nums">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="hairline-label">Khoảng giá tham khảo VN</span>
+                    <StatusPill tone="pending" label={shade.price_vnd_range.status} mono />
+                  </div>
+                  <div class="mt-2 grid grid-cols-3 gap-2">
+                    <div>
+                      <div class="text-muted-foreground text-[10px]">Niêm yết</div>
+                      <div class="font-medium text-foreground">
+                        {formatVnd(shade.price_vnd_range.list_price_min)}–{formatVnd(shade.price_vnd_range.list_price_max)}
+                      </div>
+                    </div>
+                    <div>
+                      <div class="text-muted-foreground text-[10px]">Bán lẻ</div>
+                      <div class="font-medium text-foreground">
+                        {formatVnd(shade.price_vnd_range.retail_min)}–{formatVnd(shade.price_vnd_range.retail_max)}
+                      </div>
+                    </div>
+                    <div>
+                      <div class="text-muted-foreground text-[10px]">Promo Mall</div>
+                      <div class="font-medium text-foreground">
+                        {formatVnd(shade.price_vnd_range.promo_min)}–{formatVnd(shade.price_vnd_range.promo_max)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-muted-foreground text-xs leading-relaxed">
+                <strong class="text-foreground font-medium">Xác minh mã số:</strong> {shade.shade_number_note}
+              </p>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <!-- Bảng màu Hàn gốc -->
+    <section id="bang-mau-han" class="border-border grid scroll-mt-24 gap-8 border-t pt-12 md:grid-cols-[minmax(0,440px)_1fr]">
+      <figure class="border-border bg-surface overflow-hidden rounded-sm border">
+        <button
+          type="button"
+          data-lightbox-src={withBase(sku.chart_path)}
+          data-lightbox-title="COLOR CHART tiếng Hàn — rom&nd The Juicy Lasting Tint 3,5 g"
+          data-lightbox-subtitle="800 × 800 px · Lila Beauty AU (Shopify CDN)"
+          data-lightbox-note="Xác nhận trực quan 02 누카다미아 BEST, 03 베어 그레이프 BEST và 13 잇 도토리. Lưu ý hàng dưới cùng dưới 10–19 bị cắt một phần mép dưới trong ảnh gốc."
+          class="block w-full bg-white"
+        >
+          <img
+            src={withBase(sku.chart_path)}
+            alt="Bảng màu tiếng Hàn chính thức dòng rom&nd The Juicy Lasting Tint 3,5 g"
+            width="800"
+            height="800"
+            class="aspect-square w-full object-contain"
+          />
+        </button>
+        <figcaption class="border-border text-muted-foreground border-t px-3.5 py-2 text-[11px]">
+          Nhấn để phóng to kiểm tra chữ Hàn <code class="font-mono">02 / 03 / 13</code>
+        </figcaption>
+      </figure>
+
+      <div class="space-y-6">
+        <div class="space-y-2">
+          <p class="hairline-label">Đối chiếu nguồn Hàn Quốc</p>
+          <h2 class="font-display text-foreground text-3xl font-semibold">
+            Bảng màu gốc &amp; 3 nhóm tông da Việt Nam
+          </h2>
+          <p class="text-muted-foreground text-sm leading-relaxed">
+            Bảng màu xác nhận trực quan <strong>02 누카다미아 BEST</strong> (Nucadamia),{" "}
+            <strong>03 베어 그레이프 BEST</strong> (Bare Grape) và{" "}
+            <strong>13 잇 도토리</strong>{" "}
+            (Eat Dotori) thuộc dòng <em>The Juicy Lasting Tint 3,5 g (2025 Renewal)</em>.
+          </p>
+        </div>
+
+        <div class="divide-border border-border bg-surface divide-y rounded-sm border">
+          {
+            sku.skin_tones.map((tone) => (
+              <div class="space-y-1 p-4 text-xs leading-relaxed">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-foreground font-semibold">{tone.label}</span>
+                  <code class="bg-surface-subtle text-muted-foreground rounded px-1.5 py-0.5 font-mono text-[10px]">
+                    {tone.code}
+                  </code>
+                </div>
+                <p class="text-foreground/85">{tone.undertone_notes}</p>
+                <p class="text-muted-foreground">Ánh sáng: {tone.lighting_note}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
