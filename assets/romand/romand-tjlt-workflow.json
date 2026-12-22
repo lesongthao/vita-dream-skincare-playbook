@@ -149,8 +149,7 @@
           "type": "agent",
           "label": "Sửa copy & VO (tối đa 2 lần)",
           "config": {
-            "maxRetries": 2,
-            "prompt": "Nhánh else của cổng tiền kiểm @[Cổng Pre-Gen Compliance Gate]. Đọc danh sách rule_id vi phạm và viết lại copy/VO theo rewrite_guidance trong compliance_rules.json. Giới hạn retry <= 2 lượt tự động; nếu vẫn còn lỗi BLOCK sau lượt 2 thì dừng quy trình và gắn cờ ESCALATE_LEGAL cho nhân sự pháp chế duyệt tay (không tự động chuyển sang khâu sinh ảnh/video/speech)."
+            "prompt": "Nhánh else của cổng tiền kiểm Pre-Gen. Đọc danh sách rule_id vi phạm và viết lại copy/VO theo rewrite_guidance trong compliance_rules.json. Giới hạn tối đa 2 lượt tự sửa (max_auto_retries=2); nếu vẫn còn lỗi BLOCK sau lượt 2 thì dừng quy trình và gắn cờ ESCALATE_LEGAL cho nhân sự pháp chế duyệt tay (không tự động chuyển sang khâu sinh ảnh/video/speech)."
           },
           "position": {
             "x": 1240,
@@ -378,18 +377,13 @@
               {
                 "ref": "step:image-swatch-4x5",
                 "role": "Reference",
-                "caption": "Khung khóa nhân vật/bối cảnh SWATCH"
-              },
-              {
-                "ref": "step:media-swatch",
-                "role": "Reference",
-                "caption": "Swatch thật tham chiếu sắc độ"
+                "caption": "Khung hình đầu SWATCH 4:5 đã khóa màu"
               }
             ],
             "count": 1,
             "aspectRatio": "9:16",
             "durationSeconds": 4,
-            "prompt": "Video dọc 9:16 thời lượng 4s (1080x1920): chuyển động chậm cận cảnh vệt swatch tint bóng dưới ánh sáng D65 trung tính, bám sát bố cục @[SWATCH · 3 tông da · 4:5](step:image-swatch-4x5) và đúng tông màu từ @[Anchor 02 · Swatch thật 3 tông da](step:media-swatch). Không làm phồng môi hay lệch sắc nền."
+            "prompt": "Video dọc 9:16 thời lượng 4s (1080x1920): chuyển động chậm cận cảnh vệt swatch tint bóng dưới ánh sáng D65 trung tính, bám sát khung hình đầu @[SWATCH · 3 tông da · 4:5](step:image-swatch-4x5). Không làm phồng môi hay lệch sắc nền."
           },
           "position": {
             "x": 2120,
@@ -405,18 +399,13 @@
               {
                 "ref": "step:image-texture-1x1",
                 "role": "Reference",
-                "caption": "Khung khóa macro chất son"
-              },
-              {
-                "ref": "step:media-packshot",
-                "role": "Reference",
-                "caption": "Packshot thật bản Renewed 3,5 g"
+                "caption": "Khung hình đầu TEXTURE 1:1 đã khóa vỏ 3,5 g"
               }
             ],
             "count": 1,
             "aspectRatio": "9:16",
             "durationSeconds": 4,
-            "prompt": "Video dọc 9:16 thời lượng 4s (1080x1920): xoay nhẹ 30 độ quanh thân trụ vỏ ngoài trong suốt bóng 2 lớp + nắp trong bóng cùng tông màu (logo rom&nd viền mảnh khắc quanh nắp, chữ dọc THE JUICY LASTING TINT) bản 3,5 g dưới dải phản sáng trắng trung tính D65, tham chiếu @[TEXTURE · Cận cảnh chất son · 1:1](step:image-texture-1x1) và giữ nguyên chữ rom&nd từ @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot)."
+            "prompt": "Video dọc 9:16 thời lượng 4s (1080x1920): xoay nhẹ 30 độ quanh thân trụ vỏ ngoài trong suốt bóng 2 lớp + nắp trong bóng cùng tông màu (logo rom&nd viền mảnh khắc quanh nắp, chữ dọc THE JUICY LASTING TINT) bản 3,5 g dưới dải phản sáng trắng trung tính D65, bám sát khung hình đầu @[TEXTURE · Cận cảnh chất son · 1:1](step:image-texture-1x1)."
           },
           "position": {
             "x": 2120,
@@ -480,8 +469,7 @@
           "type": "agent",
           "label": "HITL & Circuit Breaker (max_auto_retries=2)",
           "config": {
-            "max_auto_retries": 2,
-            "prompt": "Nhánh else của @[Cổng QC Gate (Pass / HITL)]. Áp dụng Circuit Breaker max_auto_retries=2: nếu retry_count < 2, xuất khuyến nghị chỉnh LUT cân bằng trắng D65 / siết mask khóa thỏi son gốc để chạy lại cục bộ; nếu chạm ngưỡng 2 lần mà vẫn Delta E00 > 2,5 hoặc lỗi OCR/Safe-Zone, ngắt mạch tự động và chuyển hàng đợi duyệt tay Human-in-the-loop."
+            "prompt": "Nhánh else của cổng hậu kiểm QC. Áp dụng Circuit Breaker max_auto_retries=2: nếu retry_count < 2, xuất khuyến nghị chỉnh LUT cân bằng trắng D65 / siết mask khóa thỏi son gốc để chạy lại cục bộ; nếu chạm ngưỡng 2 lần mà vẫn Delta E00 > 2,5 hoặc lỗi OCR/Safe-Zone, ngắt mạch tự động và chuyển hàng đợi duyệt tay Human-in-the-loop."
           },
           "position": {
             "x": 2980,
@@ -538,51 +526,51 @@
         },
         {
           "id": "edge-4",
-          "port": "else",
           "source": "if-pregen-pass",
-          "target": "agent-copy-rework"
+          "target": "agent-copy-rework",
+          "port": "else"
         },
         {
           "id": "edge-5",
-          "port": "then",
           "source": "if-pregen-pass",
-          "target": "image-swatch-4x5"
+          "target": "image-swatch-4x5",
+          "port": "then"
         },
         {
           "id": "edge-6",
-          "port": "then",
           "source": "if-pregen-pass",
-          "target": "image-texture-1x1"
+          "target": "image-texture-1x1",
+          "port": "then"
         },
         {
           "id": "edge-7",
-          "port": "then",
           "source": "if-pregen-pass",
-          "target": "image-routine-4x5"
+          "target": "image-routine-4x5",
+          "port": "then"
         },
         {
           "id": "edge-8",
-          "port": "then",
           "source": "if-pregen-pass",
-          "target": "foreach-shopee-cover"
+          "target": "foreach-shopee-cover",
+          "port": "then"
         },
         {
           "id": "edge-9",
-          "port": "then",
           "source": "if-pregen-pass",
-          "target": "foreach-vertical-safezone"
+          "target": "foreach-vertical-safezone",
+          "port": "then"
         },
         {
           "id": "edge-10",
-          "port": "then",
           "source": "if-pregen-pass",
-          "target": "speech-vo"
+          "target": "speech-vo",
+          "port": "then"
         },
         {
           "id": "edge-11",
-          "port": "then",
           "source": "if-pregen-pass",
-          "target": "music-bgm"
+          "target": "music-bgm",
+          "port": "then"
         },
         {
           "id": "edge-12",
@@ -621,138 +609,93 @@
         },
         {
           "id": "edge-19",
-          "source": "media-packshot",
-          "target": "image-shopee-1x1"
+          "source": "image-swatch-4x5",
+          "target": "foreach-vertical-safezone"
         },
         {
           "id": "edge-20",
-          "source": "image-swatch-4x5",
+          "source": "image-texture-1x1",
           "target": "foreach-vertical-safezone"
         },
         {
           "id": "edge-21",
-          "source": "image-texture-1x1",
+          "source": "image-routine-4x5",
           "target": "foreach-vertical-safezone"
         },
         {
           "id": "edge-22",
-          "source": "image-routine-4x5",
+          "source": "media-logo-safezone",
           "target": "foreach-vertical-safezone"
         },
         {
           "id": "edge-23",
-          "source": "media-logo-safezone",
-          "target": "foreach-vertical-safezone"
+          "source": "image-swatch-4x5",
+          "target": "video-swatch-4s"
         },
         {
           "id": "edge-24",
-          "source": "image-swatch-4x5",
-          "target": "image-sz-swatch-9x16"
+          "source": "image-texture-1x1",
+          "target": "video-texture-4s"
         },
         {
           "id": "edge-25",
-          "source": "media-logo-safezone",
-          "target": "image-sz-swatch-9x16"
-        },
-        {
-          "id": "edge-26",
-          "source": "image-texture-1x1",
-          "target": "image-sz-texture-9x16"
-        },
-        {
-          "id": "edge-27",
-          "source": "media-logo-safezone",
-          "target": "image-sz-texture-9x16"
-        },
-        {
-          "id": "edge-28",
-          "source": "image-routine-4x5",
-          "target": "image-sz-routine-9x16"
-        },
-        {
-          "id": "edge-29",
-          "source": "media-logo-safezone",
-          "target": "image-sz-routine-9x16"
-        },
-        {
-          "id": "edge-30",
-          "source": "image-swatch-4x5",
-          "target": "video-swatch-4s"
-        },
-        {
-          "id": "edge-31",
-          "source": "media-swatch",
-          "target": "video-swatch-4s"
-        },
-        {
-          "id": "edge-32",
-          "source": "image-texture-1x1",
-          "target": "video-texture-4s"
-        },
-        {
-          "id": "edge-33",
-          "source": "media-packshot",
-          "target": "video-texture-4s"
-        },
-        {
-          "id": "edge-34",
           "source": "foreach-shopee-cover",
           "target": "agent-qc-gate"
         },
         {
-          "id": "edge-35",
+          "id": "edge-26",
           "source": "foreach-vertical-safezone",
           "target": "agent-qc-gate"
         },
         {
-          "id": "edge-36",
+          "id": "edge-27",
           "source": "video-swatch-4s",
           "target": "agent-qc-gate"
         },
         {
-          "id": "edge-37",
+          "id": "edge-28",
           "source": "video-texture-4s",
           "target": "agent-qc-gate"
         },
         {
-          "id": "edge-38",
+          "id": "edge-29",
           "source": "speech-vo",
           "target": "agent-qc-gate"
         },
         {
-          "id": "edge-39",
+          "id": "edge-30",
           "source": "music-bgm",
           "target": "agent-qc-gate"
         },
         {
-          "id": "edge-40",
+          "id": "edge-31",
           "source": "media-packshot",
           "target": "agent-qc-gate"
         },
         {
-          "id": "edge-41",
+          "id": "edge-32",
           "source": "media-logo-safezone",
           "target": "agent-qc-gate"
         },
         {
-          "id": "edge-42",
+          "id": "edge-33",
           "source": "agent-qc-gate",
           "target": "if-qc-pass"
         },
         {
-          "id": "edge-43",
-          "port": "else",
+          "id": "edge-34",
           "source": "if-qc-pass",
-          "target": "agent-hitl"
+          "target": "agent-hitl",
+          "port": "else"
         },
         {
-          "id": "edge-44",
-          "port": "then",
+          "id": "edge-35",
           "source": "if-qc-pass",
-          "target": "agent-handover"
+          "target": "agent-handover",
+          "port": "then"
         },
         {
-          "id": "edge-45",
+          "id": "edge-36",
           "source": "agent-handover",
           "target": "text-manifest-csv"
         }

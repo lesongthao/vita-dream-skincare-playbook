@@ -14,7 +14,7 @@ def _error_pairs(report: dict[str, object]) -> set[tuple[str, str]]:
 
 
 def test_romand_v2_workflow_passes_clean(playbook_root: Path) -> None:
-    """Workflow rom&nd v2 phải PASS tuyệt đối: 0 error, 0 warning, 26 node, 45 edge."""
+    """Workflow rom&nd v2 phải PASS tuyệt đối: 0 error, 0 warning, 26 node, 36 edge (sau khi chuẩn hóa luật Vita Dream)."""
     wf_path = playbook_root / "assets" / "romand" / "romand-tjlt-workflow.json"
     report = validate_workflow_file(wf_path)
     stats = report["stats"]
@@ -22,7 +22,7 @@ def test_romand_v2_workflow_passes_clean(playbook_root: Path) -> None:
     assert report["status"] == "PASS"
     assert report["version_kind"] == "pam.workflow.v1"
     assert stats["node_count"] == 26
-    assert stats["edge_count"] == 45
+    assert stats["edge_count"] == 36
     assert stats["if_count"] == 2
     assert stats["foreach_count"] == 2
     assert stats["error_count"] == 0
