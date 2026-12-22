@@ -48,31 +48,31 @@ Kiểm toán toàn bộ hook_text, primary_copy, cta_text và kịch bản VO tr
 - type=`agent`
 
 ```text
-Nhánh else của cổng tiền kiểm @[Cổng Pre-Gen Compliance Gate](step:if-pregen-pass). Đọc danh sách rule_id vi phạm và viết lại copy/VO theo rewrite_guidance trong compliance_rules.json. Giới hạn retry <= 2 lượt tự động; nếu vẫn còn lỗi BLOCK sau lượt 2 thì dừng quy trình và gắn cờ ESCALATE_LEGAL cho nhân sự pháp chế duyệt tay (không tự động chuyển sang khâu sinh ảnh/video/speech).
+Nhánh else của cổng tiền kiểm @[Cổng Pre-Gen Compliance Gate]. Đọc danh sách rule_id vi phạm và viết lại copy/VO theo rewrite_guidance trong compliance_rules.json. Giới hạn retry <= 2 lượt tự động; nếu vẫn còn lỗi BLOCK sau lượt 2 thì dừng quy trình và gắn cờ ESCALATE_LEGAL cho nhân sự pháp chế duyệt tay (không tự động chuyển sang khâu sinh ảnh/video/speech).
 ```
 
 ### 9. `image-swatch-4x5` — SWATCH · 3 tông da · 4:5
 - type=`image`, ratio=`4:5`
-- refs: `step:if-pregen-pass`, `step:media-packshot`, `step:media-swatch`
+- refs: `step:media-packshot`, `step:media-swatch`
 
 ```text
-Tạo bố cục ảnh 4:5 cho Meta Feed (1080x1350) góc SWATCH sau khi đạt @[Cổng Pre-Gen Compliance Gate](step:if-pregen-pass). Khóa nguyên pixel thỏi son vỏ ngoài trong suốt bóng 2 lớp + nắp trong bóng cùng tông màu, logo rom&nd viền mảnh khắc quanh nắp, chữ dọc THE JUICY LASTING TINT bản 3,5 g từ @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot) và sắc son từ @[Anchor 02 · Swatch thật 3 tông da](step:media-swatch). Nền studio trung tính D65, không ám vàng/xanh, chừa lề 60 px cho chữ và disclaimer.
+Tạo bố cục ảnh 4:5 cho Meta Feed (1080x1350) góc SWATCH sau khi đạt @[Cổng Pre-Gen Compliance Gate]. Khóa nguyên pixel thỏi son vỏ ngoài trong suốt bóng 2 lớp + nắp trong bóng cùng tông màu, logo rom&nd viền mảnh khắc quanh nắp, chữ dọc THE JUICY LASTING TINT bản 3,5 g từ @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot) và sắc son từ @[Anchor 02 · Swatch thật 3 tông da](step:media-swatch). Nền studio trung tính D65, không ám vàng/xanh, chừa lề 60 px cho chữ và disclaimer.
 ```
 
 ### 10. `image-texture-1x1` — TEXTURE · Cận cảnh chất son · 1:1
 - type=`image`, ratio=`1:1`
-- refs: `step:if-pregen-pass`, `step:media-packshot`, `step:media-swatch`
+- refs: `step:media-packshot`, `step:media-swatch`
 
 ```text
-Tạo ảnh macro 1:1 (1080x1080) góc TEXTURE sau khi đạt @[Cổng Pre-Gen Compliance Gate](step:if-pregen-pass). Đặt thân son 3,5 g nguyên gốc từ @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot) cạnh vệt chất son bóng trong từ @[Anchor 02 · Swatch thật 3 tông da](step:media-swatch). Ánh sáng D65 trung tính, giữ đúng chữ 'rom&nd' và không biến dạng hình học thân son.
+Tạo ảnh macro 1:1 (1080x1080) góc TEXTURE sau khi đạt @[Cổng Pre-Gen Compliance Gate]. Đặt thân son 3,5 g nguyên gốc từ @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot) cạnh vệt chất son bóng trong từ @[Anchor 02 · Swatch thật 3 tông da](step:media-swatch). Ánh sáng D65 trung tính, giữ đúng chữ 'rom&nd' và không biến dạng hình học thân son.
 ```
 
 ### 11. `image-routine-4x5` — ROUTINE · Ứng dụng đi làm · 4:5
 - type=`image`, ratio=`4:5`
-- refs: `step:if-pregen-pass`, `step:media-packshot`, `step:media-swatch`
+- refs: `step:media-packshot`, `step:media-swatch`
 
 ```text
-Tạo ảnh 4:5 cho Meta Feed (1080x1350) góc ROUTINE sau khi đạt @[Cổng Pre-Gen Compliance Gate](step:if-pregen-pass). Bối cảnh bàn trang điểm ánh sáng ban ngày trung tính, giữ nguyên sản phẩm 3,5 g từ @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot) và màu son thực tế từ @[Anchor 02 · Swatch thật 3 tông da](step:media-swatch). Không chèn hiệu ứng Before/After.
+Tạo ảnh 4:5 cho Meta Feed (1080x1350) góc ROUTINE sau khi đạt @[Cổng Pre-Gen Compliance Gate]. Bối cảnh bàn trang điểm ánh sáng ban ngày trung tính, giữ nguyên sản phẩm 3,5 g từ @[Anchor 01 · Packshot Renewed 3,5 g](step:media-packshot) và màu son thực tế từ @[Anchor 02 · Swatch thật 3 tông da](step:media-swatch). Không chèn hiệu ứng Before/After.
 ```
 
 ### 12. `foreach-shopee-cover` — Lặp ảnh bìa Shopee Mall 1:1
@@ -133,15 +133,14 @@ Video dọc 9:16 thời lượng 4s (1080x1920): xoay nhẹ 30 độ quanh thân
 - type=`speech`
 
 ```text
-Nội dung quảng cáo có sử dụng bối cảnh hỗ trợ AI. Phiên bản Renewed 3,5 g của rom&nd The Juicy Lasting Tint có vỏ bóng trong suốt hai lớp, gồm ba sắc tiêu biểu: #02 Nucadamia đỏ nâu nude trung tính ấm, #03 Bare Grape hồng nho lạnh và #13 Eat Dotori đỏ nâu gạch ấm. Màu sắc hiển thị phụ thuộc ánh sáng, màn hình và sắc tố môi nền. @[Cổng Pre-Gen Compliance Gate](step:if-pregen-pass)
+Nội dung quảng cáo có sử dụng bối cảnh hỗ trợ AI. Phiên bản Renewed 3,5 g của rom&nd The Juicy Lasting Tint có vỏ bóng trong suốt hai lớp, gồm ba sắc tiêu biểu: #02 Nucadamia đỏ nâu nude trung tính ấm, #03 Bare Grape hồng nho lạnh và #13 Eat Dotori đỏ nâu gạch ấm. Màu sắc hiển thị phụ thuộc ánh sáng, màn hình và sắc tố môi nền. @[Cổng Pre-Gen Compliance Gate]
 ```
 
 ### 21. `music-bgm` — Nhạc nền không lời (Ambient sáng)
 - type=`music`
-- refs: `step:if-pregen-pass`
 
 ```text
-Nhạc nền không lời nhẹ nhàng 104 BPM, âm sắc trong trẻo trung tính phù hợp nội dung làm đẹp tối giản, kích hoạt sau @[Cổng Pre-Gen Compliance Gate](step:if-pregen-pass). Kiểm tra giấy phép thương mại trước khi chạy quảng cáo.
+Nhạc nền không lời nhẹ nhàng 104 BPM, âm sắc trong trẻo trung tính phù hợp nội dung làm đẹp tối giản, kích hoạt sau @[Cổng Pre-Gen Compliance Gate]. Kiểm tra giấy phép thương mại trước khi chạy quảng cáo.
 ```
 
 ### 22. `agent-qc-gate` — Automated QC Gate (Delta E00, OCR, Safe-Zone)
@@ -158,14 +157,14 @@ Kiểm định tự động Fail-Closed cho toàn bộ tài sản từ @[Lặp �
 - type=`agent`
 
 ```text
-Nhánh else của @[Cổng QC Gate (Pass / HITL)](step:if-qc-pass). Áp dụng Circuit Breaker max_auto_retries=2: nếu retry_count < 2, xuất khuyến nghị chỉnh LUT cân bằng trắng D65 / siết mask khóa thỏi son gốc để chạy lại cục bộ; nếu chạm ngưỡng 2 lần mà vẫn Delta E00 > 2,5 hoặc lỗi OCR/Safe-Zone, ngắt mạch tự động và chuyển hàng đợi duyệt tay Human-in-the-loop.
+Nhánh else của @[Cổng QC Gate (Pass / HITL)]. Áp dụng Circuit Breaker max_auto_retries=2: nếu retry_count < 2, xuất khuyến nghị chỉnh LUT cân bằng trắng D65 / siết mask khóa thỏi son gốc để chạy lại cục bộ; nếu chạm ngưỡng 2 lần mà vẫn Delta E00 > 2,5 hoặc lỗi OCR/Safe-Zone, ngắt mạch tự động và chuyển hàng đợi duyệt tay Human-in-the-loop.
 ```
 
 ### 25. `agent-handover` — Đóng gói bàn giao Media Buying
 - type=`agent`
 
 ```text
-Chỉ chạy từ nhánh then của @[Cổng QC Gate (Pass / HITL)](step:if-qc-pass). Gán tên chuẩn RMND_{LINE}_{VER}_{SHADE_KEY}_{SKINTONE}_{ANGLE}_{CH}_{RATIO}_{YYYYMMDD}_{RUNID}_v{NN}.{ext}, gắn disclaimer_included=true, ai_disclosure=true và utm_campaign đồng bộ theo sku_truth_pack.json.
+Chỉ chạy từ nhánh then của @[Cổng QC Gate (Pass / HITL)]. Gán tên chuẩn RMND_{LINE}_{VER}_{SHADE_KEY}_{SKINTONE}_{ANGLE}_{CH}_{RATIO}_{YYYYMMDD}_{RUNID}_v{NN}.{ext}, gắn disclaimer_included=true, ai_disclosure=true và utm_campaign đồng bộ theo sku_truth_pack.json.
 ```
 
 ### 26. `text-manifest-csv` — Xuất manifest.csv (28 cột)

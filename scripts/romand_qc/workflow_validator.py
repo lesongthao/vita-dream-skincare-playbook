@@ -196,6 +196,10 @@ def _check_single_node_refs(
     ref_ids = [rid for r in (raw_refs if isinstance(raw_refs, list) else []) if (rid := _extract_ref_id(r))]
     ref_set = set(ref_ids)
     errors: list[dict[str, str]] = []
+    # Vita Dream runtime cấm tham chiếu đầu ra từ node điều khiển luồng `if`
+    if_refs = sorted(rid for rid in ref_set if nodes_by_id.get(rid, {}).get("type") == "if")
+    if if_refs:
+        errors.append(_issue("IF_REF_DISALLOWED", nid, f"Vita Dream không cho phép refs trỏ vào node if: {if_refs}."))
     if not ref_ids and required_sources:
         errors.append(_issue("REFS_EDGE_MISMATCH", nid, f"refs rỗng nhưng có cạnh vào: {sorted(required_sources)}."))
     else:
