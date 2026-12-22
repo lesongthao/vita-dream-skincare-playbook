@@ -42,7 +42,7 @@ function createResultNode(entry: SearchEntry): HTMLAnchorElement {
   left.append(title, sub);
 
   const badge = document.createElement("span");
-  badge.className = "sc-pill shrink-0";
+  badge.className = "sc-tag-code shrink-0";
   badge.textContent = entry.kind;
 
   link.append(left, badge);

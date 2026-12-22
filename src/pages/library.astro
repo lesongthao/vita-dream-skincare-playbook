@@ -16,11 +16,11 @@ const summary = qcReport.compliance_lint.summary;
   title="Thư viện 36 mẫu và Xuất Manifest 28 cột (rom&nd Playbook)"
   description="Ma trận 36 kịch bản RUN01 (3 màu x 4 góc x 3 kênh chính), bộ lọc tham số và xuất CSV 28 cột UTF-8-SIG khớp chuẩn manifest_template.csv."
 >
-  <div class="sc-shell space-y-8 py-10 md:py-14">
-    <header class="sc-monolith flex flex-col gap-4 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
+  <div class="sc-shell space-y-8 py-9 md:py-12">
+    <header class="border-border flex flex-col gap-4 border-b pb-6 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-2xl space-y-2">
-        <span class="sc-kicker">Phân hệ 04: Ma trận kịch bản {slotsPayload.run_id} (28 cột bàn giao)</span>
-        <h1 class="sc-display text-foreground m-0 text-3xl font-extrabold md:text-4xl">
+        <span class="sc-kicker">Phân hệ 04 / Ma trận kịch bản {slotsPayload.run_id} (28 cột bàn giao)</span>
+        <h1 class="sc-display text-foreground m-0 text-3xl font-semibold md:text-4xl">
           Thư viện 36 mẫu kịch bản và xuất bảng Manifest
         </h1>
         <p class="text-muted-foreground m-0 text-sm leading-relaxed">
@@ -28,7 +28,7 @@ const summary = qcReport.compliance_lint.summary;
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap items-center gap-4 text-xs">
         <StatusPill
           tone="pass"
           label={`Tiền kiểm đạt ${summary.slots_pass}/${summary.slots_total}`}

@@ -4,7 +4,6 @@
  * kèm mục lục neo dính bên trái và mục Bản quyền & Ghi công mã nguồn mở MIT.
  */
 import Layout from "@/layouts/Layout.astro";
-import BrandEmblems from "@/components/BrandEmblems.astro";
 import { loadPlaybookDocs } from "@/utils/loadPlaybookData";
 import { renderMarkdownDocument } from "@/utils/markdown";
 
@@ -35,16 +34,16 @@ const docs = [
   title="Tài liệu gốc và Giấy phép MIT (rom&nd Playbook)"
   description="Toàn văn PLAYBOOK.md, INPUT_GUIDE.md và SOURCES.md bản v2 cho dòng son rom&nd The Juicy Lasting Tint (Renewed 3,5 g) kèm ghi công giấy phép MIT."
 >
-  <div class="sc-shell space-y-8 py-10 md:py-14">
-    <header class="sc-monolith space-y-4 p-6 sm:p-8">
+  <div class="sc-shell space-y-8 py-9 md:py-12">
+    <header class="border-border space-y-4 border-b pb-6">
       <div class="space-y-1.5">
-        <span class="sc-kicker">Phân hệ 05: Hồ sơ đặc tả kỹ thuật và kiểm kê nguồn</span>
-        <h1 class="sc-display text-foreground m-0 text-3xl font-extrabold md:text-4xl">
+        <span class="sc-kicker">Phân hệ 05 / Hồ sơ đặc tả kỹ thuật và kiểm kê nguồn</span>
+        <h1 class="sc-display text-foreground m-0 text-3xl font-semibold md:text-4xl">
           Tài liệu gốc Playbook, chuẩn chụp D65 và giấy phép
         </h1>
         <p class="text-muted-foreground m-0 max-w-3xl text-sm leading-relaxed">
           Nội dung được kết xuất trực tiếp lúc đóng gói từ 3 tệp Markdown gốc trong thư mục{" "}
-          <code class="sc-code">assets/romand/</code>. Chọn thẻ bên dưới để chuyển tài liệu.
+          <code class="sc-tag-code">assets/romand/</code>. Chọn thẻ bên dưới để chuyển tài liệu.
         </p>
       </div>
 
@@ -58,7 +57,6 @@ const docs = [
               aria-selected={idx === 0 ? "true" : "false"}
               class={idx === 0 ? "sc-btn sc-btn-sm sc-btn-primary" : "sc-btn sc-btn-sm"}
             >
-              <BrandEmblems name="book" size={14} />
               <span>{doc.label}</span>
             </button>
           ))
@@ -66,10 +64,9 @@ const docs = [
       </div>
     </header>
 
-    <div class="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
-      <!-- Cột trái: Mục lục neo dính -->
-      <aside class="sc-monolith p-4 lg:sticky lg:top-20 lg:self-start">
-        <div class="text-foreground mb-3 text-xs font-bold">Mục lục tài liệu đang mở</div>
+    <div class="grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+      <aside class="lg:sticky lg:top-20 lg:self-start">
+        <div class="text-foreground mb-2.5 text-xs font-semibold">Mục lục tài liệu đang mở</div>
         {
           docs.map((doc, idx) => (
             <nav
@@ -82,7 +79,7 @@ const docs = [
                   href={`#${h.id}`}
                   class:list={[
                     "text-muted-foreground hover:text-foreground block leading-snug no-underline transition-colors",
-                    h.depth === 3 ? "pl-3 text-[11.5px]" : "font-semibold",
+                    h.depth === 3 ? "pl-2.5 text-[11.5px]" : "font-medium",
                   ]}
                 >
                   {h.text}
@@ -90,7 +87,7 @@ const docs = [
               ))}
               <a
                 href="#ban-quyen-va-ghi-cong"
-                class="border-border text-accent mt-3 block border-t pt-2.5 font-semibold no-underline"
+                class="border-border text-foreground mt-3 block border-t pt-2.5 font-medium no-underline hover:underline"
               >
                 Bản quyền và Ghi công MIT
               </a>
@@ -99,7 +96,6 @@ const docs = [
         }
       </aside>
 
-      <!-- Cột phải: Nội dung tài liệu + Ghi công -->
       <div class="min-w-0 space-y-6">
         {
           docs.map((doc, idx) => (
@@ -108,9 +104,9 @@ const docs = [
               class:list={["sc-monolith p-6 sm:p-8", idx !== 0 && "hidden"]}
             >
               <div class="border-border text-muted-foreground mb-6 flex flex-wrap items-center justify-between gap-2 border-b pb-3 text-xs">
-                <span class="sc-code font-semibold">{doc.file}</span>
+                <span class="sc-code font-medium">{doc.file}</span>
                 {doc.rendered.frontmatter.version && (
-                  <span class="sc-num font-semibold">
+                  <span class="sc-num">
                     Phiên bản {doc.rendered.frontmatter.version}
                   </span>
                 )}
@@ -122,32 +118,32 @@ const docs = [
 
         <section
           id="ban-quyen-va-ghi-cong"
-          class="sc-monolith scroll-mt-24 space-y-4 p-6 sm:p-8"
+          class="sc-monolith scroll-mt-24 space-y-3.5 p-6 sm:p-8"
         >
           <span class="sc-kicker">Minh bạch bản quyền phần mềm và hình ảnh</span>
-          <h2 class="sc-display text-foreground m-0 text-2xl font-extrabold">
+          <h2 class="sc-display text-foreground m-0 text-xl font-semibold">
             Bản quyền và Ghi công mã nguồn mở
           </h2>
           <ul class="text-muted-foreground m-0 list-disc space-y-2 pl-5 text-sm leading-relaxed">
             <li>
-              <strong class="text-foreground">satnaing/astro-paper (MIT License):</strong> cấu trúc
+              <strong class="text-foreground font-semibold">satnaing/astro-paper (MIT License):</strong> cấu trúc
               điều hướng ngữ nghĩa, liên kết bỏ qua đầu trang và tiện ích đường dẫn cơ sở.
             </li>
             <li>
-              <strong class="text-foreground">Cytoscape.js và cytoscape-dagre (MIT License):</strong>{" "}
+              <strong class="text-foreground font-semibold">Cytoscape.js và cytoscape-dagre (MIT License):</strong>{" "}
               thư viện dựng và tự động xếp bố cục đồ thị quy trình trên trang{" "}
-              <code class="sc-code">/workflow/</code>.
+              <code class="sc-tag-code">/workflow/</code>.
             </li>
             <li>
-              <strong class="text-foreground">Astro, Tailwind CSS và marked (MIT License):</strong>{" "}
+              <strong class="text-foreground font-semibold">Astro, Tailwind CSS và marked (MIT License):</strong>{" "}
               công cụ đóng gói trang tĩnh, hệ thống biến giao diện và bộ chuyển đổi Markdown.
             </li>
             <li>
-              <strong class="text-foreground">Plus Jakarta Sans, Inter và Be Vietnam Pro (SIL OFL 1.1):</strong>{" "}
-              bộ phông chữ hỗ trợ đầy đủ dấu tiếng Việt và chữ số 0 mở rõ nét.
+              <strong class="text-foreground font-semibold">IBM Plex Sans và IBM Plex Mono (SIL OFL 1.1):</strong>{" "}
+              họ phông chữ kỹ thuật và biên tập hỗ trợ đầy đủ dấu tiếng Việt cùng chữ số thẳng cột.
             </li>
             <li>
-              <strong class="text-foreground">Tư liệu hình ảnh sản phẩm rom&amp;nd:</strong> toàn bộ
+              <strong class="text-foreground font-semibold">Tư liệu hình ảnh sản phẩm rom&amp;nd:</strong> toàn bộ
               ảnh thỏi son, thử màu môi, bảng màu Hàn và logo thuộc bản quyền{" "}
               <em>rom&amp;nd / iFamilySC Co., Ltd.</em>, chỉ sử dụng cho mục đích nghiên cứu kỹ thuật
               và bài tập học phần nội bộ, không sử dụng thương mại.

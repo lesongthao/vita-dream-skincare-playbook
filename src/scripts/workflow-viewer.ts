@@ -58,6 +58,7 @@ function initWorkflowViewer() {
       const active = btn.dataset.wfPickNode === activeId;
       btn.setAttribute("aria-pressed", String(active));
       btn.classList.toggle("border-accent", active);
+      btn.classList.toggle("font-semibold", active);
       btn.classList.toggle("bg-accent-soft", active);
     });
   }

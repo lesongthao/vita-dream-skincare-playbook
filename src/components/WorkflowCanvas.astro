@@ -108,7 +108,7 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
   <!-- Danh mục chọn nhanh toàn bộ 26 bước theo 5 chặng -->
   <div class="sc-monolith space-y-4 p-5">
     <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-      <h2 class="sc-display text-foreground m-0 text-base font-bold">
+      <h2 class="sc-display text-foreground m-0 text-base font-semibold">
         Danh mục chọn nhanh 26 bước theo 5 chặng
       </h2>
       <span class="text-muted-foreground text-xs">
@@ -121,8 +121,8 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
         STAGE_DEFS.map((stage) => (
           <div class="sc-panel-inset space-y-2 p-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-accent text-xs font-bold">{stage.shortLabel}</span>
-              <span class="sc-num text-muted-foreground text-[11px] font-semibold">
+              <span class="text-foreground text-xs font-semibold">{stage.shortLabel}</span>
+              <span class="sc-num text-muted-foreground text-[11px] font-medium">
                 {stage.nodeIds.length} bước
               </span>
             </div>
@@ -135,7 +135,7 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
                     type="button"
                     data-wf-pick-node={nid}
                     aria-pressed="false"
-                    class="border-border hover:border-accent rounded-md border px-2 py-1.5 text-left text-xs font-medium transition-colors"
+                    class="border-border hover:border-border-strong bg-surface rounded border px-2 py-1.5 text-left text-xs font-medium transition-colors"
                   >
                     {cleanTitle}
                   </button>
@@ -151,7 +151,7 @@ const nodeById = new Map(nodes.map((n) => [n.id, n]));
   <!-- Thanh tải tệp đặc tả JSON -->
   <div class="sc-monolith flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
     <div class="space-y-0.5 text-xs leading-relaxed">
-      <div class="text-foreground font-bold">
+      <div class="text-foreground font-semibold">
         Tải tệp cấu hình JSON chuẩn hóa để nạp vào Vita Dream hoặc đối chiếu bản v1
       </div>
       <p class="text-muted-foreground m-0">

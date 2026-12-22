@@ -1,11 +1,10 @@
 ---
 /**
- * Bộ biểu tượng SVG quang học chế tác riêng cho rom&nd Playbook v2.
- * Tuyệt đối không dùng Sparkles, Bot, Zap hay emoji Unicode theo chuẩn super-frontend-ui.
+ * Bộ biểu tượng nét mảnh tối giản 1.6px cho thao tác giao diện.
+ * Đã xóa hoàn toàn icon app gradient tím hồng kiểu AI.
  */
 interface Props {
   name:
-    | "brand"
     | "home"
     | "palette"
     | "workflow"
@@ -26,135 +25,107 @@ interface Props {
   class?: string;
 }
 
-const { name, size = 16, class: className = "" } = Astro.props;
+const { name, size = 15, class: className = "" } = Astro.props;
 ---
 
-{
-  name === "brand" ? (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      class={className}
-      aria-hidden="true"
-    >
-      <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#rmnd-bg)" stroke="url(#rmnd-rim)" stroke-width="1.4" />
-      <rect x="12" y="6.5" width="8" height="6.5" rx="2" fill="#F43F5E" fill-opacity="0.28" stroke="#FDA4AF" stroke-width="1.2" />
-      <rect x="11.5" y="13" width="9" height="12.5" rx="2.4" fill="#FB7185" fill-opacity="0.22" stroke="#F8FAFC" stroke-width="1.2" />
-      <rect x="13.4" y="14.8" width="5.2" height="9" rx="1.3" fill="#E11D48" />
-      <circle cx="23.5" cy="9.5" r="2.2" stroke="#C4B5FD" stroke-width="1.2" />
-      <defs>
-        <linearGradient id="rmnd-bg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#2E1A72" />
-          <stop offset="1" stop-color="#150C36" />
-        </linearGradient>
-        <linearGradient id="rmnd-rim" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#E9D5FF" />
-          <stop offset="1" stop-color="#FB7185" />
-        </linearGradient>
-      </defs>
-    </svg>
-  ) : (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      class={className}
-      aria-hidden="true"
-    >
-      {name === "home" && (
-        <>
-          <path d="M3 10.5 12 3l9 7.5" />
-          <path d="M5.5 9.5V20h13V9.5" />
-        </>
-      )}
-      {name === "palette" && (
-        <>
-          <circle cx="12" cy="12" r="9" />
-          <circle cx="9" cy="10" r="1.2" />
-          <circle cx="14.5" cy="9.5" r="1.2" />
-          <circle cx="15.5" cy="14" r="1.2" />
-          <circle cx="9.5" cy="14.8" r="1.2" />
-        </>
-      )}
-      {name === "workflow" && (
-        <>
-          <rect x="3" y="4" width="6" height="5" rx="1.5" />
-          <rect x="15" y="4" width="6" height="5" rx="1.5" />
-          <rect x="9" y="15" width="6" height="5" rx="1.5" />
-          <path d="M9 6.5h6M12 9v6" />
-        </>
-      )}
-      {name === "shield" && (
-        <>
-          <path d="M12 3 4.5 6v5.8c0 4.6 3.1 7.9 7.5 9.2 4.4-1.3 7.5-4.6 7.5-9.2V6L12 3Z" />
-          <path d="m9 12.2 2.1 2.1 4.2-4.2" />
-        </>
-      )}
-      {name === "grid" && (
-        <>
-          <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-          <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-          <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-          <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
-        </>
-      )}
-      {name === "book" && (
-        <>
-          <path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v17H7a2.5 2.5 0 0 0-2.5 2.5v-17Z" />
-          <path d="M7 17h12.5" />
-        </>
-      )}
-      {name === "search" && (
-        <>
-          <circle cx="11" cy="11" r="7.5" />
-          <path d="m20 20-3.8-3.8" />
-        </>
-      )}
-      {name === "sun" && (
-        <>
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
-        </>
-      )}
-      {name === "moon" && <path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z" />}
-      {name === "download" && (
-        <>
-          <path d="M12 3.5v11.5" />
-          <path d="m7.5 10.8 4.5 4.5 4.5-4.5" />
-          <path d="M4.5 19.5h15" />
-        </>
-      )}
-      {name === "external" && (
-        <>
-          <path d="M14 4h6v6" />
-          <path d="M10 14 20 4" />
-          <path d="M19 13.5v5a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 18.5v-12A1.5 1.5 0 0 1 5.5 5h5" />
-        </>
-      )}
-      {name === "close" && <path d="M6 6l12 12M18 6 6 18" />}
-      {name === "menu" && <path d="M4 7h16M4 12h16M4 17h16" />}
-      {name === "zoom" && (
-        <>
-          <circle cx="11" cy="11" r="7" />
-          <path d="M11 8v6M8 11h6M19.5 19.5 16 16" />
-        </>
-      )}
-      {name === "check" && <path d="m5 12.5 4.5 4.5L19 7.5" />}
-      {name === "sliders" && (
-        <>
-          <path d="M4 6h16M4 12h16M4 18h16" />
-          <circle cx="9" cy="6" r="2" />
-          <circle cx="15" cy="12" r="2" />
-          <circle cx="10" cy="18" r="2" />
-        </>
-      )}
-    </svg>
-  )
-}
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.65"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  {name === "home" && (
+    <>
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5.5 9.5V20h13V9.5" />
+    </>
+  )}
+  {name === "palette" && (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="9" cy="10" r="1.1" fill="currentColor" />
+      <circle cx="14.5" cy="9.5" r="1.1" fill="currentColor" />
+      <circle cx="15" cy="14.5" r="1.1" fill="currentColor" />
+    </>
+  )}
+  {name === "workflow" && (
+    <>
+      <rect x="3" y="4" width="6" height="5" rx="1" />
+      <rect x="15" y="4" width="6" height="5" rx="1" />
+      <rect x="9" y="15" width="6" height="5" rx="1" />
+      <path d="M9 6.5h6M12 9v6" />
+    </>
+  )}
+  {name === "shield" && (
+    <>
+      <path d="M12 3 5 6v5.5C5 16.3 8 19.8 12 21c4-1.2 7-4.7 7-9.5V6l-7-3Z" />
+      <path d="m9.2 12.2 2 2 3.8-4" />
+    </>
+  )}
+  {name === "grid" && (
+    <>
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1" />
+      <rect x="13.5" y="13.5" width="7" height="7" rx="1" />
+    </>
+  )}
+  {name === "book" && (
+    <>
+      <path d="M4.5 4.5h11a3 3 0 0 1 3 3v12H7.5a3 3 0 0 0-3 3v-18Z" />
+      <path d="M7.5 19.5v-15" />
+    </>
+  )}
+  {name === "search" && (
+    <>
+      <circle cx="11" cy="11" r="6.8" />
+      <path d="m16.2 16.2 4.3 4.3" />
+    </>
+  )}
+  {name === "sun" && (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2.3M12 19.2v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+    </>
+  )}
+  {name === "moon" && (
+    <path d="M20.2 14.7A8.2 8.2 0 0 1 9.3 3.8a8.3 8.3 0 1 0 10.9 10.9Z" />
+  )}
+  {name === "download" && (
+    <>
+      <path d="M12 3.5v11.5" />
+      <path d="m7.5 10.8 4.5 4.5 4.5-4.5" />
+      <path d="M4.5 19.5h15" />
+    </>
+  )}
+  {name === "external" && (
+    <>
+      <path d="M14 4h6v6" />
+      <path d="M10 14 20 4" />
+      <path d="M19 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5.5" />
+    </>
+  )}
+  {name === "close" && <path d="M6 6l12 12M18 6 6 18" />}
+  {name === "menu" && <path d="M4 7h16M4 12h16M4 17h16" />}
+  {name === "zoom" && (
+    <>
+      <circle cx="10.8" cy="10.8" r="6.3" />
+      <path d="M10.8 8.3v5M8.3 10.8h5M15.5 15.5 20 20" />
+    </>
+  )}
+  {name === "check" && <path d="m5 12.5 4.5 4.5L19 7.5" />}
+  {name === "sliders" && (
+    <>
+      <path d="M4 6h16M4 12h16M4 18h16" />
+      <circle cx="9" cy="6" r="2" fill="currentColor" />
+      <circle cx="15" cy="12" r="2" fill="currentColor" />
+      <circle cx="10" cy="18" r="2" fill="currentColor" />
+    </>
+  )}
+</svg>

@@ -1,4 +1,4 @@
-/* Hệ thống Token Giao diện Thương mại SentinelCity AI v3.2 (Dark mặc định + Clean Light, số 0 mở) */
+/* Hệ thống Token Editorial & Studio Kỹ thuật (Giấy ấm mặc định + Carbon trung tính, 0 sắc tím AI) */
 @theme inline {
   --color-background: var(--bg-canvas);
   --color-surface: var(--bg-surface);
@@ -18,118 +18,104 @@
   --color-fail: var(--crit-fg);
   --color-fail-bg: var(--crit-soft);
 
-  --font-sans: "Plus Jakarta Sans", "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Inter", "Plus Jakarta Sans", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 :root,
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-body: "Plus Jakarta Sans", "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-num: "Inter", "Plus Jakarta Sans", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --bg-portal: #191042;
-  --bg-canvas: #120c2c;
-  --bg-surface: #1b143d;
-  --bg-surface-glass: rgba(31, 21, 74, 0.86);
-  --bg-elevated: #251c52;
-  --bg-inset: #100a26;
-  --bg-topbar: rgba(20, 13, 50, 0.88);
-
-  --fg: #ffffff;
-  --fg-nav: #f4f1ff;
-  --fg-secondary: #dcd5f7;
-  --fg-muted: #a89ec9;
-
-  --primary: #8b5cf6;
-  --primary-bright: #c4b5fd;
-  --primary-hover: #7c3aed;
-  --primary-fg: #ffffff;
-  --primary-soft: rgba(139, 92, 246, 0.22);
-  --primary-border: rgba(196, 181, 253, 0.46);
-  --rose-accent: #fb7185;
-  --ring: #c4b5fd;
-
-  --border-subtle: rgba(216, 180, 254, 0.24);
-  --border-strong: rgba(224, 204, 255, 0.42);
-  --rim-top: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  --shadow-panel: 0 14px 34px rgba(7, 3, 22, 0.42);
-  --shadow-float: 0 22px 52px rgba(5, 2, 18, 0.56);
-
-  --ok: #10b981;
-  --ok-fg: #6ee7b7;
-  --ok-soft: rgba(16, 185, 129, 0.16);
-  --ok-border: rgba(110, 231, 183, 0.42);
-
-  --warn: #f59e0b;
-  --warn-fg: #fcd34d;
-  --warn-soft: rgba(245, 158, 11, 0.16);
-  --warn-border: rgba(251, 191, 36, 0.48);
-
-  --crit: #e11d48;
-  --crit-fg: #fecdd3;
-  --crit-soft: rgba(225, 29, 72, 0.2);
-  --crit-border: rgba(251, 113, 133, 0.58);
-
-  --info-fg: #bae6fd;
-  --info-soft: rgba(56, 189, 248, 0.16);
-  --info-border: rgba(125, 211, 252, 0.45);
-
-  --cy-bg: #120c29;
-  --cy-grid: rgba(196, 181, 253, 0.08);
-}
-
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg-portal: #f3f0fc;
-  --bg-canvas: #f5f6fa;
+  --font-display: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-num: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg-canvas: #faf9f6;
   --bg-surface: #ffffff;
-  --bg-surface-glass: rgba(255, 255, 255, 0.96);
-  --bg-elevated: #eef1f8;
-  --bg-inset: #f8fafc;
-  --bg-topbar: rgba(255, 255, 255, 0.95);
+  --bg-elevated: #f2f0eb;
+  --bg-inset: #f5f3ee;
+  --bg-topbar: rgba(250, 249, 246, 0.95);
 
-  --fg: #0f172a;
-  --fg-nav: #1e1b4b;
-  --fg-secondary: #334155;
-  --fg-muted: #526075;
+  --fg: #181816;
+  --fg-secondary: #4d4a44;
+  --fg-muted: #736f68;
 
-  --primary: #5b21b6;
-  --primary-bright: #6d28d9;
-  --primary-hover: #4c1d95;
+  --primary: #181816;
+  --primary-bright: #8a3b32;
+  --primary-hover: #2e2c29;
   --primary-fg: #ffffff;
-  --primary-soft: #ede9fe;
-  --primary-border: #c4b5fd;
-  --rose-accent: #be123c;
-  --ring: #6d28d9;
+  --primary-soft: rgba(24, 24, 22, 0.045);
+  --primary-border: #181816;
+  --ring: #181816;
 
-  --border-subtle: #dbe2ee;
-  --border-strong: #b9c5d8;
-  --rim-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-panel: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.04);
-  --shadow-float: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --border-subtle: #e4e1d9;
+  --border-strong: #cbc6bc;
 
-  --ok: #059669;
-  --ok-fg: #047857;
-  --ok-soft: #ecfdf5;
-  --ok-border: #6ee7b7;
+  --ok: #1e6b47;
+  --ok-fg: #1e6b47;
+  --ok-soft: #f2f7f4;
+  --ok-border: #c5ddd0;
 
-  --warn: #d97706;
-  --warn-fg: #92400e;
-  --warn-soft: #fffbeb;
-  --warn-border: #f59e0b;
+  --warn: #8f5112;
+  --warn-fg: #8f5112;
+  --warn-soft: #faf5ee;
+  --warn-border: #e3ceb3;
 
-  --crit: #e11d48;
-  --crit-fg: #be123c;
-  --crit-soft: #fff1f2;
-  --crit-border: #fb7185;
+  --crit: #a6261e;
+  --crit-fg: #a6261e;
+  --crit-soft: #fcf3f2;
+  --crit-border: #e6c3c0;
 
-  --info-fg: #0369a1;
-  --info-soft: #f0f9ff;
-  --info-border: #7dd3fc;
+  --info-fg: #3e5060;
+  --info-soft: #f3f5f7;
+  --info-border: #cfd6de;
 
-  --cy-bg: #f8fafc;
-  --cy-grid: rgba(91, 33, 182, 0.07);
+  --cy-bg: #faf9f6;
+  --cy-grid: rgba(24, 24, 22, 0.045);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #131312;
+  --bg-surface: #1b1b19;
+  --bg-elevated: #232320;
+  --bg-inset: #161614;
+  --bg-topbar: rgba(19, 19, 18, 0.95);
+
+  --fg: #f2efe9;
+  --fg-secondary: #b8b3a9;
+  --fg-muted: #878279;
+
+  --primary: #f2efe9;
+  --primary-bright: #d4887c;
+  --primary-hover: #dedad0;
+  --primary-fg: #131312;
+  --primary-soft: rgba(242, 239, 233, 0.06);
+  --primary-border: #f2efe9;
+  --ring: #f2efe9;
+
+  --border-subtle: #2c2b28;
+  --border-strong: #3e3c38;
+
+  --ok: #5bae86;
+  --ok-fg: #7cc4a1;
+  --ok-soft: rgba(91, 174, 134, 0.11);
+  --ok-border: rgba(124, 196, 161, 0.28);
+
+  --warn: #d49448;
+  --warn-fg: #e2ab67;
+  --warn-soft: rgba(212, 148, 72, 0.11);
+  --warn-border: rgba(226, 171, 103, 0.28);
+
+  --crit: #d9655d;
+  --crit-fg: #e88780;
+  --crit-soft: rgba(217, 101, 93, 0.12);
+  --crit-border: rgba(232, 135, 128, 0.3);
+
+  --info-fg: #a6b7c6;
+  --info-soft: rgba(166, 183, 198, 0.09);
+  --info-border: rgba(166, 183, 198, 0.24);
+
+  --cy-bg: #161614;
+  --cy-grid: rgba(242, 239, 233, 0.04);
 }

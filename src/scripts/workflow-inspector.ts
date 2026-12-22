@@ -111,10 +111,10 @@ function appendEdgeList(
 
     const portBadge = document.createElement("span");
     if (e.port === "then") {
-      portBadge.className = "sc-pill sc-pill-pass shrink-0";
+      portBadge.className = "sc-pill sc-pill-pass shrink-0 text-xs";
       portBadge.textContent = "nhánh đạt";
     } else if (e.port === "else") {
-      portBadge.className = "sc-pill sc-pill-fail shrink-0";
+      portBadge.className = "sc-pill sc-pill-fail shrink-0 text-xs";
       portBadge.textContent = "nhánh chặn";
     } else {
       portBadge.className = "text-muted-foreground sc-code shrink-0 text-[10.5px]";
@@ -146,22 +146,21 @@ export function renderNodeInspector(
   header.className = "space-y-2";
 
   const badges = document.createElement("div");
-  badges.className = "flex flex-wrap items-center gap-2";
+  badges.className = "text-muted-foreground flex flex-wrap items-center gap-2 text-xs";
 
   const typeBadge = document.createElement("span");
-  typeBadge.className = "sc-pill sc-pill-info";
+  typeBadge.className = "sc-tag-code";
   typeBadge.textContent = meta.short;
   badges.append(typeBadge);
 
   if (stage) {
     const stageBadge = document.createElement("span");
-    stageBadge.className = "sc-pill";
     stageBadge.textContent = stage.shortLabel;
     badges.append(stageBadge);
   }
 
   const title = document.createElement("h3");
-  title.className = "sc-display text-foreground m-0 text-lg font-extrabold leading-snug";
+  title.className = "sc-display text-foreground m-0 text-lg font-semibold leading-snug";
   title.textContent = node.label.replace(/\s*\u00b7\s*/g, ": ");
 
   const idText = document.createElement("p");

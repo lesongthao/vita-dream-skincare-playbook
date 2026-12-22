@@ -25,8 +25,8 @@ const shadeOptions = shades.map((s) => ({
 <section id="safe-zone-lab" class="sc-monolith space-y-6 p-5 sm:p-7">
   <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
     <div class="max-w-2xl space-y-1.5">
-      <span class="sc-kicker">Công cụ 02: Mô phỏng vùng an toàn đa nền tảng</span>
-      <h2 class="sc-display text-foreground m-0 text-2xl font-extrabold md:text-3xl">
+      <span class="sc-kicker">Công cụ 02 / Mô phỏng vùng an toàn đa nền tảng</span>
+      <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
         Kiểm tra khoảng chừa giao diện theo pixel thực tế
       </h2>
       <p class="text-muted-foreground m-0 text-sm leading-relaxed">
@@ -75,7 +75,7 @@ const shadeOptions = shades.map((s) => ({
           <div id="sz-zone-safe-box" class="absolute border-2 border-dashed border-emerald-600"></div>
           <div
             id="sz-zone-product-box"
-            class="sz-product-box absolute hidden items-start justify-center border-2 border-dashed border-violet-700 p-1.5"
+            class="sz-product-box absolute hidden items-start justify-center border-2 border-dashed border-stone-800 p-1.5"
           ></div>
         </div>
       </div>
@@ -113,11 +113,11 @@ const shadeOptions = shades.map((s) => ({
 
         <div class="border-border flex flex-wrap gap-5 border-t pt-3.5 text-xs font-medium">
           <label class="inline-flex cursor-pointer items-center gap-2">
-            <input id="sz-toggle-overlay" type="checkbox" checked class="accent-violet-600" />
+            <input id="sz-toggle-overlay" type="checkbox" checked class="accent-stone-800" />
             <span>Hiện lớp phủ vùng cấm</span>
           </label>
           <label class="inline-flex cursor-pointer items-center gap-2">
-            <input id="sz-toggle-labels" type="checkbox" checked class="accent-violet-600" />
+            <input id="sz-toggle-labels" type="checkbox" checked class="accent-stone-800" />
             <span>Hiện kích thước pixel</span>
           </label>
         </div>
@@ -125,7 +125,7 @@ const shadeOptions = shades.map((s) => ({
 
       <div class="sc-panel-inset space-y-3 p-5">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 id="sz-meta-title" class="sc-display text-foreground m-0 text-xl font-extrabold"></h3>
+          <h3 id="sz-meta-title" class="sc-display text-foreground m-0 text-lg font-semibold"></h3>
           <span id="sz-meta-size" class="sc-num text-muted-foreground text-xs font-bold"></span>
         </div>
 

@@ -1,8 +1,8 @@
 ---
 /**
- * Khung layout chuẩn SentinelCity AI v3.2:
- * - Mặc định mở chế độ Tối (data-theme="dark") mỗi lần tải/reload (dọn sạch key lưu trữ cũ).
- * - Nạp Plus Jakarta Sans, Inter và Be Vietnam Pro để hiển thị tiếng Việt sắc nét và số 0 mở.
+ * Khung layout Editorial Kỹ thuật:
+ * - Mặc định mở nền Giấy sáng ấm (data-theme="light"), có nút chuyển Carbon tối trung tính.
+ * - Phông chữ mới toàn diện: IBM Plex Sans (tiêu đề, nội dung, chữ số thẳng cột) & IBM Plex Mono (mã kỹ thuật).
  */
 import "@/styles/global.css";
 import { SITE_CONFIG } from "@/config";
@@ -16,14 +16,12 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
-  isPortalHome?: boolean;
 }
 
 const {
   title = SITE_CONFIG.title,
   description = SITE_CONFIG.description,
   ogImage = withBase("assets/romand/anchors/lineup_renewed_35g.jpg"),
-  isPortalHome = false,
 } = Astro.props;
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -31,7 +29,7 @@ const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
 ---
 
 <!doctype html>
-<html lang={SITE_CONFIG.lang} data-theme="dark">
+<html lang={SITE_CONFIG.lang} data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,12 +38,12 @@ const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE_CONFIG.author} />
-    <meta name="theme-color" content="#120c2c" id="meta-theme-color" />
+    <meta name="theme-color" content="#faf9f6" id="meta-theme-color" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap&subset=vietnamese"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap&subset=vietnamese"
       rel="stylesheet"
     />
 
@@ -58,17 +56,17 @@ const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
 
     <script is:inline>
       try {
-        localStorage.removeItem("theme");
-        localStorage.removeItem("sc-theme");
-        sessionStorage.removeItem("theme");
-        sessionStorage.removeItem("sc-theme");
-      } catch (_err) {}
-      document.documentElement.setAttribute("data-theme", "dark");
+        const saved = sessionStorage.getItem("rmnd-editorial-theme");
+        const active = saved === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", active);
+      } catch (_err) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
     </script>
 
     <slot name="head" />
   </head>
-  <body class:list={["flex min-h-svh flex-col", isPortalHome && "is-portal-home"]}>
+  <body class="flex min-h-svh flex-col">
     <Header />
     <main id="main-content" class="flex-1">
       <slot />

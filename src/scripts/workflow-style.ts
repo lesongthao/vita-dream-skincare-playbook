@@ -1,6 +1,6 @@
 /**
- * Bảng màu, kích thước nhãn tiếng Việt và stylesheet cho đồ thị Cytoscape.js + cytoscape-dagre.
- * Tự động đổi bảng màu rõ nét theo chế độ Tối (mặc định) và Sáng mà không làm mờ chữ.
+ * Bảng màu bản vẽ kỹ thuật phẳng (Swiss Architectural Schematic) cho đồ thị Cytoscape.js.
+ * Dùng phông IBM Plex Sans, tiết chế còn 4 nhóm sắc độ mực in kỹ thuật (0 cầu vồng neon AI).
  */
 
 import type { ElementDefinition, StylesheetJsonBlock } from "cytoscape";
@@ -19,115 +19,55 @@ export interface TypeMeta {
   darkBg: string;
   lightBorder: string;
   lightBg: string;
-  badgeBg: string;
-  badgeText: string;
 }
 
+const STANDARD_NODE = {
+  darkBorder: "#5E5B54",
+  darkBg: "#20201E",
+  lightBorder: "#9A958B",
+  lightBg: "#FFFFFF",
+};
+
+const MEDIA_GEN_NODE = {
+  darkBorder: "#78736A",
+  darkBg: "#252421",
+  lightBorder: "#736F68",
+  lightBg: "#FAF9F6",
+};
+
 export const NODE_TYPE_META: Record<string, TypeMeta> = {
-  ask: {
-    short: "Đầu vào",
-    darkBorder: "#A78BFA",
-    darkBg: "#231952",
-    lightBorder: "#6D28D9",
-    lightBg: "#F5F3FF",
-    badgeBg: "rgba(139, 92, 246, 0.2)",
-    badgeText: "#C4B5FD",
-  },
-  media: {
-    short: "Tệp mẫu",
-    darkBorder: "#38BDF8",
-    darkBg: "#16284C",
-    lightBorder: "#0284C7",
-    lightBg: "#F0F9FF",
-    badgeBg: "rgba(56, 189, 248, 0.18)",
-    badgeText: "#7DD3FC",
-  },
-  text: {
-    short: "Văn bản",
-    darkBorder: "#94A3B8",
-    darkBg: "#1E243B",
-    lightBorder: "#475569",
-    lightBg: "#F8FAFC",
-    badgeBg: "rgba(148, 163, 184, 0.2)",
-    badgeText: "#CBD5E1",
-  },
+  ask: { short: "Đầu vào", ...STANDARD_NODE },
+  media: { short: "Tệp mẫu", ...STANDARD_NODE },
+  text: { short: "Văn bản", ...STANDARD_NODE },
   if: {
     short: "Cổng duyệt",
-    darkBorder: "#FB7185",
-    darkBg: "#3B1534",
-    lightBorder: "#E11D48",
-    lightBg: "#FFF1F2",
-    badgeBg: "rgba(251, 113, 133, 0.22)",
-    badgeText: "#FDA4AF",
+    darkBorder: "#D9655D",
+    darkBg: "#291C1B",
+    lightBorder: "#A6261E",
+    lightBg: "#FCF5F4",
   },
   agent: {
     short: "Tác tử",
-    darkBorder: "#34D399",
-    darkBg: "#133232",
-    lightBorder: "#059669",
-    lightBg: "#ECFDF5",
-    badgeBg: "rgba(16, 185, 129, 0.2)",
-    badgeText: "#6EE7B7",
+    darkBorder: "#6CC096",
+    darkBg: "#19241F",
+    lightBorder: "#1E6B47",
+    lightBg: "#F3F8F5",
   },
   foreach: {
     short: "Vòng lặp",
-    darkBorder: "#FBBF24",
-    darkBg: "#2C2218",
-    lightBorder: "#D97706",
-    lightBg: "#FFFBEB",
-    badgeBg: "rgba(245, 158, 11, 0.2)",
-    badgeText: "#FCD34D",
+    darkBorder: "#C89656",
+    darkBg: "#221F1A",
+    lightBorder: "#8F5112",
+    lightBg: "#F7F3EC",
   },
-  image: {
-    short: "Sinh ảnh",
-    darkBorder: "#F472B6",
-    darkBg: "#32173D",
-    lightBorder: "#DB2777",
-    lightBg: "#FDF2F8",
-    badgeBg: "rgba(244, 114, 182, 0.2)",
-    badgeText: "#F9A8D4",
-  },
-  video: {
-    short: "Sinh video",
-    darkBorder: "#C084FC",
-    darkBg: "#2B174A",
-    lightBorder: "#9333EA",
-    lightBg: "#FAF5FF",
-    badgeBg: "rgba(192, 132, 252, 0.2)",
-    badgeText: "#D8B4FE",
-  },
-  speech: {
-    short: "Giọng đọc",
-    darkBorder: "#2DD4BF",
-    darkBg: "#132F38",
-    lightBorder: "#0D9488",
-    lightBg: "#F0FDFA",
-    badgeBg: "rgba(45, 212, 191, 0.2)",
-    badgeText: "#5EEAD4",
-  },
-  music: {
-    short: "Nhạc nền",
-    darkBorder: "#818CF8",
-    darkBg: "#1E1F4D",
-    lightBorder: "#4F46E5",
-    lightBg: "#EEF2FF",
-    badgeBg: "rgba(129, 140, 248, 0.2)",
-    badgeText: "#A5B4FC",
-  },
+  image: { short: "Sinh ảnh", ...MEDIA_GEN_NODE },
+  video: { short: "Sinh video", ...MEDIA_GEN_NODE },
+  speech: { short: "Giọng đọc", ...MEDIA_GEN_NODE },
+  music: { short: "Nhạc nền", ...MEDIA_GEN_NODE },
 };
 
 export function getTypeMeta(type: string): TypeMeta {
-  return (
-    NODE_TYPE_META[type] ?? {
-      short: type,
-      darkBorder: "#A78BFA",
-      darkBg: "#1E1742",
-      lightBorder: "#64748B",
-      lightBg: "#FFFFFF",
-      badgeBg: "rgba(148, 163, 184, 0.2)",
-      badgeText: "#CBD5E1",
-    }
-  );
+  return NODE_TYPE_META[type] ?? { short: type, ...STANDARD_NODE };
 }
 
 export function findStageForNode(nodeId: string, stages: StageDef[]): StageDef | undefined {
@@ -145,22 +85,22 @@ function wrapDisplayLabel(node: WorkflowNode): string {
   if (typeof cfg.aspectRatio === "string") extras.push(cfg.aspectRatio);
   if (typeof cfg.durationSeconds === "number") extras.push(`${cfg.durationSeconds}s`);
   const tag = extras.length > 0 ? `${meta.short} (${extras.join(", ")})` : meta.short;
-  return `[${tag}]\n${cleanNodeLabel(node.label)}`;
+  return `${tag}\n${cleanNodeLabel(node.label)}`;
 }
 
 function estimateNodeSize(node: WorkflowNode): { width: number; height: number } {
   const cleaned = cleanNodeLabel(node.label);
   const len = cleaned.length;
-  const width = Math.min(272, Math.max(210, 175 + Math.round(len * 1.5)));
+  const width = Math.min(268, Math.max(206, 172 + Math.round(len * 1.45)));
   const lines = Math.max(2, Math.ceil(len / 24) + 1);
-  const height = Math.max(74, 34 + lines * 19);
+  const height = Math.max(70, 32 + lines * 18);
   return { width, height };
 }
 
 export function buildWorkflowElements(
   spec: WorkflowSpec,
   stages: StageDef[],
-  isLight = false,
+  isLight = true,
 ): ElementDefinition[] {
   const nodes = spec.workflow.graph.nodes;
   const edges = spec.workflow.graph.edges;
@@ -206,63 +146,63 @@ export function buildWorkflowElements(
   return elements;
 }
 
-export function buildWorkflowStylesheet(isLight = false): StylesheetJsonBlock[] {
-  const textFg = isLight ? "#0F172A" : "#FFFFFF";
-  const parentBg = isLight ? "#FEF3C7" : "#22193F";
-  const parentBorder = isLight ? "#D97706" : "#FBBF24";
-  const parentFg = isLight ? "#92400E" : "#FDE68A";
-  const selectedBg = isLight ? "#EDE9FE" : "#3B2382";
-  const selectedBorder = isLight ? "#5B21B6" : "#E9D5FF";
-  const edgeBase = isLight ? "#64748B" : "#94A3B8";
-  const thenColor = isLight ? "#059669" : "#34D399";
-  const elseColor = isLight ? "#E11D48" : "#FB7185";
-  const labelBg = isLight ? "#F8FAFC" : "#120C29";
+export function buildWorkflowStylesheet(isLight = true): StylesheetJsonBlock[] {
+  const textFg = isLight ? "#181816" : "#F2EFE9";
+  const parentBg = isLight ? "#F3EFE6" : "#1D1C19";
+  const parentBorder = isLight ? "#9A8B74" : "#6E6557";
+  const parentFg = isLight ? "#4D4A44" : "#C4BFB5";
+  const selectedBg = isLight ? "#F2EDE7" : "#2B2622";
+  const selectedBorder = isLight ? "#181816" : "#F2EFE9";
+  const edgeBase = isLight ? "#8C877E" : "#706C64";
+  const thenColor = isLight ? "#1E6B47" : "#7CC4A1";
+  const elseColor = isLight ? "#A6261E" : "#E88780";
+  const labelBg = isLight ? "#FAF9F6" : "#161614";
 
   return [
     {
       selector: "node",
       style: {
         "background-color": "data(bgColor)",
-        "border-width": 1.8,
+        "border-width": 1.3,
         "border-color": "data(borderColor)",
         shape: "round-rectangle",
         width: "data(width)",
         height: "data(height)",
         label: "data(label)",
-        "font-family": '"Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif',
-        "font-size": 12.5,
-        "font-weight": 600,
+        "font-family": '"IBM Plex Sans", -apple-system, sans-serif',
+        "font-size": 12,
+        "font-weight": 500,
         color: textFg,
         "text-wrap": "wrap",
-        "text-max-width": "238px",
+        "text-max-width": "234px",
         "text-valign": "center",
         "text-halign": "center",
-        "line-height": 1.4,
-        padding: "12px",
+        "line-height": 1.38,
+        padding: "10px",
         "transition-property": "opacity, border-width, background-color",
         "transition-duration": 140,
       },
     },
     {
       selector: "node[nodeType = 'if']",
-      style: { "border-width": 2.6 },
+      style: { "border-width": 2 },
     },
     {
       selector: "node:parent",
       style: {
         "background-color": parentBg,
-        "background-opacity": isLight ? 0.55 : 0.48,
+        "background-opacity": 0.65,
         "border-color": parentBorder,
         "border-style": "dashed",
-        "border-width": 1.8,
+        "border-width": 1.3,
         "text-valign": "top",
         "text-halign": "center",
         "text-margin-y": -8,
-        "font-size": 12.5,
-        "font-weight": 700,
+        "font-size": 12,
+        "font-weight": 600,
         color: parentFg,
         "text-max-width": "340px",
-        padding: "32px",
+        padding: "30px",
         "min-width": "270px",
         "min-height": "116px",
       },
@@ -271,22 +211,22 @@ export function buildWorkflowStylesheet(isLight = false): StylesheetJsonBlock[] 
       selector: "node:selected",
       style: {
         "border-color": selectedBorder,
-        "border-width": 3.2,
+        "border-width": 2.4,
         "background-color": selectedBg,
       },
     },
-    { selector: "node.is-dimmed", style: { opacity: 0.2 } },
-    { selector: "node.is-highlighted", style: { "border-width": 3, opacity: 1 } },
+    { selector: "node.is-dimmed", style: { opacity: 0.22 } },
+    { selector: "node.is-highlighted", style: { "border-width": 2.2, opacity: 1 } },
     {
       selector: "edge",
       style: {
         "curve-style": "bezier",
-        width: 1.6,
+        width: 1.35,
         "line-color": edgeBase,
         "target-arrow-color": edgeBase,
         "target-arrow-shape": "triangle",
-        "arrow-scale": 0.9,
-        opacity: 0.86,
+        "arrow-scale": 0.85,
+        opacity: 0.88,
         "transition-property": "opacity, width",
         "transition-duration": 140,
       },
@@ -294,41 +234,41 @@ export function buildWorkflowStylesheet(isLight = false): StylesheetJsonBlock[] 
     {
       selector: "edge[port = 'then']",
       style: {
-        width: 2.3,
+        width: 1.9,
         "line-color": thenColor,
         "target-arrow-color": thenColor,
         "line-style": "solid",
         label: "data(portLabel)",
-        "font-family": '"Inter", "Be Vietnam Pro", sans-serif',
+        "font-family": '"IBM Plex Sans", sans-serif',
         "font-size": 11,
-        "font-weight": 700,
+        "font-weight": 600,
         color: thenColor,
         "text-background-color": labelBg,
         "text-background-opacity": 0.94,
-        "text-background-padding": "3px",
+        "text-background-padding": "2px",
         "text-rotation": "autorotate",
       },
     },
     {
       selector: "edge[port = 'else']",
       style: {
-        width: 2.2,
+        width: 1.8,
         "line-color": elseColor,
         "target-arrow-color": elseColor,
         "line-style": "dashed",
-        "line-dash-pattern": [6, 4],
+        "line-dash-pattern": [5, 4],
         label: "data(portLabel)",
-        "font-family": '"Inter", "Be Vietnam Pro", sans-serif',
+        "font-family": '"IBM Plex Sans", sans-serif',
         "font-size": 11,
-        "font-weight": 700,
+        "font-weight": 600,
         color: elseColor,
         "text-background-color": labelBg,
         "text-background-opacity": 0.94,
-        "text-background-padding": "3px",
+        "text-background-padding": "2px",
         "text-rotation": "autorotate",
       },
     },
-    { selector: "edge.is-dimmed", style: { opacity: 0.14 } },
-    { selector: "edge.is-highlighted", style: { width: 2.8, opacity: 1 } },
+    { selector: "edge.is-dimmed", style: { opacity: 0.15 } },
+    { selector: "edge.is-highlighted", style: { width: 2.3, opacity: 1 } },
   ];
 }

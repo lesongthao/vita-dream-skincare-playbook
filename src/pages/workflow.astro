@@ -1,7 +1,7 @@
 ---
 /**
  * Trang `/workflow/` — Sơ đồ DAG 26 bước, 36 liên kết tương tác trực tiếp
- * kèm bảng 6 tiêu chí kiểm định thực tế (Lượt 5) và 6 hành vi runtime Vita Dream.
+ * phong cách bản vẽ kỹ thuật phẳng (Swiss Schematic).
  */
 import Layout from "@/layouts/Layout.astro";
 import WorkflowCanvas from "@/components/WorkflowCanvas.astro";
@@ -18,13 +18,13 @@ const edgeCount = spec.workflow.graph.edges.length;
   title="Sơ đồ quy trình 26 bước (rom&nd Playbook)"
   description={`Sơ đồ quy trình ${nodeCount} bước và ${edgeCount} liên kết bố cục tự động bằng Cytoscape.js cho dòng son rom&nd The Juicy Lasting Tint (Renewed 3,5 g).`}
 >
-  <div class="sc-shell space-y-10 py-10 md:py-14">
-    <header class="sc-monolith space-y-3 p-6 sm:p-8">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="sc-kicker">Phân hệ 02: Kiến trúc 5 chặng khép kín ({spec.kind} v{spec.version})</span>
+  <div class="sc-shell space-y-9 py-9 md:py-12">
+    <header class="border-border space-y-3 border-b pb-6">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <span class="sc-kicker">Phân hệ 02 / Kiến trúc 5 chặng khép kín ({spec.kind} v{spec.version})</span>
         <StatusPill tone="pass" label={`${nodeCount} bước, ${edgeCount} liên kết, 0 lỗi cấu trúc`} mono />
       </div>
-      <h1 class="sc-display text-foreground m-0 text-3xl font-extrabold md:text-4xl">
+      <h1 class="sc-display text-foreground m-0 text-3xl font-semibold md:text-4xl">
         Sơ đồ quy trình tương tác trên Vita Dream
       </h1>
       <p class="text-muted-foreground m-0 max-w-3xl text-sm leading-relaxed">
@@ -34,12 +34,11 @@ const edgeCount = spec.workflow.graph.edges.length;
 
     <WorkflowCanvas spec={spec} />
 
-    <!-- Kết quả kiểm định thực tế Run 5 & Hành vi runtime Vita Dream -->
-    <section id="ket-qua-chay-thuc" class="sc-monolith scroll-mt-24 space-y-6 p-6 sm:p-8">
-      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-        <div class="max-w-2xl space-y-1.5">
+    <section id="ket-qua-chay-thuc" class="scroll-mt-24 space-y-5 pt-2">
+      <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl space-y-1">
           <span class="sc-kicker">Bằng chứng thực nghiệm ngày {runLog.recorded_date}</span>
-          <h2 class="sc-display text-foreground m-0 text-2xl font-extrabold md:text-3xl">
+          <h2 class="sc-display text-foreground m-0 text-2xl font-semibold">
             Kết quả 6 tiêu chí cổng hậu kiểm tự động (Lượt 5)
           </h2>
           <p class="text-muted-foreground m-0 text-sm leading-relaxed">
@@ -63,8 +62,8 @@ const edgeCount = spec.workflow.graph.edges.length;
             {
               runLog.qc_criteria_run5.map((row) => (
                 <tr>
-                  <td class="font-semibold whitespace-nowrap">{row.label}</td>
-                  <td>
+                  <td class="font-medium whitespace-nowrap">{row.label}</td>
+                  <td class="whitespace-nowrap">
                     <StatusPill
                       tone={row.status === "PASS" ? "pass" : row.status === "WARN" ? "warn" : "fail"}
                       label={row.status === "PASS" ? "Đạt" : row.status === "WARN" ? "Cảnh báo" : "Chặn lỗi"}
@@ -78,8 +77,8 @@ const edgeCount = spec.workflow.graph.edges.length;
         </table>
       </div>
 
-      <div class="sc-panel-inset space-y-2.5 p-5">
-        <h3 class="sc-display text-foreground m-0 text-base font-bold">
+      <div class="sc-monolith space-y-2.5 p-5">
+        <h3 class="sc-display text-foreground m-0 text-[15px] font-semibold">
           6 hành vi kỹ thuật của runtime Vita Dream ghi nhận từ thực nghiệm
         </h3>
         <ul class="text-muted-foreground m-0 list-disc space-y-1.5 pl-5 text-xs leading-relaxed">

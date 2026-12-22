@@ -1,4 +1,7 @@
 ---
+/**
+ * Chỉ báo trạng thái chữ thuần kèm điểm vuông 6px (không khung viên thuốc, không màu nền loè loẹt).
+ */
 export type PillTone = "pass" | "warn" | "fail" | "pending" | "info" | "neutral";
 
 interface Props {
@@ -27,7 +30,7 @@ const toneMap: Record<PillTone, string> = {
 };
 ---
 
-<span class:list={["sc-pill whitespace-nowrap", toneMap[tone], mono && "sc-num", className]}>
+<span class:list={["sc-pill", toneMap[tone], mono && "sc-num", className]}>
   {dot && <span class="sc-pill-dot" aria-hidden="true"></span>}
   <span>{label}</span>
 </span>

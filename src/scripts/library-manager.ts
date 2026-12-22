@@ -242,16 +242,16 @@ function initLibraryManager() {
       // 3. Góc tiếp cận
       const tdAngle = document.createElement("td");
       tdAngle.className = "whitespace-nowrap";
-      const anglePill = document.createElement("span");
-      anglePill.className = "sc-pill sc-pill-info";
-      anglePill.textContent = slot.creative_angle;
-      tdAngle.append(anglePill);
+      const angleTag = document.createElement("span");
+      angleTag.className = "sc-tag-code";
+      angleTag.textContent = slot.creative_angle;
+      tdAngle.append(angleTag);
 
       // 4. Kênh & kích thước
       const tdCh = document.createElement("td");
       tdCh.className = "whitespace-nowrap";
       const cTop = document.createElement("div");
-      cTop.className = "text-foreground text-xs font-bold";
+      cTop.className = "text-foreground text-xs font-semibold";
       cTop.textContent = slot.channel;
       const cSub = document.createElement("div");
       cSub.className = "sc-num text-muted-foreground text-[11px]";
@@ -263,17 +263,27 @@ function initLibraryManager() {
       tdPre.className = "whitespace-nowrap";
       const badge = document.createElement("span");
       badge.className =
-        slot.pregen_policy_status === "PASS" ? "sc-pill sc-pill-pass" : "sc-pill sc-pill-warn";
-      badge.textContent = slot.pregen_policy_status === "PASS" ? "Đạt" : slot.pregen_policy_status;
+        slot.pregen_policy_status === "PASS"
+          ? "sc-pill sc-pill-pass font-medium"
+          : "sc-pill sc-pill-warn font-medium";
+      const preDot = document.createElement("span");
+      preDot.className = "sc-pill-dot";
+      const preTxt = document.createElement("span");
+      preTxt.textContent = slot.pregen_policy_status === "PASS" ? "Đạt" : slot.pregen_policy_status;
+      badge.append(preDot, preTxt);
       tdPre.append(badge);
 
       // 6. Delta E00
       const tdDe = document.createElement("td");
       tdDe.className = "whitespace-nowrap";
-      const dePill = document.createElement("span");
-      dePill.className = "sc-pill sc-pill-pending";
-      dePill.textContent = slot.delta_e00 === null ? "Chờ đo D65" : String(slot.delta_e00);
-      tdDe.append(dePill);
+      const deStatus = document.createElement("span");
+      deStatus.className = "sc-pill sc-pill-pending font-medium";
+      const deDot = document.createElement("span");
+      deDot.className = "sc-pill-dot";
+      const deTxt = document.createElement("span");
+      deTxt.textContent = slot.delta_e00 === null ? "Chờ đo D65" : String(slot.delta_e00);
+      deStatus.append(deDot, deTxt);
+      tdDe.append(deStatus);
 
       // 7. Thao tác
       const tdAct = document.createElement("td");

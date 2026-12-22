@@ -182,15 +182,19 @@ function renderFindingCard(finding: LintFinding): HTMLElement {
   const card = document.createElement("article");
   const isBlock = finding.severity === "BLOCK";
   card.className =
-    "sc-scroll-item bg-surface rounded-lg border p-3.5 " +
-    (isBlock ? "border-fail/45" : "border-warn/45");
+    "sc-scroll-item bg-surface rounded border p-3.5 " +
+    (isBlock ? "border-fail/40" : "border-warn/40");
 
   const top = document.createElement("div");
   top.className = "flex flex-wrap items-center gap-2";
 
   const badge = document.createElement("span");
-  badge.className = `sc-pill ${isBlock ? "sc-pill-fail" : "sc-pill-warn"}`;
-  badge.textContent = `${finding.rule_id} (${isBlock ? "Chặn cứng" : "Cảnh báo"})`;
+  badge.className = `sc-pill ${isBlock ? "sc-pill-fail" : "sc-pill-warn"} font-semibold`;
+  const dot = document.createElement("span");
+  dot.className = "sc-pill-dot";
+  const badgeTxt = document.createElement("span");
+  badgeTxt.textContent = `${finding.rule_id} (${isBlock ? "Chặn cứng" : "Cảnh báo"})`;
+  badge.append(dot, badgeTxt);
 
   const matched = document.createElement("span");
   matched.className = "text-foreground text-xs font-bold";
@@ -247,9 +251,14 @@ export function initComplianceLinter() {
           ? "Có cảnh báo cần chỉnh"
           : "Chặn trước khi tạo tài sản";
 
-    verdictBadge.textContent = labelText;
+    verdictBadge.innerHTML = "";
+    const vDot = document.createElement("span");
+    vDot.className = "sc-pill-dot";
+    const vTxt = document.createElement("span");
+    vTxt.textContent = labelText;
+    verdictBadge.append(vDot, vTxt);
     verdictBadge.className =
-      "sc-pill " +
+      "sc-pill font-semibold " +
       (result.status === "PASS"
         ? "sc-pill-pass"
         : result.status === "WARN"
@@ -266,7 +275,7 @@ export function initComplianceLinter() {
     findingsEl.innerHTML = "";
     if (result.findings.length === 0) {
       const ok = document.createElement("p");
-      ok.className = "sc-pill-pass m-0 rounded-lg border px-3.5 py-3 text-xs leading-relaxed";
+      ok.className = "text-pass border-border bg-surface m-0 rounded border px-3.5 py-3 text-xs leading-relaxed";
       ok.textContent =
         "Không phát hiện cụm từ rủi ro trong 16 quy tắc tự động. Vẫn cần nhân sự đối chiếu Phiếu công bố sản phẩm mỹ phẩm VN và gắn nhãn quảng cáo hỗ trợ AI trước khi phát hành.";
       findingsEl.append(ok);
